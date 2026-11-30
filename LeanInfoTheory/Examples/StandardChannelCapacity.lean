@@ -20,6 +20,8 @@ and retain the objective bound for every input. Every input attains the capacity
 of a constant channel, including a pure witness against a non-pure output law.
 A ternary input with masses one half, one half and zero exercises both channels.
 Singleton input and output alphabets remain separate boundary cases.
+The row-entropy examples check a channel with a null input and every channel
+with a singleton output alphabet.
 The binary symmetric channel checks use its public objective, capacity and
 uniform-attainment formulas, including crossover above one half and a biased
 input whose output mass is computed exactly.
@@ -128,6 +130,35 @@ private theorem singleton_input_constant_capacity_and_attainment :
       mutualInfo (PMF.channelJoint (PMF.pure ()) (fun _ : Unit => randomOutput)) =
         channelCapacity (fun _ : Unit => randomOutput) :=
   ⟨channelCapacity_const (A := Unit) randomOutput, every_input_constant_attainment _ _⟩
+
+/-- At a known input, only the active row contributes to output uncertainty.
+The reverse conditional entropy vanishes even though the output is a fair bit. -/
+example (unused : PMF Bool) :
+    let W : Bool → PMF Bool := fun x => if x then unused else PMF.uniformOfFintype Bool
+    let joint := PMF.channelJoint (PMF.pure false) W
+    condEntropy (joint.map Prod.swap) = Real.log 2 ∧ condEntropy joint = 0 := by
+  intro W joint
+  constructor
+  · change condEntropy ((PMF.channelJoint (PMF.pure false) W).map Prod.swap) = _
+    rw [condEntropy_channelJoint_swap_eq_sum, Fintype.sum_bool]
+    norm_num [W, PMF.pure_apply, entropy_uniformOfFintype]
+  · apply le_antisymm _ (condEntropy_nonneg joint)
+    have h := condEntropy_le_entropy_fstMarginal joint
+    simpa only [joint, fstMarginal, PMF.channelJoint_map_fst, entropy_pure] using h
+
+/-- With a single output symbol every prior attains the common-row capacity zero. -/
+example {A : Type*} [Fintype A] [Nonempty A] (W : A → PMF Unit) (p : PMF A) :
+    channelCapacity W = 0 ∧ mutualInfo (PMF.channelJoint p W) = channelCapacity W := by
+  have maximum (r : PMF Unit) : entropy r = Real.log (Fintype.card Unit) := by
+    exact (entropy_le_log_card r).antisymm (by simpa using entropy_nonneg r)
+  have uniform (r : PMF Unit) : r = PMF.uniformOfFintype Unit :=
+    (entropy_eq_log_card_iff_eq_uniformOfFintype r).mp (maximum r)
+  have hrow (a : A) : entropy (W a) = 0 := by simpa using maximum (W a)
+  have witness : ∃ r : PMF A, r.bind W = PMF.uniformOfFintype Unit := ⟨p, uniform _⟩
+  constructor
+  · simpa using channelCapacity_eq_log_card_sub_of_row_entropy_eq W hrow witness
+  · exact (mutualInfo_channelJoint_eq_channelCapacity_iff_bind_eq_uniformOfFintype
+      p W hrow witness).2 (uniform _)
 
 private theorem singleton_output_constant_capacity_and_attainment (p : PMF (Fin 3)) :
     channelCapacity (fun _ : Fin 3 => PMF.pure ()) = 0 ∧

@@ -1,0 +1,27 @@
+# Shannon 1948 upstream programme handoff
+
+This development checkpoint brings the finite discrete results motivated by Serhat Emre Coban’s Shannon1948Lean case study into LeanInfoTheory. The baseline is v0.3.0 with 918 supported declarations in 77 modules. The candidate has 964 declarations in 87 modules. The lightweight import retains its 92 exports and the reviewed simp set has 94 members. The [current inventory](../current-public-api.json) records exactly which declarations each module owns.
+
+## Mathematical interfaces
+
+The imports below use the `LeanInfoTheory.` prefix. The source–channel transmission theorems use finite iid sources, finite memoryless channels, one channel use per source symbol and deterministic codes. Information quantities are in nats. The guide uses the opt-in units API when expressing values in bits.
+
+| Package | Focused imports | What a caller can obtain |
+| --- | --- | --- |
+| 1. Transmission at capacity | `Shannon.SourceChannelPrefix`, `Shannon.SourceChannelSymbolError` | One all-length family with vanishing expected fraction of symbol errors whenever `H ≤ C`, including positive equality and zero capacity. A shorter prefix with a strict rate margin admits vanishing whole-prefix error. |
+| 2. Source coding by covers | `Probability.FiniteCover`, `Shannon.SourceCodingCover`, `Shannon.IidSourceCodingCover` | An attained least cover cardinality and the exact feasible fixed-length message budgets. Full coverage counts the support. For iid blocks, fixed coverage strictly between zero and one gives entropy as the limiting normalized log cardinality. |
+| 3. Equal-row-entropy channels | `Shannon.SemanticBridge.Convexity`, `Shannon.StandardChannelCapacity` | The conditional row-entropy formula, a capacity computation given a uniform-output witness, and an optimal-input test under equal row entropies. Figure 12a has both uniform and sparse maximizing inputs. |
+| 4. Fair-bit fidelity | `Shannon.FairBitFidelity` | An attaining reconstruction channel and the minimum mutual information for exact binary mismatch or an upper budget. Under a budget the minimum reaches zero at one half. The result describes a single source symbol. |
+| 5. Transmission converse | `Shannon.SourceChannelConverse`, `Shannon.SourceChannelSymbolConverse` | Lower bounds on channel-output equivocation, the symbol-error achievability iff, and one positive error floor for every code and positive length when `H > C`. |
+| 6. Minimum equivocation | `Shannon.SourceChannelEquivocation` | One deterministic encoder family attains `max 0 (H - C)` in limiting equivocation per symbol given the received channel word. For a zero-capacity channel every encoder leaves the full block entropy uncertain. |
+| 7. Optimal input laws | `Shannon.SemanticBridge.ChannelKL`, `Shannon.ChannelCapacityOptimality` | KL compensation for arbitrary comparison laws, a divergence bound on every row against an optimal output, equality on active inputs, and optimality iff every row is bounded by the candidate’s own mutual information. |
+
+The [implementation plan](../plans/shannon-1948-upstream.md) links the historical source passages. The [mathematical references](../references.md) distinguish downstream results from new proofs extending them. The [research-project guide](../../home_page/docs/research-projects.html#shannon-1948) includes compiling examples on bit-valued equivocation with an unused observation, the strict block prefix overhead with a repeated fair bit, and the two-class AEP with independent tolerances.
+
+## Reproducing and interpreting the checkpoint
+
+Step 0 separates additive development compatibility from exact published-release validation. The 919-declaration fixture and the mutation of a v0.3.0-only signature exercise the distinction. Historical contracts retain 601, 811 and 918 declarations. The full clean-checkpoint command is `python -B scripts/validate_development.py`. The separate signature-bearing documentation build is `python -B scripts/validate_release.py api-docs`. Guide compilation, focused imports, dependencies, reviewed attributes, root exports and project axioms have distinct checks. [Compatibility controls](../compatibility/README.md) · [Validation entry points](../../AGENTS.md)
+
+The downstream mathematical revision is `f982a8ec49526551bb9ae4bb69ca420ef724174d`. Historical replay uses its original manifest. Candidate adoption uses a separate Git-pinned caller. The external library consumer exercises the new focused imports and the mathematical umbrella on the exact local checkpoint. The private programme record in `.lit-review/shannon-step-8/` identifies the candidate commit, replay sources, dependency revisions, gate results and independent review. Final acceptance is recorded there after verification. [Historical source](https://github.com/serhatemrecoban/Shannon1948Lean/tree/f982a8ec49526551bb9ae4bb69ca420ef724174d) · [Published case-study guide](https://serhatemrecoban.github.io/Shannon1948Lean/blueprint/guide.html)
+
+Any release or downstream dependency update is a separate project decision. A future publication should use the recorded candidate or requalify a changed commit and assign release metadata through the existing release process. General-source transmission, a strong converse for DMC block error, and operational rate–distortion coding remain outside the finite single-letter and iid results above. The published v0.3.0 API and citation continue to identify their historical release.

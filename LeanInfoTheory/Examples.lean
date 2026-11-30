@@ -18,6 +18,7 @@ import LeanInfoTheory.Examples.ChannelCodingOneShotFinite
 import LeanInfoTheory.Examples.NeymanPearson
 import LeanInfoTheory.Examples.ChannelOptimization
 import LeanInfoTheory.Examples.ChannelCapacity
+import LeanInfoTheory.Examples.ChannelCapacityOptimality
 import LeanInfoTheory.Examples.ChannelCode
 import LeanInfoTheory.Examples.ChannelCodeExpurgation
 import LeanInfoTheory.Examples.ChannelCoding
@@ -27,9 +28,13 @@ import LeanInfoTheory.Examples.CodingRate
 import LeanInfoTheory.Examples.SourceChannelCode
 import LeanInfoTheory.Examples.SourceChannelConverse
 import LeanInfoTheory.Examples.SourceChannelSeparation
+import LeanInfoTheory.Examples.SourceChannelSymbolError
+import LeanInfoTheory.Examples.SourceChannelSymbolConverse
+import LeanInfoTheory.Examples.SourceChannelEquivocation
 import LeanInfoTheory.Examples.SourceChannelSeparationPackage
 import LeanInfoTheory.Examples.SourceCoding
 import LeanInfoTheory.Examples.SourceCodingAsymptotic
+import LeanInfoTheory.Examples.SourceCodingCover
 import LeanInfoTheory.Examples.SourceCodingTypicalSet
 import LeanInfoTheory.Examples.TypicalSet
 import LeanInfoTheory.Examples.CommonCause
@@ -68,6 +73,8 @@ import LeanInfoTheory.Examples.ProductChannelInformation
 import LeanInfoTheory.Examples.ProductChannelCapacity
 import LeanInfoTheory.Examples.QuantitativeIndependence
 import LeanInfoTheory.Examples.StandardChannelCapacity
+import LeanInfoTheory.Examples.Figure12aCapacity
+import LeanInfoTheory.Examples.FairBitFidelity
 import LeanInfoTheory.Examples.StandardChannels
 import LeanInfoTheory.Examples.StochasticChannels
 import LeanInfoTheory.Examples.SufficientStatistics
@@ -109,6 +116,9 @@ zero-capacity channel, with infinitely many error-zero lengths.
 
 The source-channel separation example uses a biased Boolean source and an erasure
 channel, obtaining one code family for all positive error tolerances.
+The symbol-error examples apply the capacity endpoint to a fair bit and a pure
+source. Flipping the first bit of a noiseless block gives whole-block error one
+and expected symbol-error fraction `1 / n` at every positive length.
 Asymptotic source-coding consumers use one public code-family witness for both
 vanishing error and eventual rate bounds, including pure and sparse sources.
 

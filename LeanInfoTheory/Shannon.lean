@@ -13,6 +13,7 @@ import LeanInfoTheory
 import LeanInfoTheory.Probability.BinaryTesting
 import LeanInfoTheory.Probability.Coupling
 import LeanInfoTheory.Probability.FiniteProduct
+import LeanInfoTheory.Probability.FiniteCover
 import LeanInfoTheory.Probability.FiniteTopology
 import LeanInfoTheory.Probability.Iid
 import LeanInfoTheory.Probability.NeymanPearson
@@ -21,6 +22,7 @@ import LeanInfoTheory.Probability.StandardChannels
 import LeanInfoTheory.Probability.TotalVariation
 import LeanInfoTheory.Probability.TotalVariationTopology
 import LeanInfoTheory.Shannon.ChannelCapacity
+import LeanInfoTheory.Shannon.ChannelCapacityOptimality
 import LeanInfoTheory.Shannon.ChannelCode
 import LeanInfoTheory.Shannon.ChannelCodeExpurgation
 import LeanInfoTheory.Shannon.ChannelCoding
@@ -41,9 +43,16 @@ import LeanInfoTheory.Shannon.SemanticBridge
 import LeanInfoTheory.Shannon.SourceChannelCode
 import LeanInfoTheory.Shannon.SourceChannelConverse
 import LeanInfoTheory.Shannon.SourceChannelSeparation
+import LeanInfoTheory.Shannon.SourceChannelPrefix
+import LeanInfoTheory.Shannon.SourceChannelSymbolError
+import LeanInfoTheory.Shannon.SourceChannelSymbolConverse
+import LeanInfoTheory.Shannon.SourceChannelEquivocation
 import LeanInfoTheory.Shannon.SourceCoding
 import LeanInfoTheory.Shannon.SourceCodingAsymptotic
+import LeanInfoTheory.Shannon.SourceCodingCover
+import LeanInfoTheory.Shannon.IidSourceCodingCover
 import LeanInfoTheory.Shannon.StandardChannelCapacity
+import LeanInfoTheory.Shannon.FairBitFidelity
 import LeanInfoTheory.Shannon.Topology
 import LeanInfoTheory.Shannon.TypicalSet
 import LeanInfoTheory.Shannon.Units

@@ -38,16 +38,6 @@ namespace LeanInfoTheory.Shannon
 
 universe u v w
 
-private theorem condEntropy_channelJoint_swap_eq_sum
-    {α : Type v} {β : Type w} [Fintype α] [Fintype β]
-    (p : PMF α) (W : α → PMF β) :
-    condEntropy ((PMF.channelJoint p W).map Prod.swap) =
-      ∑ a, (p a).toReal * entropy (W a) := by
-  have h := mutualInfo_channelJoint_eq_entropy_bind_sub_sum p W
-  rw [mutualInfo_eq_entropy_sndMarginal_sub_condEntropy_swap] at h
-  simp only [sndMarginal, PMF.channelJoint_map_snd] at h
-  linarith
-
 private theorem sum_map_toReal_mul
     {α : Type v} {β : Type w} [Fintype α] [Fintype β]
     (p : PMF α) (f : α → β) (g : β → ℝ) :

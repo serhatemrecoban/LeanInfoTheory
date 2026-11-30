@@ -16,7 +16,7 @@ maintained information-theory library.
 Created and maintained by [Serhat Emre Coban](https://serhatemrecoban.github.io/).
 [Collaboration guide](CONTRIBUTING.md) · [Contributors and acknowledgments](#contributors-and-acknowledgments)
 
-Version **0.3.0** adds 107 declarations across six packages. The library now has
+Version **0.3.0** added 107 declarations across six packages. That release contains
 **918 supported declarations in 77 supported modules**.
 LeanInfoTheory uses the **Apache-2.0** license.
 
@@ -424,6 +424,66 @@ describes the reuse lessons and the boundary between general library results and
 paper-specific downstream constructions.
 
 ### Guides and examples
+
+Three worked examples from Shannon’s paper show equivocation in bits, the
+prefix-code overhead for a repeated fair bit, and the two-class form of the
+iid AEP. [Research-project guide](home_page/docs/research-projects.html#shannon-1948)
+
+In the development checkout, `LeanInfoTheory.Shannon.SourceChannelSymbolError`
+extends source–channel separation to equality for expected symbol-error fraction.
+For a finite iid source and finite memoryless channel with one use per source
+symbol, a single deterministic family has vanishing symbol error when
+`entropy p ≤ channelCapacity W`. The examples compute both error criteria for
+a decoder that flips the first bit of every positive-length noiseless block.
+[Theorem and proof](LeanInfoTheory/Shannon/SourceChannelSymbolError.lean) · [Examples](LeanInfoTheory/Examples/SourceChannelSymbolError.lean)
+
+The converse makes this an equivalence. Above capacity, one positive lower
+bound on the expected fraction of wrong symbols holds for every deterministic
+code at every positive length. Before decoding, the uncertainty about the
+source word given the channel output is at least `n * (H - C)` nats. For two
+independent fair bits sent through a constant channel and reconstructed as
+`00`, the expected fraction wrong is (1/2) and the probability of a wrong
+word is (3/4).
+[Symbol-error converse](LeanInfoTheory/Shannon/SourceChannelSymbolConverse.lean) · [Two-bit example](LeanInfoTheory/Examples/SourceChannelSymbolConverse.lean)
+
+The smallest attainable limiting equivocation per source symbol is
+`max 0 (H - C)` nats. One deterministic encoder family attains it. For
+example, a noiseless channel carrying one bit of each independent fair
+two-bit source symbol leaves one bit uncertain. A decoder that always
+returns a fixed symbol leaves both bits uncertain to someone observing
+only its reconstruction.
+[Attaining encoder families](LeanInfoTheory/Shannon/SourceChannelEquivocation.lean) · [Worked example](LeanInfoTheory/Examples/SourceChannelEquivocation.lean)
+
+For fixed-length source coding, the development checkout also gives the exact
+message budget for any target success probability `0 < q ≤ 1`. It is the
+smallest number of outcomes whose combined probability reaches `q`. For iid
+blocks and a fixed `q < 1`, the logarithm of that count divided by the block
+length tends to source entropy in nats. At `q = 1`, every supported word must
+be recoverable. [One-shot equivalence](LeanInfoTheory/Shannon/SourceCodingCover.lean) · [Iid theorem](LeanInfoTheory/Shannon/IidSourceCodingCover.lean) · [Worked examples](LeanInfoTheory/Examples/SourceCodingCover.lean)
+
+To test whether any finite-channel input law attains capacity, compare each
+channel row with the output law induced by that input. The input is optimal
+exactly when every row's KL divergence is at most the input's own mutual
+information. Each positive-mass input then gives equality. In a channel with
+rows sending zero, one, and a fair bit, using only the fair-bit row gives a
+uniform output and zero mutual information. The two unused rows detect the
+failure of optimality.
+[Optimality criterion](LeanInfoTheory/Shannon/ChannelCapacityOptimality.lean) · [Three-row example](LeanInfoTheory/Examples/ChannelCapacityOptimality.lean)
+
+For a finite channel whose rows all have entropy `h`, a single input law
+producing uniform output certifies capacity `log |Y| - h` in nats. Every
+input law producing uniform output then attains capacity, and these are all
+the maximizers. In Shannon’s Figure 12a, both the uniform input and equal
+weights on just the first and third inputs attain one bit per use.
+[Capacity and optimizer theorems](LeanInfoTheory/Shannon/StandardChannelCapacity.lean) · [Figure 12a example](LeanInfoTheory/Examples/Figure12aCapacity.lean)
+
+For a fair source bit and a binary reconstruction, fixing the mismatch
+probability at `d` gives an attained minimum mutual information of
+`log 2 - Real.binEntropy d` nats. With an upper bound on mismatch, the
+minimum follows the same formula up to one half and is zero thereafter.
+At exact mismatch one, the reconstructed bit determines the source by
+complementation. A budget of one allows an independent reconstruction.
+[Fair-bit fidelity](LeanInfoTheory/Shannon/FairBitFidelity.lean) · [Values in bits](LeanInfoTheory/Examples/FairBitFidelity.lean)
 
 - [Getting started with information theory in Lean](home_page/docs/getting-started.html).
 - [Six worked examples for v0.3.0](https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-3-examples.html).

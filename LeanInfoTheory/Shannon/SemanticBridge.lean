@@ -27,6 +27,7 @@ import LeanInfoTheory.Shannon.SemanticBridge.Sufficiency
 import LeanInfoTheory.Shannon.SemanticBridge.DataProcessing
 import LeanInfoTheory.Shannon.SemanticBridge.Pinsker
 import LeanInfoTheory.Shannon.SemanticBridge.ConditionalKL
+import LeanInfoTheory.Shannon.SemanticBridge.ChannelKL
 import LeanInfoTheory.Shannon.SemanticBridge.ProductKL
 import LeanInfoTheory.Shannon.SemanticBridge.ProductChannel
 import LeanInfoTheory.Shannon.SemanticBridge.Sufficiency.KL

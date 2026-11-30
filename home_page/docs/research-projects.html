@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Formalize an Information Theory Paper in Lean | LeanInfoTheory</title>
-    <meta name="description" content="See how a paper builds on LeanInfoTheory and mathlib, follow a worked proof about perfect functional representations, and start your own formalization.">
+    <meta name="description" content="Use LeanInfoTheory for a research paper with worked examples from Shannon's 1948 paper and the formalization of perfect functional representations.">
     <link rel="canonical" href="https://serhatemrecoban.github.io/LeanInfoTheory/docs/research-projects.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LeanInfoTheory">
     <meta property="og:title" content="Formalize an Information Theory Paper in Lean | LeanInfoTheory">
-    <meta property="og:description" content="See how a paper builds on LeanInfoTheory and mathlib, follow a worked proof about perfect functional representations, and start your own formalization.">
+    <meta property="og:description" content="Use LeanInfoTheory for a research paper with worked examples from Shannon's 1948 paper and the formalization of perfect functional representations.">
     <meta property="og:url" content="https://serhatemrecoban.github.io/LeanInfoTheory/docs/research-projects.html">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Formalize an Information Theory Paper in Lean | LeanInfoTheory">
-    <meta name="twitter:description" content="See how a paper builds on LeanInfoTheory and mathlib, follow a worked proof about perfect functional representations, and start your own formalization.">
+    <meta name="twitter:description" content="Use LeanInfoTheory for a research paper with worked examples from Shannon's 1948 paper and the formalization of perfect functional representations.">
     <link rel="stylesheet" href="../styles.css">
   </head>
   <body>
@@ -124,6 +124,101 @@
         <p>Explore the <a href="https://github.com/serhatemrecoban/PerfectFunctionalRepresentationsLean">case-study repository</a>,
           its <a href="https://serhatemrecoban.github.io/PerfectFunctionalRepresentationsLean/discussion.html#limitations">scope and limitations</a>,
           and the <a href="https://serhatemrecoban.github.io/PerfectFunctionalRepresentationsLean/discussion.html#reuse">account of library reuse</a>.</p>
+      </section>
+
+      <section aria-labelledby="shannon-1948">
+        <h2 id="shannon-1948">Three examples from Shannon’s 1948 paper</h2>
+        <p>Serhat Emre Coban’s <a href="https://serhatemrecoban.github.io/Shannon1948Lean/blueprint/guide.html">Shannon1948Lean case study</a>
+          formalized selected results using LeanInfoTheory v0.3.0. The examples here use that release’s finite-law
+          interfaces. They distinguish one observation, a block with arbitrary dependence, and a block of independent draws.</p>
+
+        <h3 id="shannon-equivocation">Equivocation with an unused observation</h3>
+        <p>Let <var>X</var> be the sent symbol. A receiver records each reading as <code>some b</code>,
+          so its alphabet also contains an unused value, <code>none</code>. Equivocation is H(X | Y) in bits.
+          Adding it to the entropy of the reading gives joint entropy. Subtracting it from the entropy
+          of the sent symbol gives mutual information.</p>
+        <pre><code class="language-lean" data-lean-example="shannon-equivocation">import LeanInfoTheory.Shannon.Units
+
+open LeanInfoTheory.Shannon
+
+example {Ω A B : Type*} [Fintype A] [Fintype B] (p : PMF Ω)
+    (X : Ω → A) (readout : Ω → B) :
+    let Y := fun ω =&gt; some (readout ω)
+    none ∉ (p.map Y).support ∧
+      natsToBits (jointEntropyOf p X Y) =
+        natsToBits (entropyOf p Y) + natsToBits (condEntropyOf p X Y) ∧
+      natsToBits (mutualInfoOf p X Y) =
+        natsToBits (entropyOf p X) - natsToBits (condEntropyOf p X Y) := by
+  dsimp only
+  refine ⟨by simp [PMF.support_map], ?_, ?_⟩
+  · rw [jointEntropyOf_chain_rule_right]
+    exact add_div _ _ _
+  · rw [mutualInfoOf_eq_entropyOf_sub_condEntropyOf]
+    exact sub_div _ _ _</code></pre>
+        <p><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/InfoMeasures.html#LeanInfoTheory.Shannon.jointEntropyOf_chain_rule_right">Joint entropy chain rule</a> ·
+          <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/InfoMeasures.html#LeanInfoTheory.Shannon.mutualInfoOf_eq_entropyOf_sub_condEntropyOf">Mutual information identity</a> ·
+          <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC02Equivocation.lean">Case-study proof</a></p>
+
+        <h3 id="shannon-prefix">Prefix coding a repeated fair bit</h3>
+        <p>For any law <var>P</var> on words of positive length <var>n</var>, the minimum expected binary
+          prefix-code length per symbol lies between H(P)/n and H(P)/n + 1/n bits, with a strict upper
+          bound. For example, draw one fair bit and repeat it in every position. There are two possible
+          words, and the entropy of the entire block is one bit for every positive length.</p>
+        <pre><code class="language-lean" data-lean-example="shannon-prefix">import LeanInfoTheory.Shannon.PrefixCodeLength
+import LeanInfoTheory.Shannon.EntropyBounds
+
+open LeanInfoTheory.Shannon
+
+private theorem perSymbol {A : Type*} [Fintype A] {n : ℕ} (hn : 0 &lt; n)
+    (P : PMF (Fin n → A)) :
+    natsToBits (entropy P) / n ≤ optimalPrefixLength P / n ∧
+    optimalPrefixLength P / n &lt; natsToBits (entropy P) / n + 1 / n := by
+  obtain ⟨lo, hi⟩ := optimalPrefixLength_bounds P
+  exact ⟨div_le_div_of_nonneg_right lo (Nat.cast_nonneg n),
+    by simpa only [add_div] using div_lt_div_of_pos_right hi (Nat.cast_pos.mpr hn)⟩
+
+example {n : ℕ} (hn : 0 &lt; n) :
+    let P := (PMF.uniformOfFintype Bool).map (fun b (_ : Fin n) =&gt; b)
+    1 / (n : ℝ) ≤ optimalPrefixLength P / n ∧
+      optimalPrefixLength P / n &lt; 1 / n + 1 / n := by
+  dsimp only
+  have inj : Function.Injective (fun b : Bool =&gt; fun _ : Fin n =&gt; b) :=
+    fun _ _ h =&gt; congrFun h ⟨0, hn⟩
+  have h := perSymbol hn ((PMF.uniformOfFintype Bool).map (fun b (_ : Fin n) =&gt; b))
+  rwa [entropy_map_injective _ inj, entropy_uniformOfFintype, Fintype.card_bool,
+    Nat.cast_ofNat, natsToBits, natsToBase, div_self (Real.log_pos (by norm_num)).ne'] at h</code></pre>
+        <p><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/PrefixCodeLength.html#LeanInfoTheory.Shannon.optimalPrefixLength_bounds">One-block prefix-length bounds</a> ·
+          <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC03PrefixEstimate.lean">Case-study proof of the block estimate</a></p>
+
+        <h3 id="shannon-aep">Two classes of iid words</h3>
+        <p>Choose a probability tolerance ε and an information tolerance δ independently. At every
+          sufficiently large block length there is an exceptional class with total probability less than ε.
+          Each remaining word has positive probability, and its self-information per symbol is within δ
+          nats of the source entropy. Taking the complement of the supported typical set puts every
+          impossible word in the exceptional class.</p>
+        <pre><code class="language-lean" data-lean-example="shannon-aep">import LeanInfoTheory.Shannon.SemanticBridge.AEP
+
+open Filter LeanInfoTheory.Shannon
+
+example {A : Type*} [Fintype A] (p : PMF A) {ε δ : ℝ} (hε : 0 &lt; ε) (hδ : 0 &lt; δ) :
+    ∀ᶠ n : ℕ in atTop, ∃ bad : Finset (Fin n → A),
+      (∑ w ∈ bad, ((PMF.iid p n) w).toReal) &lt; ε ∧
+      ∀ w ∉ bad, w ∈ (PMF.iid p n).support ∧
+        |selfInfo (PMF.iid p n) w / (n : ℝ) - entropy p| &lt; δ := by
+  classical
+  have high := (tendsto_prob_weakTypicalSet p hδ).eventually
+    (lt_mem_nhds (show 1 - ε &lt; 1 by linarith))
+  filter_upwards [high] with n hn
+  let T := weakTypicalSet p n δ
+  refine ⟨Tᶜ, ?_, fun w hw =&gt; ((mem_weakTypicalSet p).1 (by simpa using hw)).2⟩
+  have total := Finset.sum_add_sum_compl T (fun w =&gt; ((PMF.iid p n) w).toReal)
+  rw [PMF.sum_toReal] at total
+  rw [PMF.toOuterMeasure_apply_finset, ENNReal.toReal_sum (fun w _ =&gt; PMF.apply_ne_top _ w)] at hn
+  change 1 - ε &lt; ∑ w ∈ T, ((PMF.iid p n) w).toReal at hn
+  linarith</code></pre>
+        <p><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/SemanticBridge/AEP.html#LeanInfoTheory.Shannon.tendsto_prob_weakTypicalSet">Probability of the supported typical set</a> ·
+          <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/TypicalSet.html#LeanInfoTheory.Shannon.mem_weakTypicalSet">Typical-set membership</a> ·
+          <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC04TypicalSequences.lean">Case-study two-class theorem</a></p>
       </section>
 
       <p>For an older proof, use the <a href="v0.1.0/">v0.1.0 API</a> or the

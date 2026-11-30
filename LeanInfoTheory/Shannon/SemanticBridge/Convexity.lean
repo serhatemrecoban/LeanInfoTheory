@@ -962,6 +962,20 @@ theorem mutualInfo_channelJoint_eq_entropy_bind_sub_sum
     entropy_channelJoint_eq_entropy_add_sum]
   ring
 
+/-- Conditional output entropy in nats is the input-weighted average of the
+channel row entropies. Swapping the input-output joint places the output in
+the first coordinate. Inputs of mass zero contribute zero. -/
+theorem condEntropy_channelJoint_swap_eq_sum
+    {α : Type u} {β : Type v} [Fintype α] [Fintype β]
+    (p : PMF α) (W : α → PMF β) :
+    condEntropy ((PMF.channelJoint p W).map Prod.swap) =
+      ∑ a, (p a).toReal * entropy (W a) := by
+  have h := mutualInfo_channelJoint_eq_entropy_bind_sub_sum p W
+  rw [mutualInfo_eq_entropy_sndMarginal_sub_condEntropy_swap] at h
+  change entropy ((PMF.channelJoint p W).map Prod.snd) - _ = _ at h
+  rw [PMF.channelJoint_map_snd] at h
+  linarith only [h]
+
 private theorem sum_mul_expectation_eq_expectation_bind
     {iota : Type u} {alpha : Type v}
     [Fintype iota] [Fintype alpha]

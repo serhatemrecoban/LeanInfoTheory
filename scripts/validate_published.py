@@ -206,6 +206,11 @@ def main() -> None:
     else:
         check_static()
     if full:
+        if development:
+            # The shared trust gate permits reviewed growth on the development
+            # branch. Publication also requires the exact frozen producer and API.
+            release.run_command((sys.executable, "scripts/check_candidate_api_compatibility.py", "check"),
+                                label="exact published API, boundaries and producer")
         release.run_complete_build()
         release.check_documentation_examples()
         release.check_trust_contract(development=development)

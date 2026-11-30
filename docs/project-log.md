@@ -5,6 +5,133 @@ detail. It is not meant to list every small command or proof attempt. It should
 help a future contributor understand what has been built, why the files are
 organized as they are, and which ideas are waiting for the right moment.
 
+## Shannon 1948 upstream programme, Step 8
+
+The cumulative checkpoint pairs the seven mathematical packages with worked
+research-guide examples. They cover a zero-mass observation in bit-valued
+equivocation, the strict one-bit block overhead for binary prefix coding under
+a dependent law, and the separate probability and information tolerances in
+the two-class AEP. These use focused imports of existing declarations.
+
+The [programme handoff](handoffs/shannon-1948-upstream.md) records the 46 public
+additions since v0.3.0 and their mathematical scope. Cumulative qualification
+distinguishes a replay of the original case-study pins from an independent
+caller of the local candidate. Clean-suite, two-pass API-documentation,
+external-consumer and independent-review results belong to the source-bound
+Step 8 completion record.
+
+## Shannon 1948 upstream programme, Step 7
+
+The finite-channel optimality criterion checks every input row against the
+candidate's own output and mutual information. Swapping the channel joint and
+applying the KL chain rule yields the compensation identity for any reference
+output law, including infinite divergence. Perturbing the prior toward each
+point input bounds the corresponding row's divergence against the mixed output.
+As the perturbation vanishes, a cross-entropy bound keeps each supported row
+atom at positive output mass. The resulting all-row bound and the compensation
+identity give equality on the active rows and certify candidate optima.
+
+For the three-row binary-output channel, selecting only the fair-bit row
+produces the same output as using the two deterministic rows with equal
+probability. Its own mutual information is zero, and both unused deterministic
+rows violate the criterion. The new semantic and capacity modules are part
+of local development after v0.3.0.
+[Plan](plans/shannon-1948-upstream.md#7-optimal-output-kl-and-unused-channel-inputs) · [Proof](../LeanInfoTheory/Shannon/ChannelCapacityOptimality.lean) · [Examples](../LeanInfoTheory/Examples/ChannelCapacityOptimality.lean)
+
+## Shannon 1948 upstream programme, Step 6
+
+The [above-capacity equivocation step](plans/shannon-1948-upstream.md#6-attain-the-above-capacity-equivocation-bound)
+attains the excess `H - C` in the limit for a finite iid source with one
+memoryless channel use per symbol. At zero capacity the finite converse and
+the source entropy upper bound agree at every length. For positive capacity,
+a recoverable source prefix bounds the uncertainty of the full source given
+the received word. Selecting a minimizing encoder at each length gives one
+family that works for every tolerance. The all-regimes corollary uses the
+earlier reliable families at and below capacity. The optional generic example
+combines attainment with the converse to obtain an `IsLeast` statement for
+the limiting rates.
+[Equivocation theorems](../LeanInfoTheory/Shannon/SourceChannelEquivocation.lean) · [Examples](../LeanInfoTheory/Examples/SourceChannelEquivocation.lean)
+
+## Shannon 1948 upstream programme, Step 5
+
+The [symbol-error converse](plans/shannon-1948-upstream.md#5-equivocation-lower-bound-and-the-symbol-error-converse)
+uses the uncertainty of the source word conditional on the channel output
+before decoding. The channel information bound gives at least
+`n * (entropy p - channelCapacity W)` nats for every encoder, including the
+empty block. The existing whole-word converse now reuses this inequality.
+For positive lengths, coordinate Fano and concavity of q-ary entropy bound
+equivocation per source symbol from above using the expected symbol-error
+fraction. Vanishing symbol error forces vanishing normalized equivocation and
+`entropy p ≤ channelCapacity W`. Above capacity one positive error floor
+applies to every positive length, encoder and decoder.
+[Equivocation](../LeanInfoTheory/Shannon/SourceChannelConverse.lean) · [Converse and error floor](../LeanInfoTheory/Shannon/SourceChannelSymbolConverse.lean) · [Examples](../LeanInfoTheory/Examples/SourceChannelSymbolConverse.lean)
+
+## Shannon 1948 upstream programme, Step 4
+
+The [fair-bit fidelity step](plans/shannon-1948-upstream.md#4-fair-bit-fidelity-exact-and-budgeted)
+minimizes single-symbol mutual information over all binary reconstruction
+channels. Binary Fano gives the lower bound at exact mismatch, and the
+binary symmetric channel attains it. For a budget at most one half, binary
+entropy is increasing throughout the feasible mismatch interval. For larger
+budgets, the channel with crossover one half already has zero mutual
+information. The endpoint examples distinguish one bit at exact mismatch one
+from zero bits at budget one. The supported module expresses both minima in
+nats and the optional examples apply them in bits.
+[Focused module](../LeanInfoTheory/Shannon/FairBitFidelity.lean) · [Examples](../LeanInfoTheory/Examples/FairBitFidelity.lean) · [Sources](references.md#fair-bit-reconstruction-under-hamming-distortion)
+
+## Shannon 1948 upstream programme, Step 3
+
+The [channel-capacity step](plans/shannon-1948-upstream.md#3-channel-row-entropy-and-a-usable-capacity-criterion)
+exposes the input-weighted sum of channel row entropies as output-given-input
+entropy. The lemma now lives beside the row formula for mutual information
+in `SemanticBridge.Convexity`, and the product-channel proof uses it there.
+For rows of common entropy, the channel objective reduces to output entropy
+minus that common value. One uniform-output witness gives both the capacity
+formula and an iff test for any candidate prior. The BSC objective reuses the
+common-row formula. In Figure 12a the four-symbol uniform prior and a two-symbol
+prior both attain one bit. A point prior gives a nonuniform output and falls
+short of capacity. [Capacity criterion](../LeanInfoTheory/Shannon/StandardChannelCapacity.lean) · [Worked example](../LeanInfoTheory/Examples/Figure12aCapacity.lean)
+
+## Shannon 1948 upstream programme, Step 2
+
+The [minimum-cover package](plans/shannon-1948-upstream.md#2-minimum-covers-and-fixed-length-source-coding)
+identifies the least cardinality carrying probability at least `q` with both
+the first mass-descending prefix length that reaches `q` and the least feasible
+deterministic source-code budget. The equivalence includes budget zero and
+target mass one. In the iid theorem one length threshold works for both the
+typical-set upper bound and the lower bound over every qualifying cover.
+For fixed `0 < q < 1` this gives the entropy rate. At full mass the count is
+the support size, which for a length-`n` iid law is the `n`th power of the
+one-symbol support size. The accepted mathematical scope is finite and iid.
+[Finite covers](../LeanInfoTheory/Probability/FiniteCover.lean) · [Coding equivalence](../LeanInfoTheory/Shannon/SourceCodingCover.lean) · [Iid rate](../LeanInfoTheory/Shannon/IidSourceCodingCover.lean)
+
+## Shannon 1948 upstream programme, Step 1
+
+Under the [approved symbol-error contract](plans/shannon-1948-upstream.md#1-symbol-error-achievability-at-capacity),
+the prefix encoder compresses the first `⌊ρ n⌋` source symbols and uses all
+`n` channel uses. The transmitted message law is the pushforward of the iid
+prefix through its actual source encoder. Expurgation controls its channel
+error even when that law is nonuniform. At positive entropy equal to capacity,
+per-length minimizers turn the prefix bounds for individual tolerances into
+one family with vanishing expected symbol error. At zero entropy a constant
+decoder recovers the pure source exactly. At a strict gap the released
+whole-block theorem already provides a family for both error criteria.
+[Prefix construction](../LeanInfoTheory/Shannon/SourceChannelPrefix.lean) · [Symbol-error endpoints](../LeanInfoTheory/Shannon/SourceChannelSymbolError.lean) · [Mathematical provenance](references.md#shannons-discrete-noisy-channel-theorem)
+
+The first compiled compatibility pass found that simplification in the new
+prefix proof generated a congruence lemma already owned by the released
+separation module. The review also identified an equation lemma shared with
+older examples. Targeted rewriting in the prefix limit and definitional
+reduction in the metric comparison avoid generating either declaration.
+
+## Shannon 1948 upstream programme, Step 0
+
+The lead approved the [upstream plan](plans/shannon-1948-upstream.md) on 29 November 2026 and selected its compatibility step. Development now checks reviewed additions against all three released API baselines. Published maintenance also checks the exact compiled v0.3.0 surface and producer. The [fixture commands](compatibility/README.md#development-after-v030) reproduce the distinction on a single clean growth fixture.
+
+The original tag and the revised maintenance checker both reproduced the exact 918-declaration contract. On a single clean 919-declaration fixture, development retained all three historical APIs and identified the single addition. The published checker rejected the extra compiled name. Renaming the explicit binder `h` to `hOutside` on `iid_toOuterMeasure_typeClass_eq_zero_of_not_support_subset` compiled in both example consumers. On the same type export the 601 and 811 comparisons passed, and the 918 comparison identified the changed binder. Separate fixtures caught the deleted declaration, changed simp membership, an unexpected root alias and each omitted import approval.
+
+Full published validation passed on the unchanged 918 declarations. Full development validation passed on the clean 919-declaration fixture, including 78 focused imports, 94 simp declarations, 92 lightweight-root exports and the axiom audit of 5,174 local constants. Both runs compiled the five README examples and ten website-guide examples and passed clean-tree hygiene. These local Windows runs used the pinned Lean 4.33.1 toolchain.
+
 ## Third release, 26 November 2026
 
 LeanInfoTheory v0.3.0 was published at `d12af2d34d49ee493f55c8924cebff815b2953be`. The tagged source passed its own clean suite, compiled compatibility and trust checks, finite-testing and coding-to-separation replays, and external Lake build. A fresh installation from the public `v0.3.0` tag built all nine caller roots. The separate v0.3.0 API provides the elaborated types and source links for 918 declarations in 77 supported modules. [Published release](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0) · [Versioned API](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/)

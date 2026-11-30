@@ -18,6 +18,7 @@ PAGES = (
 EXAMPLE_IDS = (
     "guide-entropy-pure", "guide-mi-nonneg",
     "guide-data-processing", "guide-markov-zero-cmi",
+    "shannon-equivocation", "shannon-prefix", "shannon-aep",
     "r3-finite-testing", "r3-one-shot", "r3-capacity",
     "r3-separation", "r3-prefix", "r3-types",
 )

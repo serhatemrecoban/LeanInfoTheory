@@ -1167,6 +1167,89 @@ edition, with contributions by Elizabeth L. Wilmer, 2017.
 
 ## Other available background
 
+### Fair-bit reconstruction under Hamming distortion
+
+In the corrected 1948 paper, §27 treats the frequency of symbol mismatches
+as a fidelity criterion. Section 28 fixes a valuation and minimizes mutual
+information over reconstruction laws at that value. Coban’s Shannon1948Lean
+SC07 formalizes this exact constraint for the fair bit and exhibits the
+binary symmetric channel as a minimizer. Cover and Thomas (1991), §13.3,
+Theorem 13.3.1, printed pp. 342–343, give the Bernoulli formula with an
+upper bound on Hamming distortion. The library specializes the budget
+formula to the fair source and proves both minima over all binary
+reconstruction channels in nats. The example converts the minima to bits.
+[SC07 exact minimum](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC07ExactDistortion.lean) · [Library theorems](../LeanInfoTheory/Shannon/FairBitFidelity.lean)
+
+### Shannon's row-entropy capacity calculation
+
+In the corrected 1948 paper, §16, Figure 12a (p. 27), each input selects one
+of two outputs with equal probability. The uniform input and the input
+giving equal weight to the first and third symbols both yield four
+equiprobable outputs. Cover and Thomas (1991), §8.2, Theorem 8.2.1, printed
+p. 190, give the weakly symmetric channel formula and uniform-input
+attainment. The library proves the formula whenever the rows have equal
+entropy and some prior produces uniform output. Its
+criterion characterizes every maximizing prior. Coban’s Shannon1948Lean
+formalization provides the numbered figure and the two attaining laws.
+[SC05 channel](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC05Figure12aChannel.lean) · [SC05 capacity and priors](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC05Figure12aCapacity.lean)
+
+### Shannon's high-probability sequences
+
+In Shannon's corrected 1948 paper, §7, Theorems 3 and 4 and Appendix 3 relate
+the mass of probable sequences to the count needed to reach a fixed interior
+probability threshold. Cover and Thomas (1991), §3.3, Theorem 3.3.1,
+printed pp. 55–56, treat smallest high-probability sets for iid sources.
+The library uses natural logarithms, includes the atom that crosses the
+threshold, and allows ties in any order. The finite support and zero-error
+endpoints follow from finite PMFs and the library's deterministic source codes.
+Coban's Shannon1948Lean SC04 supplied the case-study formulation and the
+common-length quantifier for the upper and lower bounds.
+[Finite cover count](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC04CoverCount.lean) · [Typical-sequence bounds](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC04TypicalSequences.lean)
+
+### Shannon's discrete noisy-channel theorem
+
+In the corrected *A Mathematical Theory of Communication* (1948), §13,
+Theorem 11 gives the discrete noisy-channel transmission criterion. Section 27
+identifies symbol mismatch frequency as a fidelity criterion. The development
+modules `Shannon.SourceChannelPrefix` and `Shannon.SourceChannelSymbolError`
+specialize this criterion to finite iid sources, finite memoryless channels
+and one channel use per source symbol. Coban’s Shannon1948Lean case study
+formalized the boundary via prefix recovery, padding and per-length minimization.
+The library proofs use LeanInfoTheory's source and channel codes and mathlib's
+Hamming distance. [Case-study metric](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC06SourceTransmission.lean) · [Finite prefix bound](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC08PrefixError.lean) · [Rate matching](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC08EndpointRates.lean) · [Capacity boundary](https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC08CapacityBoundary.lean)
+
+The converse in the development library formalizes Shannon §13, Theorem 11’s
+lower bound on equivocation above capacity for a finite iid source and a
+finite memoryless channel. It conditions on the received channel word.
+Applying the finite Fano inequality to each source coordinate given that
+word, then using concavity of q-ary entropy, relates equivocation to the
+expected fraction of symbol errors in §27’s criterion. Cover and Thomas
+(1991), §§2.11 and 8.13, provide the finite Fano and source–channel converse
+background. The library proves a single positive error floor over all
+positive block lengths and all deterministic codes.
+[Undivided bound](../LeanInfoTheory/Shannon/SourceChannelConverse.lean) · [Coordinate Fano and symbol-error converse](../LeanInfoTheory/Shannon/SourceChannelSymbolConverse.lean)
+
+The above-capacity achievability clause of the same Theorem 11 states that
+equivocation can approach the excess of source entropy over capacity.
+The finite iid, memoryless development uses the case study's reliable-prefix
+construction as formalized in the library. Data processing for the prefix
+projection and whole-prefix Fano give an upper bound under the same
+source/output law. Choosing an encoder minimizing equivocation at each
+length yields one family whose equivocation per source symbol converges
+to the lower bound.
+[Prefix recovery](../LeanInfoTheory/Shannon/SourceChannelPrefix.lean) · [Attainment proof](../LeanInfoTheory/Shannon/SourceChannelEquivocation.lean)
+
+The case study's discussion of unused channel inputs motivates a further finite
+capacity result. Polyanskiy and Wu (PW24), §5.2, Theorem 5.4 and Corollary 5.5,
+treat the optimal input/output saddle point and domination of induced outputs.
+Section 5.3 places the row divergences in the information-radius formulation.
+For finite PMFs the development proves the compensation identity for arbitrary
+comparison laws, the bound for every input row, equality on the support of
+an optimizer, and a test using the candidate's own mutual information. The
+three-row example distinguishes input optimality from producing an optimal
+output. These are new upstream proofs.
+[Case-study discussion](https://serhatemrecoban.github.io/Shannon1948Lean/discussion.html#unused-inputs) · [Channel KL](../LeanInfoTheory/Shannon/SemanticBridge/ChannelKL.lean) · [Optimality](../LeanInfoTheory/Shannon/ChannelCapacityOptimality.lean)
+
 ### Release 3 planning locators
 
 The [release 3 chunk map](plans/release-3-chunk-map.md) uses the same registered

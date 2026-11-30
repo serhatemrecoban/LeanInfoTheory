@@ -15,7 +15,9 @@ import LeanInfoTheory.Shannon.ProductChannelCapacity
 /-!
 # Lossless source–channel converse
 
-For an iid source and one memoryless channel use per symbol, weak Fano bounds
+For an iid source and one memoryless channel use per symbol, every encoder
+leaves at least `n * (entropy p - channelCapacity W)` nats of uncertainty about
+the source word given the channel output. Weak Fano bounds
 source entropy in terms of capacity and the actual reconstruction error of any
 deterministic word code. If a family's reconstruction error vanishes, its
 source entropy is at most the channel capacity (CT91 §8.13, PW24 §19.7).
@@ -43,6 +45,47 @@ private theorem mutualInfo_sourceOutput_le_inputOutput
     PMF.channelExtension_map_outputPair, PMF.channelJoint_map_snd, PMF.bind_deterministicChannel]
     using h
 
+/-- Source-word entropy conditional on the channel output word, in nats.
+The deterministic encoder acts before the memoryless channel. -/
+noncomputable def sourceChannelEquivocation {S : Type u} {X : Type v} {Y : Type w}
+    [Fintype S] [Fintype Y] (p : PMF S) (W : X → PMF Y) (n : ℕ)
+    (E : (Fin n → S) → (Fin n → X)) : ℝ :=
+  condEntropy (PMF.channelJoint (PMF.iid p n) (fun s => PMF.memorylessChannel W n (E s)))
+
+/-- The equivocation of every block encoder is at least the block length times
+the excess of source entropy over channel capacity. This includes length zero. -/
+theorem mul_entropy_sub_channelCapacity_le_sourceChannelEquivocation
+    {S : Type u} {X : Type v} {Y : Type w} [Fintype S] [Fintype X] [Nonempty X] [Fintype Y]
+    (p : PMF S) (W : X → PMF Y) (n : ℕ) (E : (Fin n → S) → (Fin n → X)) :
+    (n : ℝ) * (entropy p - channelCapacity W) ≤ sourceChannelEquivocation p W n E := by
+  let q := PMF.iid p n
+  let K := PMF.memorylessChannel W n
+  let J := PMF.channelJoint q (fun s => K (E s))
+  have hmi : mutualInfo J ≤ (n : ℝ) * channelCapacity W :=
+    (mutualInfo_sourceOutput_le_inputOutput q E K).trans
+      (mutualInfo_channelJoint_memorylessChannel_le W n (q.map E))
+  have hdecomp : (n : ℝ) * entropy p = mutualInfo J + condEntropy J := by
+    simp only [mutualInfo_eq_entropy_fstMarginal_sub_condEntropy, sub_add_cancel,
+      fstMarginal, J, PMF.channelJoint_map_fst, q, entropy_iid]
+  change _ ≤ condEntropy J
+  rw [mul_sub, hdecomp]
+  linarith only [hmi]
+
+/-- For a zero-capacity memoryless channel the output leaves the entire iid source
+block entropy as equivocation, for every encoder and every length. -/
+theorem sourceChannelEquivocation_eq_mul_entropy_of_channelCapacity_eq_zero
+    {S : Type u} {X : Type v} {Y : Type w} [Fintype S] [Fintype X] [Nonempty X] [Fintype Y]
+    (p : PMF S) (W : X → PMF Y) (hC : channelCapacity W = 0) (n : ℕ)
+    (E : (Fin n → S) → Fin n → X) :
+    sourceChannelEquivocation p W n E = (n : ℝ) * entropy p := by
+  apply le_antisymm
+  · let J := PMF.channelJoint (PMF.iid p n) (fun s => PMF.memorylessChannel W n (E s))
+    have h := condEntropy_le_entropy_fstMarginal J
+    change sourceChannelEquivocation p W n E ≤ entropy (J.map Prod.fst) at h
+    simpa only [J, PMF.channelJoint_map_fst, entropy_iid] using h
+  · simpa only [hC, sub_zero] using
+      mul_entropy_sub_channelCapacity_le_sourceChannelEquivocation p W n E
+
 /-- For every deterministic word encoder and reconstruction decoder, the iid
 source block entropy is bounded by the block capacity plus the weak Fano
 penalty for its actual reconstruction error. The undivided bound includes
@@ -53,22 +96,14 @@ theorem mul_entropy_le_mul_channelCapacity_add_error
     (E : (Fin n → S) → (Fin n → X)) (D : (Fin n → Y) → (Fin n → S)) :
     (n : ℝ) * entropy p ≤ (n : ℝ) * channelCapacity W + Real.log 2 +
       sourceChannelErrorProbability p W n E D * (n : ℝ) * Real.log (Fintype.card S : ℝ) := by
-  let q := PMF.iid p n
-  let K := PMF.memorylessChannel W n
-  let J := PMF.channelJoint q (fun s => K (E s))
-  have hmi : mutualInfo J ≤ (n : ℝ) * channelCapacity W :=
-    (mutualInfo_sourceOutput_le_inputOutput q E K).trans
-      (mutualInfo_channelJoint_memorylessChannel_le W n (q.map E))
-  have hdecomp : (n : ℝ) * entropy p = mutualInfo J + condEntropy J := by
-    simp only [mutualInfo_eq_entropy_fstMarginal_sub_condEntropy, sub_add_cancel,
-      fstMarginal, J, PMF.channelJoint_map_fst, q, entropy_iid]
+  let J := PMF.channelJoint (PMF.iid p n) (fun s => PMF.memorylessChannel W n (E s))
   have hf := condEntropy_fano_weak J D
   change condEntropy J ≤ Real.log 2 + sourceChannelErrorProbability p W n E D *
     Real.log (Fintype.card (Fin n → S) : ℝ) at hf
   rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow, ← mul_assoc] at hf
-  calc
-    (n : ℝ) * entropy p = mutualInfo J + condEntropy J := hdecomp
-    _ ≤ _ := (add_le_add hmi hf).trans_eq (add_assoc _ _ _).symm
+  have h := mul_entropy_sub_channelCapacity_le_sourceChannelEquivocation p W n E
+  change (n : ℝ) * (entropy p - channelCapacity W) ≤ condEntropy J at h
+  linarith only [h, hf]
 
 /-- With one memoryless channel use per iid source symbol, vanishing block
 reconstruction error for any given deterministic encoder and decoder families

@@ -56,8 +56,8 @@ def commit(source: Path, message: str, *, allow_empty: bool = False) -> str:
     return git(source, "rev-parse", "HEAD").decode().strip()
 
 
-def prepare(out: Path) -> None:
-    out.mkdir(exist_ok=False)
+def prepare(out: Path, *, release: str = published.SOURCE, cache_root: Path = ROOT) -> None:
+    out.mkdir(parents=True, exist_ok=False)
     source = out / "s"
     head = git(ROOT, "rev-parse", "HEAD").decode().strip()
     hooks = out / "empty-hooks"
@@ -74,13 +74,13 @@ def prepare(out: Path) -> None:
     check.require(git(source, "rev-parse", "v0.2.0").decode().strip() == published.TAG and
                   git(source, "rev-parse", "v0.2.0^{commit}").decode().strip() == published.SOURCE,
                   "immutable v0.2.0 tag identity mismatch")
-    git(source, "merge-base", "--is-ancestor", published.SOURCE, "HEAD")
-    git(source, "restore", "--source=" + published.SOURCE, "--staged", "--worktree", "--", *SURFACE)
-    packages = (ROOT / ".lake/packages").resolve()
+    git(source, "merge-base", "--is-ancestor", release, "HEAD")
+    git(source, "restore", "--source=" + release, "--staged", "--worktree", "--", *SURFACE)
+    packages = (cache_root / ".lake/packages").resolve(strict=True)
     lake = source / ".lake"
     lake.mkdir()
-    check.unredirected_tree(ROOT / ".lake/build")
-    shutil.copytree(ROOT / ".lake/build", lake / "build")
+    check.unredirected_tree(cache_root / ".lake/build")
+    shutil.copytree(cache_root / ".lake/build", lake / "build")
     check.unredirected_tree(lake / "build")
     if os.name == "nt":
         subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
@@ -91,15 +91,15 @@ def prepare(out: Path) -> None:
         (lake / "packages").symlink_to(packages, target_is_directory=True)
     check.require((lake / "packages").resolve() == packages, "wrong dependency cache")
     run(["lake", "--wfail", "build", "LeanInfoTheory.Shannon"], source, out, "warm-build")
-    write(out / "prepared.json", {"head": head, "release": published.SOURCE, "source": str(source),
+    write(out / "prepared.json", {"head": head, "release": release, "source": str(source),
                                   "shared_packages": str(packages)})
 
 
-def check_release_bytes(source: Path) -> dict:
+def check_release_bytes(source: Path, *, release: str = published.SOURCE, frozen: tuple = FROZEN) -> dict:
     """Compare physical bytes to the tag's Git blobs, without a text filter."""
     names = {p.relative_to(source).as_posix() for p in (source / "LeanInfoTheory").rglob("*") if p.is_file()}
-    names.update((*SURFACE[1:], *FROZEN, *check.CONFIGURATION))
-    tree = git(source, "ls-tree", "-rz", published.SOURCE, "--", *SURFACE, *FROZEN, *check.CONFIGURATION)
+    names.update((*SURFACE[1:], *frozen, *check.CONFIGURATION))
+    tree = git(source, "ls-tree", "-rz", release, "--", *SURFACE, *frozen, *check.CONFIGURATION)
     blobs = {}
     for record in tree.split(b"\0"):
         if record:

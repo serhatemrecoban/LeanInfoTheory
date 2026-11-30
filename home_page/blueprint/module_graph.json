@@ -6,8 +6,8 @@
     "Semantic bridge layer",
     "Non-stable anchors"
   ],
-  "local_edge_count": 378,
-  "module_count": 149,
+  "local_edge_count": 429,
+  "module_count": 166,
   "modules": [
     {
       "external_imports": [],
@@ -68,6 +68,19 @@
       "path": "LeanInfoTheory/Probability/FiniteChannel.lean",
       "root_reachable": false,
       "summary": "Type-generic PMF channel constructions and their elementary laws."
+    },
+    {
+      "external_imports": [
+        "Mathlib.Data.Fin.Tuple.Sort"
+      ],
+      "layer": "Shared foundation",
+      "local_imports": [
+        "LeanInfoTheory.Probability.Finite"
+      ],
+      "name": "LeanInfoTheory.Probability.FiniteCover",
+      "path": "LeanInfoTheory/Probability/FiniteCover.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
     },
     {
       "external_imports": [],
@@ -200,6 +213,7 @@
         "LeanInfoTheory",
         "LeanInfoTheory.Probability.BinaryTesting",
         "LeanInfoTheory.Probability.Coupling",
+        "LeanInfoTheory.Probability.FiniteCover",
         "LeanInfoTheory.Probability.FiniteProduct",
         "LeanInfoTheory.Probability.FiniteTopology",
         "LeanInfoTheory.Probability.Iid",
@@ -209,6 +223,7 @@
         "LeanInfoTheory.Probability.TotalVariation",
         "LeanInfoTheory.Probability.TotalVariationTopology",
         "LeanInfoTheory.Shannon.ChannelCapacity",
+        "LeanInfoTheory.Shannon.ChannelCapacityOptimality",
         "LeanInfoTheory.Shannon.ChannelCode",
         "LeanInfoTheory.Shannon.ChannelCodeExpurgation",
         "LeanInfoTheory.Shannon.ChannelCoding",
@@ -217,8 +232,10 @@
         "LeanInfoTheory.Shannon.CodingRate",
         "LeanInfoTheory.Shannon.Continuity",
         "LeanInfoTheory.Shannon.EmpiricalPMF",
+        "LeanInfoTheory.Shannon.FairBitFidelity",
         "LeanInfoTheory.Shannon.Fano",
         "LeanInfoTheory.Shannon.IidInformationDensity",
+        "LeanInfoTheory.Shannon.IidSourceCodingCover",
         "LeanInfoTheory.Shannon.InformationDensity",
         "LeanInfoTheory.Shannon.OperationalCapacity",
         "LeanInfoTheory.Shannon.OperationalExpurgation",
@@ -230,9 +247,14 @@
         "LeanInfoTheory.Shannon.SemanticBridge",
         "LeanInfoTheory.Shannon.SourceChannelCode",
         "LeanInfoTheory.Shannon.SourceChannelConverse",
+        "LeanInfoTheory.Shannon.SourceChannelEquivocation",
+        "LeanInfoTheory.Shannon.SourceChannelPrefix",
         "LeanInfoTheory.Shannon.SourceChannelSeparation",
+        "LeanInfoTheory.Shannon.SourceChannelSymbolConverse",
+        "LeanInfoTheory.Shannon.SourceChannelSymbolError",
         "LeanInfoTheory.Shannon.SourceCoding",
         "LeanInfoTheory.Shannon.SourceCodingAsymptotic",
+        "LeanInfoTheory.Shannon.SourceCodingCover",
         "LeanInfoTheory.Shannon.StandardChannelCapacity",
         "LeanInfoTheory.Shannon.Topology",
         "LeanInfoTheory.Shannon.TypeClassBounds",
@@ -270,6 +292,19 @@
       ],
       "name": "LeanInfoTheory.Shannon.ChannelCapacity",
       "path": "LeanInfoTheory/Shannon/ChannelCapacity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Probability.FiniteMixture",
+        "LeanInfoTheory.Shannon.ChannelCapacity",
+        "LeanInfoTheory.Shannon.SemanticBridge.ChannelKL"
+      ],
+      "name": "LeanInfoTheory.Shannon.ChannelCapacityOptimality",
+      "path": "LeanInfoTheory/Shannon/ChannelCapacityOptimality.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -418,6 +453,18 @@
       "external_imports": [],
       "layer": "Finite Shannon layer",
       "local_imports": [
+        "LeanInfoTheory.Shannon.Fano",
+        "LeanInfoTheory.Shannon.StandardChannelCapacity"
+      ],
+      "name": "LeanInfoTheory.Shannon.FairBitFidelity",
+      "path": "LeanInfoTheory/Shannon/FairBitFidelity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
         "LeanInfoTheory.Shannon.BinaryEntropy",
         "LeanInfoTheory.Shannon.EntropyBounds",
         "LeanInfoTheory.Shannon.SemanticBridge.Theorems"
@@ -451,6 +498,19 @@
       ],
       "name": "LeanInfoTheory.Shannon.IidInformationDensity",
       "path": "LeanInfoTheory/Shannon/IidInformationDensity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Probability.FiniteCover",
+        "LeanInfoTheory.Shannon.CodingRate",
+        "LeanInfoTheory.Shannon.SemanticBridge.AEP"
+      ],
+      "name": "LeanInfoTheory.Shannon.IidSourceCodingCover",
+      "path": "LeanInfoTheory/Shannon/IidSourceCodingCover.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -606,6 +666,30 @@
       "external_imports": [],
       "layer": "Finite Shannon layer",
       "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelSymbolConverse"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceChannelEquivocation",
+      "path": "LeanInfoTheory/Shannon/SourceChannelEquivocation.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.OperationalCapacity",
+        "LeanInfoTheory.Shannon.OperationalExpurgation",
+        "LeanInfoTheory.Shannon.SourceCodingAsymptotic"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceChannelPrefix",
+      "path": "LeanInfoTheory/Shannon/SourceChannelPrefix.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
         "LeanInfoTheory.Shannon.OperationalCapacity",
         "LeanInfoTheory.Shannon.OperationalExpurgation",
         "LeanInfoTheory.Shannon.SourceChannelCode",
@@ -613,6 +697,35 @@
       ],
       "name": "LeanInfoTheory.Shannon.SourceChannelSeparation",
       "path": "LeanInfoTheory/Shannon/SourceChannelSeparation.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelConverse",
+        "LeanInfoTheory.Shannon.SourceChannelSymbolError"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceChannelSymbolConverse",
+      "path": "LeanInfoTheory/Shannon/SourceChannelSymbolConverse.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.Fintype.Lattice",
+        "Mathlib.InformationTheory.Hamming"
+      ],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Probability.TotalVariation",
+        "LeanInfoTheory.Shannon.SourceChannelPrefix",
+        "LeanInfoTheory.Shannon.SourceChannelSeparation"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceChannelSymbolError",
+      "path": "LeanInfoTheory/Shannon/SourceChannelSymbolError.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -639,6 +752,18 @@
       ],
       "name": "LeanInfoTheory.Shannon.SourceCodingAsymptotic",
       "path": "LeanInfoTheory/Shannon/SourceCodingAsymptotic.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Probability.FiniteCover",
+        "LeanInfoTheory.Shannon.SourceCoding"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceCodingCover",
+      "path": "LeanInfoTheory/Shannon/SourceCodingCover.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -752,6 +877,7 @@
       "layer": "Semantic bridge layer",
       "local_imports": [
         "LeanInfoTheory.Shannon.SemanticBridge.AEP",
+        "LeanInfoTheory.Shannon.SemanticBridge.ChannelKL",
         "LeanInfoTheory.Shannon.SemanticBridge.Conditional",
         "LeanInfoTheory.Shannon.SemanticBridge.ConditionalKL",
         "LeanInfoTheory.Shannon.SemanticBridge.Convexity",
@@ -791,6 +917,17 @@
       ],
       "name": "LeanInfoTheory.Shannon.SemanticBridge.AEP",
       "path": "LeanInfoTheory/Shannon/SemanticBridge/AEP.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Semantic bridge layer",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.SemanticBridge.ConditionalKL"
+      ],
+      "name": "LeanInfoTheory.Shannon.SemanticBridge.ChannelKL",
+      "path": "LeanInfoTheory/Shannon/SemanticBridge/ChannelKL.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -1071,6 +1208,7 @@
         "LeanInfoTheory.Examples.AEP",
         "LeanInfoTheory.Examples.BinaryTesting",
         "LeanInfoTheory.Examples.ChannelCapacity",
+        "LeanInfoTheory.Examples.ChannelCapacityOptimality",
         "LeanInfoTheory.Examples.ChannelCode",
         "LeanInfoTheory.Examples.ChannelCodeExpurgation",
         "LeanInfoTheory.Examples.ChannelCoding",
@@ -1090,7 +1228,9 @@
         "LeanInfoTheory.Examples.CouplingFano",
         "LeanInfoTheory.Examples.CouplingGluing",
         "LeanInfoTheory.Examples.CouplingTransport",
+        "LeanInfoTheory.Examples.FairBitFidelity",
         "LeanInfoTheory.Examples.Fano",
+        "LeanInfoTheory.Examples.Figure12aCapacity",
         "LeanInfoTheory.Examples.FiniteFamily",
         "LeanInfoTheory.Examples.FiniteFamilyInformation",
         "LeanInfoTheory.Examples.FiniteProduct",
@@ -1118,10 +1258,14 @@
         "LeanInfoTheory.Examples.RandomCodebook",
         "LeanInfoTheory.Examples.SourceChannelCode",
         "LeanInfoTheory.Examples.SourceChannelConverse",
+        "LeanInfoTheory.Examples.SourceChannelEquivocation",
         "LeanInfoTheory.Examples.SourceChannelSeparation",
         "LeanInfoTheory.Examples.SourceChannelSeparationPackage",
+        "LeanInfoTheory.Examples.SourceChannelSymbolConverse",
+        "LeanInfoTheory.Examples.SourceChannelSymbolError",
         "LeanInfoTheory.Examples.SourceCoding",
         "LeanInfoTheory.Examples.SourceCodingAsymptotic",
+        "LeanInfoTheory.Examples.SourceCodingCover",
         "LeanInfoTheory.Examples.SourceCodingTypicalSet",
         "LeanInfoTheory.Examples.StandardChannelCapacity",
         "LeanInfoTheory.Examples.StandardChannels",
@@ -1176,6 +1320,18 @@
       ],
       "name": "LeanInfoTheory.Examples.ChannelCapacity",
       "path": "LeanInfoTheory/Examples/ChannelCapacity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.ChannelCapacityOptimality",
+        "LeanInfoTheory.Shannon.SemanticBridge.Convexity"
+      ],
+      "name": "LeanInfoTheory.Examples.ChannelCapacityOptimality",
+      "path": "LeanInfoTheory/Examples/ChannelCapacityOptimality.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -1411,12 +1567,35 @@
       "external_imports": [],
       "layer": "Non-stable anchors",
       "local_imports": [
+        "LeanInfoTheory.Shannon.FairBitFidelity",
+        "LeanInfoTheory.Shannon.Units"
+      ],
+      "name": "LeanInfoTheory.Examples.FairBitFidelity",
+      "path": "LeanInfoTheory/Examples/FairBitFidelity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
         "LeanInfoTheory.Shannon.Fano"
       ],
       "name": "LeanInfoTheory.Examples.Fano",
       "path": "LeanInfoTheory/Examples/Fano.lean",
       "root_reachable": false,
       "summary": "Perfect-decoder, singleton-source, and nonzero-error examples for the finite Fano API."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.StandardChannelCapacity"
+      ],
+      "name": "LeanInfoTheory.Examples.Figure12aCapacity",
+      "path": "LeanInfoTheory/Examples/Figure12aCapacity.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
     },
     {
       "external_imports": [],
@@ -1737,6 +1916,18 @@
       "external_imports": [],
       "layer": "Non-stable anchors",
       "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelEquivocation",
+        "LeanInfoTheory.Shannon.StandardChannelCapacity"
+      ],
+      "name": "LeanInfoTheory.Examples.SourceChannelEquivocation",
+      "path": "LeanInfoTheory/Examples/SourceChannelEquivocation.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
         "LeanInfoTheory.Examples.StochasticChannels",
         "LeanInfoTheory.Shannon.SourceChannelSeparation",
         "LeanInfoTheory.Shannon.StandardChannelCapacity"
@@ -1762,6 +1953,30 @@
       "external_imports": [],
       "layer": "Non-stable anchors",
       "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelSymbolConverse",
+        "LeanInfoTheory.Shannon.StandardChannelCapacity"
+      ],
+      "name": "LeanInfoTheory.Examples.SourceChannelSymbolConverse",
+      "path": "LeanInfoTheory/Examples/SourceChannelSymbolConverse.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelSymbolError",
+        "LeanInfoTheory.Shannon.StandardChannelCapacity"
+      ],
+      "name": "LeanInfoTheory.Examples.SourceChannelSymbolError",
+      "path": "LeanInfoTheory/Examples/SourceChannelSymbolError.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
         "LeanInfoTheory.Shannon.SourceCoding"
       ],
       "name": "LeanInfoTheory.Examples.SourceCoding",
@@ -1777,6 +1992,20 @@
       ],
       "name": "LeanInfoTheory.Examples.SourceCodingAsymptotic",
       "path": "LeanInfoTheory/Examples/SourceCodingAsymptotic.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.IidSourceCodingCover",
+        "LeanInfoTheory.Shannon.SourceCodingCover"
+      ],
+      "name": "LeanInfoTheory.Examples.SourceCodingCover",
+      "path": "LeanInfoTheory/Examples/SourceCodingCover.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -1974,5 +2203,5 @@
   "root": "LeanInfoTheory",
   "root_reachable_count": 5,
   "schema": "lean-info-theory.module-graph.v1",
-  "separate_import_count": 144
+  "separate_import_count": 161
 }

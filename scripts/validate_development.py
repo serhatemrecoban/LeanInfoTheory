@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the development CI gates while retaining the v0.1.0 and v0.2.0 APIs."""
+"""Run the development CI gates while retaining the v0.1.0, v0.2.0 and v0.3.0 APIs."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import validate_release as release
 import release3_state as r3
 
 
-# Only the build workflow differs from the reviewed published-maintenance route.
+# The development branch uses the reviewed build workflow.
 DEVELOPMENT_CI_SHA256 = "b3907b8b8b01600147e8fbc2e6fd03cf1a23b5567c1b6a71bd57b7a57c4c5188"
 
 

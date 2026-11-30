@@ -224,21 +224,16 @@ to an approved plan.
 
 ## Validation
 
-On the published v0.2.0 maintenance branch, run
-`python scripts/validate_published.py` (or add `static` for just the static
-checks). It checks the maintained citation and promotion workflow alongside
-the frozen release contracts. Use the tagged validator for the exact tagged
-snapshot and the focused build, documentation and trust commands below.
+On published maintenance, run `python scripts/validate_published.py` for the
+exact compiled release contract, citation and promotion checks. Use the tagged
+validator when replaying the original tagged snapshot.
 
-On the Release 3 development checkout, CI uses `scripts/validate_development.py`.
-Use its `static` gate for source and policy checks, `compatibility` for compiled
-retention of the 601 and 811 declarations, and `trust` for the independent
-historical comparison, current boundaries and axiom audit. At the third-release
-freeze the compatibility gate also checks all 918 declarations against the
-independently reviewed v0.3.0 capture. The final candidate must carry the
-approved contract and its digest envelope. See the
-[compatibility guide](docs/compatibility/README.md) for the release controls
-and matched growth fixtures. Run focused Lake targets through the shared
+On development after v0.3.0, CI uses `scripts/validate_development.py`. Use
+`static` for source and policy checks, `compatibility` for compiled retention
+of the 601, 811 and 918 released declarations with reviewed growth, and
+`trust` for the independent historical comparison, current boundaries and
+the axiom audit. See the [compatibility guide](docs/compatibility/README.md)
+for the release controls and matched growth fixtures. Run focused Lake targets through the shared
 release validator:
 
 ```powershell
@@ -262,7 +257,7 @@ Lake build, the eight-target warning-as-error build, independently compiles all
 marked README Lean examples and all maintained website-guide examples with
 warnings as errors, checks exact direct-import
 closures for all current supported modules, rebuilds and compares retained
-signatures/imports/root exports against both released contracts, audits exact current
+signatures/imports/root exports against all three released contracts, audits exact current
 inventory/owners and reviewed `simp` sets, runs the full project axiom audit, checks exact
 package/preliminary legal and release-documentation metadata, checks the
 website, and performs final repository hygiene. It is the routine suite and

@@ -1,21 +1,23 @@
 # Historical and current API evidence
 
-## Development after v0.2.0
+## Development after v0.3.0
 
-Run `python -B scripts/validate_development.py` on a clean development checkpoint to run the same static checks, default warning-as-error Lake build and compiled checks as routine CI. While working in a dirty checkout, use its `static`, `compatibility` or `trust` commands. For an individual Lean target, use `python scripts/validate_release.py focused <target>`.
+Run `python -B scripts/validate_development.py` on a clean development checkpoint to exercise the CI gates. Its `compatibility` command compiles the current Shannon umbrella, exports the current public types, and compares the same export against the 601, 811 and 918 declarations released in v0.1.0, v0.2.0 and v0.3.0. It reports additions since each of the last two releases. The comparisons preserve released types, owners, focused visibility and imports, root aliases and simp membership. The current policy governs additions to supported imports, simp and root exports. A new module and its import into the full umbrella each need their own approval in `current-api-policy.json`. Use `trust` to include the independent historical check, the current environment and the all-project axiom audit.
 
-The development comparison checks the freshly compiled surface against the 811 released v0.2.0 declarations. It retains their kinds, owners, elaborated types, focused visibility and imports, root aliases and simp membership. It reports additional names separately. New supported modules and additions to the full umbrella require their respective records in `current-api-policy.json`. The trust gate also runs the independent historical 601 comparison, checks the current imports and environment, and audits all project axioms. The v0.2.0 contract and its approval envelope are pinned to their published bytes.
+On a clean published-maintenance checkout, `python -B scripts/validate_published.py` also runs the exact compiled contract check. It compares the complete declaration list, manifest, compiled boundaries, expected policy and producer fingerprint with the reviewed release capture. A documented addition can pass development and still fail this exact check. To replay the immutable release, use `python -B scripts/check_candidate_api_compatibility.py check` from the detached v0.3.0 tag with its own scripts.
 
-Use the tagged checker on the exact tagged checkout to replay release evidence. Use `scripts/validate_published.py` on the published-maintenance checkout to check its citation, workflows and exact retained surface. The development route has its own reviewed build-workflow identity and reuses the published citation and promotion guards.
+Trust checks require private project build outputs. If a local Lake artifact cache restores outputs as hardlinks, set `$env:LAKE_ARTIFACT_CACHE = 'false'` for the PowerShell session (on POSIX, `export LAKE_ARTIFACT_CACHE=false`) before building the fixture. For an existing fixture, start with private copies of any affected build outputs. The pinned dependency cache can still be shared.
 
-To repeat the matched Lean fixtures, choose a fresh ignored directory such as `tmp/gq-local` and run these commands from the development checkout:
+The following commands exercise the post-v0.3.0 controls in a fresh ignored fixture. The fixture uses its own Git history and project build outputs. If the development checkout has no warm build, pass `--cache-root <warm-checkout>` to `prepare` to supply the pinned dependencies and an initial project build.
 
 ```powershell
-python -B scripts/compatibility/run_development_fixtures.py prepare tmp/gq-local
-python -B scripts/compatibility/run_development_fixtures.py check tmp/gq-local
+python -B scripts/compatibility/run_post_v03_fixtures.py prepare tmp/gq-v03
+python -B scripts/compatibility/run_post_v03_fixtures.py check tmp/gq-v03
 ```
 
-The fixture has its own local Git history and project build outputs. The run compares the released surface, a compiling signature mutation and a documented addition with each import approval independently withheld. It compiles the focused, umbrella and lightweight-root consumers and restores the approved addition at a clean fixture checkpoint. Run `python -B scripts/validate_development.py` from that fixture's `s` directory to exercise the complete development CI commands on the growing surface.
+To run the two groups separately, prepare a fresh directory for each and pass `--group retention` or `--group growth` to `check`. The default runs both.
+
+The fixture checks a v0.3.0-only signature change and exercises import approvals. It runs the published and development entry points against the same clean commit with one extra declaration. The earlier v0.2.0 fixture can be replayed from its matching historical checkout using `scripts/compatibility/run_development_fixtures.py`.
 
 `docs/v0.1-public-api.json` is the immutable released inventory.
 `docs/current-public-api.json` is generated from the evolving source, using the

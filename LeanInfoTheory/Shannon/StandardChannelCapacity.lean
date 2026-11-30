@@ -18,6 +18,11 @@ import LeanInfoTheory.Shannon.Units
 /-!
 # Information capacity of standard finite channels
 
+For a channel whose rows have common entropy `h`, every input objective is
+the output entropy minus `h`. If some input yields uniform output, capacity
+is `log |B| - h`, and the maximizing inputs are exactly those yielding uniform
+output. This includes the weakly symmetric channels of CT91, Theorem 8.2.1.
+
 A noiseless channel preserves the input entropy. Its information capacity is the
 logarithm of the finite input alphabet size, attained by the uniform input law.
 An input-independent channel has zero mutual information for every input law,
@@ -45,6 +50,45 @@ open scoped BigOperators
 namespace LeanInfoTheory.Shannon
 
 universe u v
+
+/-- When every channel row has entropy `h`, mutual information under any
+input law is the output entropy minus `h`, in nats. -/
+theorem mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq
+    {A : Type u} {B : Type v} [Fintype A] [Fintype B]
+    (p : PMF A) (W : A → PMF B) {h : ℝ} (hrow : ∀ a, entropy (W a) = h) :
+    mutualInfo (PMF.channelJoint p W) = entropy (p.bind W) - h := by
+  rw [mutualInfo_channelJoint_eq_entropy_bind_sub_sum]
+  simp_rw [hrow]
+  rw [← Finset.sum_mul, p.sum_toReal, one_mul]
+
+/-- When every channel row has entropy `h` and a uniform output is attainable,
+capacity is the logarithm of the output alphabet size minus `h`, in nats. -/
+theorem channelCapacity_eq_log_card_sub_of_row_entropy_eq
+    {A : Type u} {B : Type v} [Fintype A] [Nonempty A] [Fintype B] [Nonempty B]
+    (W : A → PMF B) {h : ℝ} (hrow : ∀ a, entropy (W a) = h)
+    (huniform : ∃ r : PMF A, r.bind W = PMF.uniformOfFintype B) :
+    channelCapacity W = Real.log (Fintype.card B) - h := by
+  apply le_antisymm
+  · apply (channelCapacity_le_iff W _).2
+    intro p
+    rw [mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq p W hrow]
+    exact sub_le_sub_right (entropy_le_log_card (p.bind W)) h
+  · obtain ⟨r, hr⟩ := huniform
+    have bound := mutualInfo_channelJoint_le_channelCapacity r W
+    rwa [mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq r W hrow,
+      hr, entropy_uniformOfFintype] at bound
+
+/-- For equal-entropy rows and an attainable uniform output, a supplied input
+law achieves capacity exactly when its output distribution is uniform. -/
+theorem mutualInfo_channelJoint_eq_channelCapacity_iff_bind_eq_uniformOfFintype
+    {A : Type u} {B : Type v} [Fintype A] [Nonempty A] [Fintype B] [Nonempty B]
+    (p : PMF A) (W : A → PMF B) {h : ℝ} (hrow : ∀ a, entropy (W a) = h)
+    (huniform : ∃ r : PMF A, r.bind W = PMF.uniformOfFintype B) :
+    mutualInfo (PMF.channelJoint p W) = channelCapacity W ↔
+      p.bind W = PMF.uniformOfFintype B := by
+  rw [mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq p W hrow,
+    channelCapacity_eq_log_card_sub_of_row_entropy_eq W hrow huniform, sub_left_inj]
+  exact entropy_eq_log_card_iff_eq_uniformOfFintype (p.bind W)
 
 private theorem noiseless_objective {A : Type u} [Fintype A] (p : PMF A) :
     mutualInfo (PMF.channelJoint p (PMF.deterministicChannel (id : A → A))) =
@@ -123,10 +167,9 @@ both crossover endpoints are included. -/
 theorem mutualInfo_channelJoint_binarySymmetricChannel
     (p : PMF Bool) (ε : NNReal) (hε : ε ≤ 1) :
     mutualInfo (PMF.channelJoint p (PMF.binarySymmetricChannel ε hε)) =
-      entropy (p.bind (PMF.binarySymmetricChannel ε hε)) - Real.binEntropy (ε : ℝ) := by
-  rw [mutualInfo_channelJoint_eq_entropy_bind_sub_sum]
-  simp_rw [binarySymmetricChannel_row_entropy]
-  rw [← Finset.sum_mul, PMF.sum_toReal, one_mul]
+      entropy (p.bind (PMF.binarySymmetricChannel ε hε)) - Real.binEntropy (ε : ℝ) :=
+  mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq p _
+    (binarySymmetricChannel_row_entropy ε hε)
 
 private theorem binarySymmetricChannel_objective_le
     (p : PMF Bool) (ε : NNReal) (hε : ε ≤ 1) :
