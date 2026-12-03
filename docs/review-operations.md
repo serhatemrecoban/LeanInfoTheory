@@ -24,7 +24,7 @@ success; exit 2 is refusal with a reason. `call` accepts
 `{"method":"inspect","args":[],"kwargs":{}}` and only allowlisted `api` methods;
 importing `project.py` uses the same interfaces. Never patch journals to fix refusal.
 
-Canonical chunks are `C9` through `C40`; `C09` aliases normalize storage to `C9`.
+Canonical chunks run from `C9` through `C69`. The `C09` alias uses `C9` storage.
 Use exact approved step IDs (`C9.01`, etc.); an approved padded `C09.01` is also
 accepted but never silently rewritten to a different plan ID.
 Prefixes are `lit-review:`, `lit-message:`, `lit-finding:`, and `lit-auth:`; owned
@@ -102,9 +102,13 @@ and step review with its own identity, approved plan and step selection.
 ## Plan and session contract
 
 In rendered PLAN and STEP requests, C9--C24 use the
-[post-release map](plans/post-release-chunk-map.md) and C25--C40 use the
-[Release 3 map](plans/release-3-chunk-map.md) for programme context. Review the
-exact chunk plan and its criteria. Planning needs a separate instruction, and
+[post-release map](plans/post-release-chunk-map.md), C25--C40 use the
+[Release 3 map](plans/release-3-chunk-map.md), and C41--C69 use the
+[post-v0.3 map](plans/post-v0.3-chunk-map.md) for programme context.
+For C41--C69, supply the exact chunk plan as `contract.plan_path`. The recorder
+rejects a programme map in that field. Both inline and verified-file requests
+include the map and the chunk plan in the source inventory and reading list.
+Review the exact chunk plan and its criteria. Planning needs a separate instruction, and
 plan review assesses a proposal only. The C24.05 and C24.06 exceptions below
 apply only to their original steps.
 Do not create dummy plans or retrospective automation acceptance for Chunks 1--8.
@@ -245,7 +249,7 @@ There is no required threshold, failed inline attempt, or separate lead prompt.
 
 ## Validation and plan review
 
-For C25–C40, use the development CI gates and the library's focused build commands:
+For C25–C69, use the development CI gates and the library's focused build commands.
 
 ```text
 python scripts/validate_release.py focused <targets>
@@ -267,8 +271,13 @@ Windows needs Zig 0.16.0 via `LEANINFOTHEORY_ZIG`; file mode is local-only and
 `DOCGEN_SRC=github` needs a clean exact-commit checkout. Serialize artifact-producing
 Lean builds and inspect diagnostics. Match the development qualification evidence
 to the actual checkout before the first public addition. The
-[compatibility guide](compatibility/README.md) describes the two retained
-comparisons, approval fixtures and separate exact-release replay.
+[compatibility guide](compatibility/README.md) describes the applicable approval
+fixtures and exact-release replay. C25–C40 compare the two historical releases.
+For C41–C69 the development compatibility gate compares the current export with
+v0.1.0 (601 declarations), v0.2.0 (811) and v0.3.0 (918). Its `trust` gate
+also checks the current boundaries and axioms. The C41 map identifies the
+integrated development baseline and the fixtures for retained declarations and
+additive growth.
 
 For `plan-*` sessions use `plan_review_request`, `plan_review_record` stages
 `INTENT`, `SUBMISSION`, `REPORT`, `reconcile_plan_review(decisions)`, then

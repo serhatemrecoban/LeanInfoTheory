@@ -149,10 +149,10 @@ class Release3WorkflowTests(unittest.TestCase):
     def test_refused_chunk_and_storage_paths_create_no_records(self):
         f = self.f
         project.setup(f.root, f.user(), test=True)
-        for chunk in ("C8", "C41", "C025", "C25/../C24"):
+        for chunk in ("C8", "C70", "C025", "C25/../C24"):
             with self.subTest(chunk=chunk), self.assertRaisesRegex(helpers.Refusal, "CHUNK_BINDING"):
                 project.bind(f.root, chunk, f.parent, f.reviewer, f.creation(), f.user(), test=True)
-        for path in ("chunks/C09", "chunks/C8", "chunks/C41/execution", "chunks/C025/plan-fixture",
+        for path in ("chunks/C09", "chunks/C8", "chunks/C70/execution", "chunks/C025/plan-fixture",
                      "chunks/C25/../C24", "chunks/C40/other"):
             with self.subTest(path=path), self.assertRaisesRegex(helpers.Refusal, "PRIVATE_RECORD_LOCATION"):
                 project.ProjectRecordFS(f.root, path, create=True, test=True)

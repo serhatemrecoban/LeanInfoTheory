@@ -38,6 +38,8 @@ Status labels used below:
 
 **[Current] LeanInfoTheory v0.3.0.** Published on 26 November 2026. Six packages add 107 declarations to v0.2.0, for 918 declarations in 77 supported modules. The tagged commit passed its own compatibility, trust, integration and external-installation checks. The C40 handoff explains what the preceding programme qualification covered and which historical clean checks remain open. [Release](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0) · [Versioned API](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/) · [C40 handoff](handoffs/chunk-40.md) · [Six-package ledger](plans/release-3-chunk-40-ledger.md) · [v0.3.0 on Zenodo](https://doi.org/10.5281/zenodo.24563089)
 
+**[Development after v0.3.0] Rate–distortion interfaces.** C41’s examples translate Yan et al.’s input-first channel joint to the local PMF marginals and mutual information in nats. The C42 handoff gives the deterministic and noisy reconstruction laws for mean loss and strict excess, the theorem-by-theorem attribution ledger, and the shared finite-iid concentration route. The integrated surface has 964 supported declarations in 87 modules. [C42 handoff](handoffs/chunk-41.md) · [Checked binary examples](../LeanInfoTheory/Examples/InformationDensity.lean)
+
 **[Development after v0.3.0] Shannon 1948 upstream checkpoint.** Seven mathematical packages add 46 public declarations across source–channel transmission, fixed-length source coding, channel optimization and fair-bit fidelity. The research guide works through equivocation in bits, prefix overhead for a dependent block, and the two-class AEP. The cumulative handoff records the focused imports, source provenance, external callers and validation procedure. The private Step 8 completion record governs final acceptance. [Programme handoff](handoffs/shannon-1948-upstream.md) · [Research-project guide](../home_page/docs/research-projects.html#shannon-1948)
 
 **[Development after v0.3.0] Attainable equivocation.** For a finite iid source with entropy `H` and a finite memoryless channel with capacity `C`, one deterministic encoder family attains limiting channel-output equivocation `max 0 (H - C)` nats per source symbol with one channel use per symbol. At zero capacity every encoder leaves exactly the full source entropy at every length. Sending the first of two independent fair bits over a noiseless one-bit channel leaves the second bit uncertain. [Optimal rate](../LeanInfoTheory/Shannon/SourceChannelEquivocation.lean) · [Zero-capacity identity](../LeanInfoTheory/Shannon/SourceChannelConverse.lean) · [Examples](../LeanInfoTheory/Examples/SourceChannelEquivocation.lean)
@@ -4629,6 +4631,8 @@ certificate parsers are downstream application work, not LeanInfoTheory gaps.
 
 ## 12. Active Work
 
+**[Development after v0.3.0] C42 intake.** C42 owns the two-alphabet code and the loss observables on its realized source/reconstruction law. C43–C48 own the subsequent rate–distortion theorems. C46, C54 and C55 share the probability-layer concentration contract. The C41 handoff records the assumptions, counterexamples and proof obligations by owner. [C42 intake and subsequent obligations](handoffs/chunk-41.md#c42-intake--realized-source-and-reconstruction)
+
 **[Current] Historical checkpoint qualification.** C40 completed. The lead accepted separate C36.06, C37.07, C38.06 and C39.06 source comparisons for release preparation. Each checkpoint’s own complete clean-suite and hygiene run remains open. [Four dispositions](project-log.md#release-3-historical-checkpoint-decisions)
 
 **[History] C40.03 coding through separation.** The one-shot bound, rate family, expurgation and source-induced reconstruction error were exercised together. The archived coding and separation inputs were subsequently recompiled in C40.05 and on the tagged release. [Qualification notes](plans/release-3-chunk-40-notes.md#c4005--clean-candidate-and-external-consumer)
@@ -6800,6 +6804,8 @@ This document records topics, theorem families, and conventions only. It does
 not reproduce textbook prose or proofs.
 
 ## 16. Validation State
+
+**[Development after v0.3.0] C41 cumulative qualification.** The candidate retains the integrated mathematical surface and all three historical API contracts. The C41 validation index distinguishes the focused and compiled checks, exact-source clean qualification and final reviewer disposition. The private completion record identifies the accepted final source. [C41 validation index](handoffs/chunk-41.md#cumulative-validation-and-checkpoint)
 
 **[Current] Development after v0.3.0.** The development compatibility check preserves the 601, 811 and 918 released declarations while allowing reviewed growth. Published maintenance also requires an exact match to the v0.3.0 capture, including its producer. [Validation commands and matched fixtures](compatibility/README.md#development-after-v030) · [Step 0 plan](plans/shannon-1948-upstream.md#0-enable-compatible-growth-after-v030)
 

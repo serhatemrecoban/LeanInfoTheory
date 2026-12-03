@@ -5,6 +5,26 @@ detail. It is not meant to list every small command or proof attempt. It should
 help a future contributor understand what has been built, why the files are
 organized as they are, and which ideas are waiting for the right moment.
 
+## C41.05 — Cumulative review and C42 handoff
+
+The [C42 handoff](handoffs/chunk-41.md) connects the checked PMF and mutual-information examples to deterministic and noisy reconstruction, specifies the strict excess event on the same law as the mean, and assigns the remaining coding and concentration proofs. Its [validation index](handoffs/chunk-41.md#cumulative-validation-and-checkpoint) covers the complete chunk and records the clean-checkpoint status separately. The C41.05 private completion record governs final acceptance.
+
+## C41.04 — Concentration for finite iid observations
+
+The [concentration note](plans/post-v0.3-chunk-41-notes.md#c4104--concentration-of-finite-iid-sample-averages) identifies the pinned finite-block Chebyshev bound, the conversion from a word PMF to a product measure, and mathlib’s variance-of-a-sum interface. It specifies the law and deviation event for distortion under a test channel, log likelihood under the null, and simultaneous symbol or pair frequencies. The first consumer can package the common finite-PMF statement in a probability module. C54’s singular case has a separate support argument.
+
+## C41.03 — Rate–distortion reuse and attribution
+
+The [C42–C48 ledger](plans/post-v0.3-chunk-41-ledger.md) records the pinned upstream statements, focused local interfaces and remaining proof obligations. Yan et al.’s boundary theorem caps rate at every positive length and bounds the limsup of expected distortion. C46 and C48 still need to carry the selected book’s strict-excess probability through to one family for every positive tolerance. The ledger also distinguishes the general iid-input joint converse from the finite-message upper bound and records the one-symbol Bernoulli regression for C49.
+
+## C41.02 — A checked source and reconstruction joint
+
+The [rate–distortion examples](../LeanInfoTheory/Examples/InformationDensity.lean) identify Yan et al.’s input-first joint with `PMF.channelJoint` and derive both marginals and the finite KL interpretation of mutual information in nats. For an input true with probability one quarter, the output is true with probability five eighths. The missing joint atom at `(true, false)` makes the reverse divergence infinite. A separate point-mass input lets two channels disagree on the unused row while inducing the same joint, fair output and zero mutual information. The permanent callers live in the examples layer. The C41.02 private closure records validation and review.
+
+## C41.01 — Rate–distortion translation dictionary
+
+The [C41 translation dictionary](plans/post-v0.3-chunk-41-notes.md) maps Yan et al.’s channel joint, word law, two marginals and KL-valued mutual information to the integrated PMF and real-valued Shannon APIs. It records the support hypothesis that makes the KL conversion exact, the natural-log units, and the focused imports. The C41 entry replay retained the 601/811/918 contracts and distinguished approved additive development from exact publication. The notes identify the original failed fixture, its corrected README input and the passing receipts. The C41.01 completion record governs acceptance of this documentation step.
+
 ## Shannon 1948 upstream programme, Step 8
 
 The cumulative checkpoint pairs the seven mathematical packages with worked

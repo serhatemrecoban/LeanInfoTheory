@@ -6,7 +6,7 @@
     "Semantic bridge layer",
     "Non-stable anchors"
   ],
-  "local_edge_count": 429,
+  "local_edge_count": 431,
   "module_count": 166,
   "modules": [
     {
@@ -1717,7 +1717,9 @@
       "layer": "Non-stable anchors",
       "local_imports": [
         "LeanInfoTheory.Probability.BinaryTesting",
-        "LeanInfoTheory.Shannon.InformationDensity"
+        "LeanInfoTheory.Shannon.BinaryEntropy",
+        "LeanInfoTheory.Shannon.InformationDensity",
+        "LeanInfoTheory.Shannon.SemanticBridge.Convexity"
       ],
       "name": "LeanInfoTheory.Examples.InformationDensity",
       "path": "LeanInfoTheory/Examples/InformationDensity.lean",

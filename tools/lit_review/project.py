@@ -26,10 +26,11 @@ from library import LIBRARY_RUBRIC, VALIDATION_GUIDANCE
 
 PROJECT_TAG = 'LIT_SUPERVISED_REVIEW_V1'
 TEST_TAG = 'LIT_SOURCE_COPY_TEST_V1'
-CANONICAL_CHUNK_PATTERN = r'C(?:9|[1-3][0-9]|40)'
+CANONICAL_CHUNK_PATTERN = r'C(?:9|[1-6][0-9])'
 INPUT_CHUNK_PATTERN = rf'(?:C09|{CANONICAL_CHUNK_PATTERN})'
 POST_RELEASE_MAP = 'docs/plans/post-release-chunk-map.md'
 RELEASE_3_MAP = 'docs/plans/release-3-chunk-map.md'
+POST_V03_MAP = 'docs/plans/post-v0.3-chunk-map.md'
 PROFILE = {'model':'gpt-6-astra','reasoning_effort':'ultra','fork_context':False}
 C40_PLANNING_PARENT_SHA256 = '4ac2b2ad4b78c3b7b5c509a9e49464c7ce93e96f30c66e03dcb4d57924f927fa'
 C40_EXECUTION_PARENT_SHA256 = 'ad338eeef5e851577fb302d9d6a4aa7f7bf3bdda9d91d66921451eb749227788'
@@ -384,7 +385,7 @@ def open_session(checkout, chunk, session, contract, approval, *, test=False):
             'SESSION_KIND')
     checked=verify_contract(binding_fs.checkout,contract,first=True)
     if int(chunk[1:]) >= 25:
-        require(contract['plan_path'].casefold() not in (POST_RELEASE_MAP, RELEASE_3_MAP),
+        require(contract['plan_path'].casefold() not in (POST_RELEASE_MAP, RELEASE_3_MAP, POST_V03_MAP),
                 'CHUNK_SPECIFIC_PLAN_REQUIRED')
     if contract['kind']=='STEP':
         require(all(step_chunk(x['id'])==chunk for x in contract['steps']),'CROSS_CHUNK_PLAN')
@@ -924,12 +925,26 @@ class ProjectWorkflow(DiagnosticWorkflow):
         payload['library_rubric']=LIBRARY_RUBRIC
         payload['validation_guidance']=VALIDATION_GUIDANCE
         context_documents = ['AGENTS.md', 'docs/review-protocol.md', 'docs/references.md']
-        if int(self.identity.chunk[1:]) >= 25:
-            context_documents.extend([RELEASE_3_MAP, self.contract['plan_path']])
+        chunk_number = int(self.identity.chunk[1:])
+        if chunk_number >= 25:
+            if chunk_number >= 41:
+                programme_map, map_name = POST_V03_MAP, 'post-v0.3 map'
+                growth_boundary = (
+                    'Use python scripts/validate_development.py compatibility for all three released baselines: '
+                    'v0.1.0 (601), v0.2.0 (811), v0.3.0 (918). Use trust for the independent historical '
+                    'comparison, current boundaries and axiom audit. Check the integrated development inventory '
+                    'and current import approvals before public growth.')
+            else:
+                programme_map, map_name = RELEASE_3_MAP, 'Release 3 map'
+                growth_boundary = (
+                    'Use python scripts/validate_development.py compatibility for both released '
+                    'baselines and trust for the independent historical comparison and axiom audit. '
+                    'Check qualification evidence and current import approvals before public growth.')
+            context_documents.extend([programme_map, self.contract['plan_path']])
             require(all(path in source['inventory'] for path in context_documents),
                     'REVIEW_CONTEXT_SOURCE_MISSING')
             payload['review_rules'].append(
-                'Use the Release 3 map for programme context. Assess this request against the exact '
+                f'Use the {map_name} for programme context. Assess this request against the exact '
                 'chunk plan identified by the source_reference and normative_excerpt in each requirement.')
             payload['validation_guidance'] = {
                 **VALIDATION_GUIDANCE,
@@ -938,9 +953,7 @@ class ProjectWorkflow(DiagnosticWorkflow):
                          'python scripts/validate_development.py static'],
                 'clean_checkpoint': 'python scripts/validate_development.py requires an authorized clean '
                                     'checkpoint. Preserve unrelated work and repeat after amendment.',
-                'growth_boundary': 'Use python scripts/validate_development.py compatibility for both released '
-                                   'baselines and trust for the independent historical comparison and axiom audit. '
-                                   'Check qualification evidence and current import approvals before public growth.'}
+                'growth_boundary': growth_boundary}
         else:
             context_documents.append(POST_RELEASE_MAP)
         payload['context_documents'] = context_documents

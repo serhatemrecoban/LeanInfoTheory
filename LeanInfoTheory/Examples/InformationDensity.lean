@@ -10,6 +10,8 @@ Author: Serhat Emre Coban
 -/
 
 import LeanInfoTheory.Shannon.InformationDensity
+import LeanInfoTheory.Shannon.BinaryEntropy
+import LeanInfoTheory.Shannon.SemanticBridge.Convexity
 import LeanInfoTheory.Probability.BinaryTesting
 import Mathlib.Probability.Distributions.Uniform
 
@@ -23,6 +25,8 @@ The finite independent-law bound combines with that miss identity on arbitrary
 word laws and block channels, including zero length and zero competitors.
 Permanent noiseless and input-independent fixtures exercise the C25 event-test
 API with the independent law as null and the joint law as alternative.
+The rate–distortion examples below check both marginal laws and the direction
+of KL for a biased source and compare channels that differ on a null input.
 -/
 
 namespace LeanInfoTheory.Examples.InformationDensity
@@ -257,5 +261,146 @@ example :
     exact ⟨PMF.mem_support_uniformOfFintype _, by simp⟩
 
 end InputIndependent
+
+/-! ### The source and reconstruction joint in rate–distortion coding
+
+Fubin Yan, Ruxuan Dong, Ruoxuan Shi, Duolei Wang and Kenneth W. Shum use the
+input-first bind/map law in `induced_joint`. Their KL-valued mutual information
+compares that joint with the independent product of its two marginals.
+[Joint and MI definitions](https://github.com/fubinyan/rate_distortion_lean4/blob/6ebee5bca945015ec2964ea94148e6de3857959d/RateDistortion.lean#L735-L805)
+and [entropy conversion](https://github.com/fubinyan/rate_distortion_lean4/blob/6ebee5bca945015ec2964ea94148e6de3857959d/RateDistortion.lean#L1730-L1735).
+-/
+
+namespace RateDistortion
+
+private theorem translatedJoint_kl [Fintype A] [Fintype B]
+    [MeasurableSpace (A × B)] [MeasurableSingletonClass (A × B)] :
+    let J := PMF.channelJoint p W
+    let Q := indepProd (fstMarginal J) (sndMarginal J)
+    InformationTheory.klDiv J.toMeasure Q.toMeasure ≠ ⊤ ∧
+      InformationTheory.klDiv J.toMeasure Q.toMeasure = ENNReal.ofReal (mutualInfo J) := by
+  intro J Q
+  have hfin : InformationTheory.klDiv J.toMeasure Q.toMeasure ≠ ⊤ :=
+    (klDiv_pmf_ne_top_iff_support_subset J Q).2 (by
+      simpa only [J, Q, fstMarginal, sndMarginal,
+        PMF.channelJoint_map_fst, PMF.channelJoint_map_snd]
+        using support_channelJoint_subset_indepProd p W)
+  exact ⟨hfin, by rw [mutualInfo_eq_toReal_klDiv_joint_indepProd, ENNReal.ofReal_toReal hfin]⟩
+
+example [Fintype A] [Fintype B] :
+    letI : MeasurableSpace (A × B) := ⊤
+    let J := p.bind fun x => (W x).map fun y => (x, y)
+    let Q := indepProd (J.map Prod.fst) (J.map Prod.snd)
+    J = PMF.channelJoint p W ∧ J.map Prod.fst = p ∧ J.map Prod.snd = p.bind W ∧
+      InformationTheory.klDiv J.toMeasure Q.toMeasure ≠ ⊤ ∧
+      InformationTheory.klDiv J.toMeasure Q.toMeasure = ENNReal.ofReal (mutualInfo J) := by
+  let : MeasurableSpace (A × B) := ⊤
+  exact ⟨rfl, PMF.channelJoint_map_fst p W, PMF.channelJoint_map_snd p W, translatedJoint_kl p W⟩
+
+/-! #### A biased source with a one-sided channel -/
+
+private noncomputable abbrev fair : PMF Bool := PMF.uniformOfFintype Bool
+
+private noncomputable def biasedInput : PMF Bool :=
+  PMF.ofFintype (fun b => ENNReal.ofReal (if b then (1 / 4 : ℝ) else 3 / 4)) (by
+    rw [Fintype.sum_bool, ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
+    norm_num)
+
+private noncomputable def binaryRows (trueOutput : Bool) : Bool → PMF Bool
+  | false => fair
+  | true => PMF.pure trueOutput
+
+private noncomputable abbrev biasedJoint := PMF.channelJoint biasedInput (binaryRows true)
+private noncomputable abbrev biasedProduct :=
+  indepProd (fstMarginal biasedJoint) (sndMarginal biasedJoint)
+
+private theorem biasedJoint_mass (a b : Bool) :
+    (biasedJoint (a, b)).toReal = if a then (if b then 1 / 4 else 0) else 3 / 8 := by
+  cases a <;> cases b <;>
+    norm_num [biasedJoint, PMF.channelJoint_apply, ENNReal.toReal_mul, biasedInput,
+      PMF.ofFintype_apply, binaryRows, PMF.pure_apply, fair, PMF.uniformOfFintype_apply]
+
+/-- The four masses use the coordinate order (input, output). -/
+example : biasedJoint (false, false) = 3 / 8 ∧ biasedJoint (false, true) = 3 / 8 ∧
+    biasedJoint (true, false) = 0 ∧ biasedJoint (true, true) = 1 / 4 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    apply (ENNReal.toReal_eq_toReal_iff' (biasedJoint.apply_ne_top _) (by finiteness)).mp <;>
+    rw [biasedJoint_mass] <;> norm_num
+
+private theorem biasedOutput_mass (b : Bool) :
+    ((biasedInput.bind (binaryRows true)) b).toReal = if b then 5 / 8 else 3 / 8 := by
+  rw [PMF.bind_toReal_apply, Fintype.sum_bool]
+  cases b <;>
+    norm_num [biasedInput, binaryRows, fair, PMF.pure_apply, PMF.ofFintype_apply,
+      PMF.uniformOfFintype_apply]
+
+example : ((fstMarginal biasedJoint) true).toReal = 1 / 4 ∧
+    ((sndMarginal biasedJoint) true).toReal = 5 / 8 := by
+  rw [fstMarginal, sndMarginal, PMF.channelJoint_map_fst, PMF.channelJoint_map_snd]
+  exact ⟨by norm_num [biasedInput, PMF.ofFintype_apply], biasedOutput_mass true⟩
+
+private theorem fair_entropy : entropy fair = Real.log 2 := by
+  have hm : (fair true).toReal = 1 / 2 := by norm_num [fair, PMF.uniformOfFintype_apply]
+  rw [entropy_bool, hm, one_div, Real.binEntropy_two_inv]
+
+/-- Output entropy less the input-weighted row entropy, in nats. -/
+example : mutualInfo biasedJoint = Real.binEntropy (5 / 8) - (3 / 4) * Real.log 2 := by
+  rw [biasedJoint, mutualInfo_channelJoint_eq_entropy_bind_sub_sum, entropy_bool,
+    biasedOutput_mass, Fintype.sum_bool]
+  norm_num [binaryRows, fair_entropy, entropy_pure, biasedInput, PMF.ofFintype_apply]
+
+private theorem forbidden_pair_product_mass :
+    biasedProduct (true, false) = 3 / 32 := by
+  apply (ENNReal.toReal_eq_toReal_iff' (biasedProduct.apply_ne_top _) (by finiteness)).mp
+  rw [biasedProduct, indepProd_apply, fstMarginal, sndMarginal,
+    PMF.channelJoint_map_fst, PMF.channelJoint_map_snd, ENNReal.toReal_mul, biasedOutput_mass]
+  norm_num [biasedInput, PMF.ofFintype_apply]
+
+/-- The independent product charges an impossible pair, so reversing KL gives infinity. -/
+example :
+    InformationTheory.klDiv biasedJoint.toMeasure biasedProduct.toMeasure ≠ ⊤ ∧
+    InformationTheory.klDiv biasedJoint.toMeasure biasedProduct.toMeasure =
+      ENNReal.ofReal (mutualInfo biasedJoint) ∧
+    InformationTheory.klDiv biasedProduct.toMeasure biasedJoint.toMeasure = ⊤ := by
+  obtain ⟨hfinite, hvalue⟩ := translatedJoint_kl biasedInput (binaryRows true)
+  refine ⟨hfinite, hvalue, (klDiv_pmf_eq_top_iff_not_support_subset _ _).2 ?_⟩
+  intro hsub
+  have hmem : (true, false) ∈ biasedProduct.support := by
+    apply (PMF.mem_support_iff _ _).2
+    rw [forbidden_pair_product_mass]
+    norm_num
+  have hj := (PMF.mem_support_iff _ _).1 (hsub hmem)
+  exact hj (by simp [biasedJoint, PMF.channelJoint_apply, binaryRows, PMF.pure_apply])
+
+/-! Changing the row at the impossible input `true` leaves this experiment unchanged. -/
+
+example : (PMF.pure false) true = 0 ∧ binaryRows false true ≠ binaryRows true true := by
+  constructor
+  · simp [PMF.pure_apply]
+  · intro h
+    have hMass := congrArg (fun q : PMF Bool => q true) h
+    simp [binaryRows, PMF.pure_apply] at hMass
+
+example :
+    (∀ x ∈ (PMF.pure false).support, binaryRows false x = binaryRows true x) ∧
+    PMF.channelJoint (PMF.pure false) (binaryRows false) =
+      PMF.channelJoint (PMF.pure false) (binaryRows true) := by
+  have agree : ∀ x ∈ (PMF.pure false).support, binaryRows false x = binaryRows true x := by
+    intro x hx
+    have hx' := (PMF.mem_support_pure_iff false x).1 hx
+    subst x
+    rfl
+  exact ⟨agree, (PMF.channelJoint_eq_iff_eq_on_support _ _ _).2 agree⟩
+
+/-- Both choices for the null row give a fair output and zero mutual information. -/
+example (nullOutput : Bool) :
+    (PMF.channelJoint (PMF.pure false) (binaryRows nullOutput)).map Prod.snd = fair ∧
+    mutualInfo (PMF.channelJoint (PMF.pure false) (binaryRows nullOutput)) = 0 := by
+  constructor
+  · simp only [PMF.channelJoint_map_snd, PMF.pure_bind, binaryRows]
+  · rw [mutualInfo_channelJoint_eq_entropy_bind_sub_sum, PMF.pure_bind, Fintype.sum_bool]
+    simp [PMF.pure_apply]
+
+end RateDistortion
 
 end LeanInfoTheory.Examples.InformationDensity

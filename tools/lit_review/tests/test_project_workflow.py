@@ -324,13 +324,13 @@ class ProjectWorkflowTests(unittest.TestCase):
         self.assertEqual(project.chunk_id("C09"), "C9")
         self.assertEqual(project.step_chunk("C09.01"), "C9")
         self.assertEqual(project.step_chunk("C9.01"), "C9")
-        for number in range(9, 41):
+        for number in range(9, 70):
             self.assertEqual(project.chunk_id(f"C{number}"), f"C{number}")
             self.assertEqual(project.step_chunk(f"C{number}.01"), f"C{number}")
-        for value in ("C8", "C41", "C010", "C025", "PFR-C09", "c9"):
+        for value in ("C8", "C70", "C010", "C025", "PFR-C09", "c9"):
             with self.subTest(value=value), self.assertRaisesRegex(Refusal, "CHUNK_BINDING"):
                 project.chunk_id(value)
-        for value in ("C9-S01", "C9.1", "C09.001", "C41.01", "C025.01"):
+        for value in ("C9-S01", "C9.1", "C09.001", "C70.01", "C025.01"):
             with self.subTest(value=value), self.assertRaisesRegex(Refusal, "STEP_SCHEMA"):
                 project.step_chunk(value)
 
