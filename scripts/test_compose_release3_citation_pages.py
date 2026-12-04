@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import compose_release3_citation_pages as citation
 from check_release_pages import AnchorLinks
@@ -53,6 +54,47 @@ class CitationPagesTests(unittest.TestCase):
 
     def compose(self):
         return citation.compose(self.site, self.decision, self.maintenance, self.archive, self.pins, self.pages)
+
+    def published_files(self, base):
+        marker = json.loads(self.marker.read_bytes())
+        marker.update(schema=citation.MAINTENANCE_SCHEMA, purpose="published-maintenance",
+                      qualified_site_tree_sha256=self.decision["site_tree_sha256"], site_source_identity=base,
+                      maintained_pages=list(citation.PAGES), maintained_assets=list(citation.ASSETS),
+                      version_doi=self.archive["version_doi"])
+        return {**self.pages, "index.html": b"previous homepage", citation.ROOT_MARKER: json.dumps(marker).encode()}
+
+    def homepage_only(self, base, live):
+        with patch.object(citation, "read_published", side_effect=live.__getitem__):
+            return citation.compose(self.site, self.decision, self.maintenance, self.archive, self.pins,
+                                    self.pages, base)
+
+    def test_homepage_only_preserves_live_files_and_records_provenance(self):
+        base = "e" * 40
+        live = self.published_files(base)
+        self.homepage_only(base, live)
+        marker = json.loads(self.marker.read_bytes())
+        self.assertEqual(marker["site_source_identity"], self.maintenance)
+        self.assertEqual(marker["non_homepage_source_identity"], base)
+        self.assertEqual((self.site / "index.html").read_bytes(), self.pages["index.html"])
+        for name in citation.MAINTAINED_FILES:
+            if name != "index.html":
+                self.assertEqual((self.site / name).read_bytes(), live[name])
+
+    def test_homepage_only_refuses_drift_before_writing(self):
+        base = "e" * 40
+        for wrong_path in ("docs/research-projects.html", citation.ROOT_MARKER):
+            with self.subTest(path=wrong_path):
+                live = self.published_files(base)
+                if wrong_path == citation.ROOT_MARKER:
+                    marker = json.loads(live[wrong_path])
+                    marker["qualified_site_tree_sha256"] = "0" * 64
+                    live[wrong_path] = json.dumps(marker).encode()
+                else:
+                    live[wrong_path] = b"different guide"
+                before = citation.tree_digest(self.site)[0]
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    self.homepage_only(base, live)
+                self.assertEqual(citation.tree_digest(self.site)[0], before)
 
     def test_composition_keeps_history_and_binds_both_sources(self):
         initial_files = {p.relative_to(self.site).as_posix() for p in self.site.rglob("*") if p.is_file()}

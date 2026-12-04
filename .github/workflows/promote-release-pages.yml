@@ -12,6 +12,10 @@ on:
         description: SHA-256 of the Pages TAR from the successful publication-off rehearsal (required to publish)
         required: false
         type: string
+      homepage_base:
+        description: For a homepage-only update, supply the full commit SHA providing the other live pages
+        required: false
+        type: string
 
 permissions: {}
 
@@ -29,6 +33,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.homepage_base != '' && '0' || '1' }}
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /docs/compatibility/v0.3.0-promotion.json
@@ -55,7 +60,7 @@ jobs:
           sha256sum --check --strict <<'PINS'
           099c686a50d3cfe1671328427917c6733dc4491ecf1eb37ac99c4ee014dbd12c  docs/compatibility/v0.3.0-promotion.json
           fba89f4e195c442d428fb597297bfbd9d3a6ea6ae23a2ca626a93f213d2c8aa0  docs/compatibility/v0.3.0-release-state.json
-          19805759f198af7dadf8facc2acdee0478138b1d461fcb68d7e14ff59e98983e  scripts/compose_release3_citation_pages.py
+          129d0120fab3c48c2dd3a48dd1080475840c2d1d02f0435f64a57a4a5d286e61  scripts/compose_release3_citation_pages.py
           PINS
           source_sha=$(jq -er '.release_commit | select(test("^[a-f0-9]{40}$"))' docs/compatibility/v0.3.0-promotion.json)
           tag_sha=$(jq -er '.annotated_tag | select(test("^[a-f0-9]{40}$"))' docs/compatibility/v0.3.0-promotion.json)
@@ -123,13 +128,14 @@ jobs:
         env:
           PUBLISH: ${{ inputs.publish }}
           REHEARSED_TAR_SHA256: ${{ inputs.rehearsed_tar_sha256 }}
+          HOMEPAGE_BASE: ${{ inputs.homepage_base }}
         run: |
           set -euo pipefail
           umask 022
           mkdir site restored
           tar --extract --file qualified.tar --directory site
           PYTHONPATH=verifier/scripts python -P -B scripts/compose_release3_citation_pages.py \
-            --site site --decision decision.json --commit "$GITHUB_SHA" > composition.json
+            --site site --decision decision.json --commit "$GITHUB_SHA" --homepage-base "$HOMEPAGE_BASE" > composition.json
           jq -c '.maintained_sha256' composition.json
           tar --format=gnu --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf artifact.tar -C site .
           tar --extract --file artifact.tar --directory restored
