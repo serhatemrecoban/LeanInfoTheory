@@ -1,6 +1,5 @@
 """Release 3 adapter qualification on temporary Git checkouts and synthetic records."""
 import json
-import os
 import unittest
 from unittest.mock import patch
 
@@ -149,10 +148,10 @@ class Release3WorkflowTests(unittest.TestCase):
     def test_refused_chunk_and_storage_paths_create_no_records(self):
         f = self.f
         project.setup(f.root, f.user(), test=True)
-        for chunk in ("C8", "C70", "C025", "C25/../C24"):
+        for chunk in ("C8", "C71", "4.2.1", "C025", "C25/../C24"):
             with self.subTest(chunk=chunk), self.assertRaisesRegex(helpers.Refusal, "CHUNK_BINDING"):
                 project.bind(f.root, chunk, f.parent, f.reviewer, f.creation(), f.user(), test=True)
-        for path in ("chunks/C09", "chunks/C8", "chunks/C70/execution", "chunks/C025/plan-fixture",
+        for path in ("chunks/C09", "chunks/C8", "chunks/C71/execution", "chunks/C025/plan-fixture",
                      "chunks/C25/../C24", "chunks/C40/other"):
             with self.subTest(path=path), self.assertRaisesRegex(helpers.Refusal, "PRIVATE_RECORD_LOCATION"):
                 project.ProjectRecordFS(f.root, path, create=True, test=True)
@@ -174,9 +173,7 @@ class Release3WorkflowTests(unittest.TestCase):
                               C40_PLANNING_BINDING_SHA256=predecessor)
         pins.start()
         self.addCleanup(pins.stop)
-        env = patch.dict(os.environ, {"CODEX_THREAD_ID": f.parent})
-        env.start()
-        self.addCleanup(env.stop)
+        f.actors.enter_context(helpers.parent_actor(f.parent))
         packet = dict(chunk="C40", parent=f.parent, reviewer=f.reviewer, creation=f.creation(),
                       approval=f.user(scope="C40_EXECUTION_PARENT_SUCCESSION"), predecessor_sha256=predecessor)
         return original_root, old_bytes, packet
@@ -191,7 +188,7 @@ class Release3WorkflowTests(unittest.TestCase):
             project.bind_c40_successor(f.root, **packet, test=True)
         with self.assertRaisesRegex(helpers.Refusal, "WRONG_ORIGINATING_PARENT"):
             project.load_session(f.root, "C40", "plan-fixture", test=True)
-        with patch.dict(os.environ, {"CODEX_THREAD_ID": self.c40_planning_parent}):
+        with helpers.parent_actor(self.c40_planning_parent):
             plan = project.load_session(f.root, "C40", "plan-fixture", test=True)
             self.assertEqual(plan.inspect()["state"]["settings"]["profile"]["canonical_reviewer"],
                              "/root/c40_reviewer")
@@ -229,7 +226,7 @@ class Release3WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(helpers.Refusal, "C40_SUCCESSOR_REVIEWER"):
             project.bind_c40_successor(f.root, **{**packet, "reviewer": f.reviewer, "creation": f.creation()},
                                        test=True)
-        with patch.dict(os.environ, {"CODEX_THREAD_ID": self.c40_planning_parent}):
+        with helpers.parent_actor(self.c40_planning_parent):
             with self.assertRaisesRegex(helpers.Refusal, "WRONG_ORIGINATING_PARENT"):
                 project.bind_c40_successor(f.root, **packet, test=True)
         (root / "execution").mkdir()

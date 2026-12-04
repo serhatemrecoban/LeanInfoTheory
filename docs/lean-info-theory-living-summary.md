@@ -36,6 +36,8 @@ Status labels used below:
 
 ## 0. AI Assistant Quick Start
 
+**Roadmap 4 (after C41):** use the [dual-ID schedule](plans/post-v0.3-chunk-map.md#schedule-and-identity) and [parallel operations](parallel-chunks.md). C42 and C53 are the proposed pilot; C69 qualifies the mathematics/API and C70 closes both tracks. These are not authorizations to start.
+
 **[Current] LeanInfoTheory v0.3.0.** Published on 26 November 2026. Six packages add 107 declarations to v0.2.0, for 918 declarations in 77 supported modules. The tagged commit passed its own compatibility, trust, integration and external-installation checks. The C40 handoff explains what the preceding programme qualification covered and which historical clean checks remain open. [Release](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0) · [Versioned API](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/) · [C40 handoff](handoffs/chunk-40.md) · [Six-package ledger](plans/release-3-chunk-40-ledger.md) · [v0.3.0 on Zenodo](https://doi.org/10.5281/zenodo.24563089)
 
 **[Development after v0.3.0] Rate–distortion interfaces.** C41’s examples translate Yan et al.’s input-first channel joint to the local PMF marginals and mutual information in nats. The C42 handoff gives the deterministic and noisy reconstruction laws for mean loss and strict excess, the theorem-by-theorem attribution ledger, and the shared finite-iid concentration route. The integrated surface has 964 supported declarations in 87 modules. [C42 handoff](handoffs/chunk-41.md) · [Checked binary examples](../LeanInfoTheory/Examples/InformationDensity.lean)

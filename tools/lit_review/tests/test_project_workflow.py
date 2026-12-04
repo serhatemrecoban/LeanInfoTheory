@@ -7,6 +7,7 @@ Adapted from PFR-C02 for LeanInfoTheory, 2026-09-11; see ../PROVENANCE.md.
 Additional cases are local installation regressions.
 """
 import ast
+from contextlib import ExitStack, contextmanager
 import copy
 from dataclasses import asdict
 import inspect
@@ -24,6 +25,21 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).absolute().parents[1]))
 import project
 from safe_store import FixtureFS, Refusal, digest
+
+
+@contextmanager
+def parent_actor(identity):
+    # Restoring the entire Windows environment loses native empty Git config values.
+    key = "CODEX_THREAD_ID"
+    previous = os.environ.get(key)
+    os.environ[key] = identity
+    try:
+        yield
+    finally:
+        if previous is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = previous
 
 
 class AdapterParityTests(unittest.TestCase):
@@ -59,8 +75,9 @@ class ProjectWorkflowTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory(prefix="lit-workflow-test-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        env = patch.dict(os.environ, {"CODEX_THREAD_ID": self.parent})
-        env.start(); self.addCleanup(env.stop)
+        self.actors = ExitStack()
+        self.addCleanup(self.actors.close)
+        self.actors.enter_context(parent_actor(self.parent))
         self.n = 0
         self.git("init", "-q")
         self.git("config", "user.name", "Source-copy fixture")
@@ -324,13 +341,13 @@ class ProjectWorkflowTests(unittest.TestCase):
         self.assertEqual(project.chunk_id("C09"), "C9")
         self.assertEqual(project.step_chunk("C09.01"), "C9")
         self.assertEqual(project.step_chunk("C9.01"), "C9")
-        for number in range(9, 70):
+        for number in range(9, 71):
             self.assertEqual(project.chunk_id(f"C{number}"), f"C{number}")
             self.assertEqual(project.step_chunk(f"C{number}.01"), f"C{number}")
-        for value in ("C8", "C70", "C010", "C025", "PFR-C09", "c9"):
+        for value in ("C8", "C71", "4.2.1", "C010", "C025", "PFR-C09", "c9"):
             with self.subTest(value=value), self.assertRaisesRegex(Refusal, "CHUNK_BINDING"):
                 project.chunk_id(value)
-        for value in ("C9-S01", "C9.1", "C09.001", "C70.01", "C025.01"):
+        for value in ("C9-S01", "C9.1", "C09.001", "C71.01", "C025.01"):
             with self.subTest(value=value), self.assertRaisesRegex(Refusal, "STEP_SCHEMA"):
                 project.step_chunk(value)
 
@@ -1391,7 +1408,7 @@ class ReportFormatProjectTests(unittest.TestCase):
         for approval in [None, wrong_scope, wrong_binding, reviewer_origin]:
             with self.subTest(approval=approval), self.assertRaises(Refusal):
                 f.w.resolve_report_format_conflict(pair["initial"], pair["corrected"], approval)
-        with patch.dict(os.environ, {"CODEX_THREAD_ID": "another-parent"}):
+        with parent_actor("another-parent"):
             with self.assertRaisesRegex(Refusal, "WRONG_ORIGINATING_PARENT"):
                 project.load_session(f.root, f.chunk, "execution", test=True)
         self.assertIsNone(f.state()["active"]["report"])

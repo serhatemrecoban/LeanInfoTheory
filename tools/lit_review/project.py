@@ -26,11 +26,12 @@ from library import LIBRARY_RUBRIC, VALIDATION_GUIDANCE
 
 PROJECT_TAG = 'LIT_SUPERVISED_REVIEW_V1'
 TEST_TAG = 'LIT_SOURCE_COPY_TEST_V1'
-CANONICAL_CHUNK_PATTERN = r'C(?:9|[1-6][0-9])'
+CANONICAL_CHUNK_PATTERN = r'C(?:9|[1-6][0-9]|70)'
 INPUT_CHUNK_PATTERN = rf'(?:C09|{CANONICAL_CHUNK_PATTERN})'
 POST_RELEASE_MAP = 'docs/plans/post-release-chunk-map.md'
 RELEASE_3_MAP = 'docs/plans/release-3-chunk-map.md'
 POST_V03_MAP = 'docs/plans/post-v0.3-chunk-map.md'
+PARALLEL_OPERATIONS = 'docs/parallel-chunks.md'
 PROFILE = {'model':'gpt-6-astra','reasoning_effort':'ultra','fork_context':False}
 C40_PLANNING_PARENT_SHA256 = '4ac2b2ad4b78c3b7b5c509a9e49464c7ce93e96f30c66e03dcb4d57924f927fa'
 C40_EXECUTION_PARENT_SHA256 = 'ad338eeef5e851577fb302d9d6a4aa7f7bf3bdda9d91d66921451eb749227788'
@@ -940,6 +941,8 @@ class ProjectWorkflow(DiagnosticWorkflow):
                     'Use python scripts/validate_development.py compatibility for both released '
                     'baselines and trust for the independent historical comparison and axiom audit. '
                     'Check qualification evidence and current import approvals before public growth.')
+            if chunk_number >= 42:
+                context_documents.append(PARALLEL_OPERATIONS)
             context_documents.extend([programme_map, self.contract['plan_path']])
             require(all(path in source['inventory'] for path in context_documents),
                     'REVIEW_CONTEXT_SOURCE_MISSING')

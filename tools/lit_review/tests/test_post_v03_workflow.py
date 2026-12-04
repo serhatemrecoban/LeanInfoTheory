@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import unittest
 
 import test_project_workflow as helpers
@@ -19,6 +20,7 @@ class PostV03WorkflowTests(unittest.TestCase):
         self.addCleanup(fixture.doCleanups)
         fixture.select_chunk(chunk)
         f = fixture.f
+        f.put(helpers.project.PARALLEL_OPERATIONS, "# Parallel chunk operations fixture\n")
         f.put(POST_V03_MAP, "# Programme after v0.3.0\nProgrammatic guidance for fixture chunks.\n")
         return f
 
@@ -49,6 +51,8 @@ class PostV03WorkflowTests(unittest.TestCase):
         self.assertEqual(payload["binding"]["reviewer"], f.reviewer)
         self.assertEqual(payload["requirements"], [f.criterion()])
         self.assertEqual([path for path in payload["context_documents"] if path in MAPS], [programme])
+        self.assertEqual(helpers.project.PARALLEL_OPERATIONS in payload["context_documents"],
+                         int(f.chunk[1:]) >= 42)
         if f.chunk != "C24":
             self.assertIn(f.plan_path, payload["context_documents"])
         if programme == POST_V03_MAP:
@@ -105,7 +109,7 @@ class PostV03WorkflowTests(unittest.TestCase):
         return [plan_evidence, self.check_delivery(f, step, "STEP", programme, file_delivery)]
 
     def test_context_and_bound_plan_in_both_deliveries_at_new_endpoints(self):
-        for chunk in ("C41", "C69"):
+        for chunk in ("C41", "C42", "C53", "C69", "C70"):
             for file_delivery in (False, True):
                 with self.subTest(chunk=chunk, file_delivery=file_delivery):
                     self.exercise_routing(chunk, POST_V03_MAP, file_delivery)
@@ -116,18 +120,69 @@ class PostV03WorkflowTests(unittest.TestCase):
                 self.exercise_routing(chunk, programme, False)
 
     def test_programme_map_cannot_be_the_normative_plan(self):
-        for chunk in ("C41", "C69"):
+        for chunk in ("C41", "C69", "C70"):
             f = self.source_copy(chunk)
             f.install_bind()
-            for path in MAPS:
+            for path in (MAPS if chunk == "C41" else (*MAPS, helpers.project.PARALLEL_OPERATIONS)):
                 f.plan_path = path
-                # Make every other anchor, hash and status check pass.
+                # The procedure is outside docs/plans; the maps pass that first guard.
+                refusal = "PLAN_LOCATION" if path == helpers.project.PARALLEL_OPERATIONS else "CHUNK_SPECIFIC_PLAN_REQUIRED"
                 f.write_plan()
                 for kind, session in (("PLAN", "plan-fixture"), ("STEP", "execution")):
                     with self.subTest(chunk=chunk, path=path, kind=kind):
-                        with self.assertRaisesRegex(helpers.Refusal, "CHUNK_SPECIFIC_PLAN_REQUIRED"):
+                        with self.assertRaisesRegex(helpers.Refusal, refusal):
                             f.open_bound_session(kind)
                         self.assertFalse((f.root / ".lit-review/chunks" / chunk / session).exists())
+
+    def test_roadmap_ids_match_the_canonical_recorder_range(self):
+        roadmap = (Path(__file__).resolve().parents[3] / POST_V03_MAP).read_text(encoding="utf-8")
+        rows = re.findall(r"^\| (4\.[12S]\.\d+) \| (C\d+) \|", roadmap, re.MULTILINE)
+        ids = {"1": [*range(42, 50), 60, 61, 62, 50, 51, 52, 70],
+               "2": [*range(53, 60), *range(63, 69)], "S": [41, 69]}
+        expected = {(f"4.{lane}.{i}", f"C{n}") for lane, ns in ids.items()
+                    for i, n in enumerate(ns, 1)}
+        self.assertCountEqual(rows, expected)
+        for alias, canonical in rows:
+            self.assertEqual(helpers.project.chunk_id(canonical), canonical)
+            with self.assertRaises(helpers.Refusal):
+                helpers.project.chunk_id(alias)
+
+    def test_interleaved_pilots_keep_parent_pause_and_request_source_separate(self):
+        a, b = self.source_copy("C42"), self.source_copy("C53")
+        a.parent, b.parent = "synthetic-track-one", "synthetic-track-two"
+
+        def actor(f):
+            return helpers.parent_actor(f.parent)
+
+        with actor(a):
+            a.session()
+            a.w.control("PAUSE", a.auth("PAUSE", a.w.plan_id))
+            self.assertEqual(a.named_next("paused", "C42.01")["status"], "SKIPPED_PAUSED")
+        with actor(b):
+            b.session()
+            with self.assertRaisesRegex(helpers.Refusal, "WRONG_ORIGINATING_PARENT"):
+                helpers.project.load_session(a.root, a.chunk, "execution", test=True)
+            self.assertEqual(b.named_next("start", "C53.01")["target"], "C53.01")
+            _, request = b.prepared("pilot", start=False)
+            original = b.w.store.get(request["reference"])
+            before = b.state()
+        with actor(a):
+            a.w.control("RELEASE", a.auth("RELEASE", a.w.plan_id))
+            self.assertEqual(a.named_next("fresh", "C42.01")["target"], "C42.01")
+            a.put("Case.lean", "-- Changed only in the Track 1 fixture.\n")
+        with actor(b):
+            self.assertEqual(b.state(), before)
+            self.assertEqual(b.w.store.get(request["reference"]), original)
+            expected = request["payload"]["source_inventory"]["Case.lean"]["sha256"]
+            self.assertEqual(expected, helpers.digest((b.root / "Case.lean").read_bytes()))
+            self.assertNotEqual(expected, helpers.digest((a.root / "Case.lean").read_bytes()))
+
+    def test_cross_track_named_target_is_rejected(self):
+        f = self.source_copy("C42")
+        f.session("STEP")
+        with self.assertRaises(helpers.Refusal):
+            f.named_next("other-track", "C53.01")
+        self.assertIsNone(f.state()["active"])
 
     def test_wrong_predecessor_creates_no_active_step(self):
         f = self.source_copy("C41")
@@ -136,6 +191,13 @@ class PostV03WorkflowTests(unittest.TestCase):
             f.named_next("wrong-predecessor", "C41.02", "C40.01")
         self.assertFalse(f.state()["completed"])
         self.assertIsNone(f.state()["active"])
+
+    def test_missing_parallel_procedure_refuses_pilot_render(self):
+        f = self.source_copy("C53")
+        (f.root / helpers.project.PARALLEL_OPERATIONS).unlink()
+        f.session("PLAN")
+        with self.assertRaisesRegex(helpers.Refusal, "REVIEW_CONTEXT_SOURCE_MISSING"):
+            f.w.plan_review_request("lit-review:C53:plan-fixture:missing-procedure")
 
     def test_missing_post_v03_map_refuses_render(self):
         f = self.source_copy("C41")

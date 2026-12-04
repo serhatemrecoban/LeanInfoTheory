@@ -4,9 +4,9 @@ This document owns the installed review rules, not mathematical approval, a live
 chunk binding, or unattended readiness. Helpers live in `tools/lit_review/`;
 ignored private records live in `.lit-review/`. See [operations](review-operations.md).
 PLAN and STEP requests use the [C9--C24 map](plans/post-release-chunk-map.md),
-[C25--C40 map](plans/release-3-chunk-map.md) or [C41--C69 map](plans/post-v0.3-chunk-map.md)
+[C25--C40 map](plans/release-3-chunk-map.md) or [C41--C70 map](plans/post-v0.3-chunk-map.md)
 according to the chunk. These maps supply programme context. The exact chunk
-plan and its criteria govern the review. C41--C69 admission rejects a programme
+plan and its criteria govern the review. C41--C70 admission rejects a programme
 map submitted as the chunk plan. Planning, execution and public API growth
 require their own authority.
 
@@ -118,7 +118,7 @@ Initial review preparation **and dispatch** require this retained critique,
 reassessment, applicable validation, finished owned edits and supported dispositions.
 Material concerns need resolution/refutation; optional advice may be declined.
 
-Each actual C9--C69 implementation parent binds its own persistent reviewer for
+Each actual C9--C70 implementation parent binds its own persistent reviewer for
 plan review, steps, and cumulative closeout. GeneralAssistant/support identities
 cannot own chunk bindings. Installation binds no reviewer and transfers no
 PFR/diagnostic reviewer. Requested profile: `gpt-6-astra`, `ultra`, parent-history

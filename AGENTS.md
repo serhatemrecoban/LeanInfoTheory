@@ -158,6 +158,8 @@ to an approved plan.
 
 ## Chunk workflow
 
+For roadmap 4, consult [parallel chunk operations](docs/parallel-chunks.md) and the [dual-ID schedule](docs/plans/post-v0.3-chunk-map.md#schedule-and-identity) before allocating or planning a chunk. Parallel chats do not share approvals; only checked, integrated work unblocks another track.
+
 - A new chunk requires an approved plan before production implementation.
 - Each implementation prompt addresses one approved step. Complete and validate
   that step, report its result, and stop.

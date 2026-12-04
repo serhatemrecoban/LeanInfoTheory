@@ -1,8 +1,8 @@
 # After v0.3.0: lossy coding, statistical testing and side information
 
-**Proposed chunk map, revision 2, 2 December 2026.** C41 through C69 are 29 individually scoped chunks, not a release promise, implementation approval or deadline. The goal is to make four questions answerable with the library: how many bits buy a given distortion; when a noisy channel can deliver it; how fast statistical evidence accumulates; and how compression changes depending on **who knows the side information**. Coverage is selected; numbering, proof routes and release boundaries remain flexible.
+**Programme map, revision 3, 4 December 2026.** C41-C70 comprise 30 chunks: the completed common intake, 14 mathematical chunks on Track 1, 13 on Track 2, common mathematical/API qualification, and a final integration chunk owned by Track 1. The package scope and mathematical handoffs below are unchanged except for the separation of C69 and C70 responsibilities. This is a scheduling reference, not implementation or publication authority.
 
-**Development starts from the [integrated commit 98517f7](https://github.com/serhatemrecoban/LeanInfoTheory/commit/98517f7292e824f89a8ea42f19ba5105c068b9c7)**: [964 supported declarations in 87 modules](https://github.com/serhatemrecoban/LeanInfoTheory/blob/98517f7292e824f89a8ea42f19ba5105c068b9c7/docs/current-public-api.json), including the Shannon case-study transfers. The [v0.3.0 tag](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0), commit `d12af2d34d49ee493f55c8924cebff815b2953be` (918 in 77), remains the frozen release baseline. The 46 declarations and 10 modules between these points are existing work, not C41-C69 output. Consult the [living summary](../lean-info-theory-living-summary.md) and [C40 handoff](../handoffs/chunk-40.md) for historical context.
+**The historical programme baseline is the [integrated commit 98517f7](https://github.com/serhatemrecoban/LeanInfoTheory/commit/98517f7292e824f89a8ea42f19ba5105c068b9c7)**: [964 supported declarations in 87 modules](https://github.com/serhatemrecoban/LeanInfoTheory/blob/98517f7292e824f89a8ea42f19ba5105c068b9c7/docs/current-public-api.json), including the Shannon case-study transfers. The [v0.3.0 tag](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0), commit `d12af2d34d49ee493f55c8924cebff815b2953be` (918 in 77), remains the frozen release baseline. The 46 declarations and 10 modules between these points are existing work, not C41-C70 output. Consult the [living summary](../lean-info-theory-living-summary.md) and [C40 handoff](../handoffs/chunk-40.md) for historical context.
 
 As with the [C25-C40 map](release-3-chunk-map.md), each chat owns its exact plan. The bold **Handoff** below is the proposed mathematical contract, not a required declaration name. Keep proof helpers private unless there is a real downstream use. Stop after one requested, approved step and its review; reserve each last step for cumulative validation and an honest handoff. If evidence changes a proof route, record the reason; seek the lead's decision before weakening a theorem, changing its public meaning or dropping an endpoint. Preserve completed IDs if a future chunk splits.
 
@@ -14,15 +14,57 @@ As with the [C25-C40 map](release-3-chunk-map.md), each chat owns its exact plan
 | C55-C59 | Conditional types, binning and Slepian-Wolf | Code correlated sources separately and characterize the entire two-rate region. |
 | C60-C62 | Side information at both terminals | Optimize conditional mutual information and turn the answer into actual codes. |
 | C63-C68 | Side information only at the decoder | Use the operational Wyner-Ziv theorem and compare all three information patterns. |
-| C69 | Independent qualification | Build downstream callers against one exact candidate and hand off a release decision. |
+| C69 | Mathematical and API qualification | Independently qualify the integrated theorem statements and supported callers for both tracks. |
+| C70 | Joint integration and closeout (Track 1) | Account for every reviewed change on one final candidate and hand off to a separate release decision. |
 
-**Order and stopping points.** All packages use the integrated baseline. Stein (C53-C54) and lossless distributed coding (C55-C59) can each move earlier: neither requires lossy coding, and neither depends on the other. C60 uses ordinary rate-distortion and conditional laws; C65-C66 use covering and binning. Each completed mathematical package leaves a small caller importing only supported modules, source attribution, and explicit limitations. Reassess at package closure, not just at a chunk number. Ordinary rate-distortion, Stein and Slepian-Wolf each make useful stopping points; consider a combined separation/testing milestone only once **both** have finished. An early release decision uses the applicable C69 checks on its own exact candidate; it neither qualifies unfinished packages nor triggers publication.
+## Schedule and identity
 
-## Before supervised C41
+This is the canonical lookup for roadmap 4. Use **Chunk 4.2.5 (C57)** style in chat titles, plans, reviews and handoffs. Only the C-number goes into recorder arguments, step IDs, paths and receipts (e.g. `C57.02`). S denotes shared work, not a third track. The C41 display alias is retrospective only; never rename its plan, change its receipt or reapprove it. Keep existing section anchors for historical references. IDs stay fixed even if the actual start order changes; neither a lower C-number nor an earlier row is approval or a blanket completion dependency.
 
-The [checkout adapter](../../tools/lit_review/project.py) recognizes C9-C40 and routes to the two older maps. Under separate authorization, verify the installed workflow and extend it if needed **before** a formal C41 plan review. In isolated fixtures inspect the actual rendered PLAN and STEP requests for C41 and C69 (this map plus the correct chunk plan), with C24 and C40 as historical controls; test a refused out-of-range ID, wrong predecessor, and both normal and verified-file delivery. Also present this programme map itself as the normative C41 plan: admission must refuse it, while a genuine C41-specific plan with this map as context must pass. Otherwise extending the ID regex could admit the wrong approval document. Do not copy C40's exceptional parent/succession record, rewrite old receipts or open a real review as a bootstrap test. The [review protocol](../review-protocol.md) and [operations](../review-operations.md) govern real reviews.
+| Roadmap ID | Recorder ID | Work |
+| --- | --- | --- |
+| 4.S.1 | C41 | Translate the upstream probability and information interfaces |
+| 4.1.1 | C42 | A lossy code and its two observable distortions |
+| 4.1.2 | C43 | The information rate-distortion function and feasibility |
+| 4.1.3 | C44 | Convexity, continuity and the zero-rate threshold |
+| 4.1.4 | C45 | One-shot covering with a deterministic book |
+| 4.1.5 | C46 | From one test channel to iid achievability |
+| 4.1.6 | C47 | Finite-block converse for an arbitrary compressor |
+| 4.1.7 | C48 | The operational rate-distortion theorem and its boundary |
+| 4.1.8 | C49 | Exact Bernoulli/Hamming R(D) |
+| 4.1.9 | C60 | Conditional information rate-distortion |
+| 4.1.10 | C61 | Conditional covering and the direct coding theorem |
+| 4.1.11 | C62 | Conditional converse and operational equality |
+| 4.1.12 | C50 | Arbitrary joint codes and the finite-block separation converse |
+| 4.1.13 | C51 | A separated construction for one channel use per source letter |
+| 4.1.14 | C52 | One-use separation at equality and the matched binary example |
+| 4.2.1 | C53 | Optimal type-II error and finite-sample threshold bounds |
+| 4.2.2 | C54 | Finite-alphabet Stein lemma, including singular laws |
+| 4.2.3 | C55 | Joint empirical laws and conditional typical sets |
+| 4.2.4 | C56 | Random bins and finite collision bounds |
+| 4.2.5 | C57 | Slepian-Wolf with decoder-only side information |
+| 4.2.6 | C58 | The two-encoder Slepian-Wolf direct theorem |
+| 4.2.7 | C59 | Full closed Slepian-Wolf region |
+| 4.2.8 | C63 | The Wyner-Ziv variational problem |
+| 4.2.9 | C64 | Bound the auxiliary alphabet and justify taking limits |
+| 4.2.10 | C65 | A triple-typicality lemma for the selected reconstruction index |
+| 4.2.11 | C66 | Cover, bin and decode: Wyner-Ziv achievability |
+| 4.2.12 | C67 | Converse for arbitrary decoder-side-information codes |
+| 4.2.13 | C68 | Compare the three models and recover known theorems |
+| 4.S.2 | C69 | Independent mathematical and supported-API qualification |
+| 4.1.15 | C70 | Joint integration and programme closeout |
 
-Verify the implementation checkout's exact source and inventory against the integrated pin above, or explicitly reconcile and record a later qualified descendant before proceeding. At revision time the Desktop checkout holding this map did **not** have the pinned commit locally: its directory name or cached `origin/master` is not baseline evidence. Preserve existing work and private review records; do not reset a dirty checkout. Ensure the approved map is available to the reviewer in the chosen checkout. Replay the existing [post-v0.3 development fixtures](https://github.com/serhatemrecoban/LeanInfoTheory/blob/98517f7292e824f89a8ea42f19ba5105c068b9c7/docs/compatibility/README.md#development-after-v030) for retained signatures, import approvals and additive growth against the three release contracts; add a focused-module/umbrella fixture only for a demonstrated coverage gap. No speculative production declaration, workflow change, metadata change or publication is authorized here.
+**Pilot:** 4.1.1 (C42) and 4.2.1 (C53), from the same qualified post-C41 integration tip. Do not start the next pair automatically. After both are integrated, compare waiting time, review/merge rework and the lead's coordination burden before continuing or reverting to serial execution. The sections below remain in historical C-number order for lookup.
+
+**Dependencies, not lockstep.** C41 handed off the reconstruction law to C42 and identified the finite-iid observable concentration gap. Whichever of C46/C54/C55 first needs a bridge owns it in the probability layer; the other track consumes its integrated interface. C60-C62 need ordinary rate-distortion and conditional laws (and C55 only if the chosen proof uses its estimates). Deliver C62 before C68 rather than waiting for C50-C52. For C65-C66 check the integrated C45-C46 covering and C55-C56 typicality/binning handoffs; C68 compares against C57 and C62. C50-C52 need ordinary lossy coding and channel coding, not completion of Track 2. Individual plans must check their exact imports and prerequisites. At an authorized early stopping point qualify only the finished packages; label others deferred, not passed. Early review is not full C69 or C70 closure.
+
+<a id="before-supervised-c41"></a>
+
+## Historical intake and parallel entry
+
+C41.05 closed with receipt `99abfbb514317e82320446ba5b0a7911d67401d6fb708390bb04415ce622eeaa`; its final full-development and hygiene checks passed on clean local commit `041b16e68136d12575f9bbd06a831fe3d5f315a7`. No supported declaration was added. C41's historical plan, revision-2 roadmap bytes and source-bound evidence remain authoritative for that execution. Use the C41 handoff and ledger from this qualified source, not an older Desktop checkout merely because it has a copy of this map.
+
+Use the [parallel chunk procedure](../parallel-chunks.md) and the existing [review operations](../review-operations.md). The coordinator must identify an integration tip descending from the clean C41 checkpoint which contains this revision, the C70-capable adapter and its passing fixture tests. Before review in either pilot checkout, verify that tip, working tree, dependency pins and local recorder installation. Register checkout, parent chat, reviewer and chunk ownership independently. C41's C41-C69 qualification and old install receipts do not attest to the new adapter or to a second checkout. Do not overwrite or transfer historical bindings.
 
 ## Sources and conventions
 
@@ -161,24 +203,29 @@ For a message J=f(X^n) and decoder output from (J,Y^n), use U_i=(J,Y without coo
 
 Positive-distortion caller: X is fair; independently erase the side bit with probability 1/2 (otherwise Y=X). Let U flip X with independent probability 1/4. Reproduce Y when revealed and U when erased: mean Hamming distortion is 1/8 and I(X;U|Y)=(1-h2(1/4))/2 bits. Invoke the direct theorem at a rate strictly above this value. This is an achievable upper bound, not a claim that the chosen auxiliary is optimal.
 
-## Qualification
+## Mathematical qualification and integration
 
 ### C69. Cross-package callers, source attribution and independent qualification
 
-**Handoff:** one independently qualified candidate for all completed packages. Maintain a matrix from each endpoint to its actual Lean statement, source and attribution, important nonclaim, and a caller using only supported imports. Populate the rows at package close; rerun them against the same clean candidate in a fresh external package. Include: the biased Hamming boundary and one-letter cap; general separation at equality versus the uncoded BSC example; finite and singular Stein (including the change from positive to zero beta); a noncorner two-encoder rate pair; both-terminals coding; and decoder-only Wyner-Ziv with both exact reductions and the erasure caller at positive distortion.
+**Handoff:** for shared Chunk 4.S.2 (C69), independently qualify the theorem/API matrix on one combined clean candidate after both mathematical tracks are integrated. Each row links the statement, source and attribution, important nonclaim, supported imports and external-style compiling caller. Rerun the accumulated callers together in a fresh external package: biased Hamming and its one-letter cap, general separation equality versus the matched BSC, finite and singular Stein, a noncorner Slepian-Wolf pair, conditional coding and the Wyner-Ziv reductions and erasure caller.
 
-Compare new growth against the **964/87 integrated pin**, not the 918/77 tag; account separately for the 46 declarations and ten modules already integrated before this roadmap. Check all three frozen release contracts, root/import/attribute boundaries, supported API approvals, axiom audits, clean builds, generated docs and the adaptation ledger. If the lead stops at an earlier package boundary, qualify the relevant rows and common compatibility/build checks on that exact candidate and label outstanding rows **deferred**, not passed. The full C69 matrix remains due if the entire programme finishes. Measure docs size, preserve existing version URLs and record checks affected by a metadata change. No tag, push, DOI, deployment or publication is part of qualification.
+Compare growth with 964 declarations/87 modules at the integrated pin, not the 918/77 tag. Check the three frozen release contracts, import/attribute boundaries, API growth approvals, trust, clean builds and generated docs. Record the tested commit, coverage, validation results and limits for C70. C69 qualifies the mathematical/API content; it does not close the integration register or publish.
+
+### C70. Joint integration and programme closeout
+
+**Handoff:** Chunk 4.1.15 (C70) is the **last chunk of Track 1**, with programme-wide responsibility. Do not begin it until all 14 prior Track 1 chunks, all 13 Track 2 chunks and shared C69 are complete and integrated; include the C41 base in the reconciliation. Compare every reviewed final source and integration decision with one exact clean candidate. Resolve any missing changes, conflicting shared documents or stale evidence. A semantic resolution goes back to the owning reviewer and lead as appropriate before acceptance. Bind fresh affected checks and the final clean combined development/compatibility, trust, consumer, docs and hygiene results to the candidate; credit C69 evidence only when demonstrably applicable. Record branch/commit/tree, attribution, remaining limitations, doc size and historic URL checks, and metadata-sensitive reruns for a separate release chat. No release tag, push, DOI, deployment or publication. Do not hold all feature merges until C70.
 
 ## Decisions to revisit with evidence
 
 | When | Question to settle | Why it matters |
 | --- | --- | --- |
-| Before C41 review | Is the integrated pin (or a reconciled successor) reproducible? Does the recorder deliver this map as context but refuse it as an approvable plan? | Protect existing integrations and per-chunk approval. |
+| Before pilot reviews | Do C42 and C53 have the same qualified base, distinct worktrees/actors and verified actual plan routing? | Neither a C41 receipt nor a probe in the other checkout initializes this session. |
 | After C43 and C46 | Is translating a particular upstream lemma shorter and clearer than reusing our local theorem directly? Does the selected-code statement feed C48? | Prevent two information APIs, lost upstream credit or a proof about the ensemble only. |
 | After C49 | Does the strict direct, finite converse, closed-rate expected theorem and excess-slack theorem each have its own caller? | A rate boundary and a distortion boundary are different promises. |
 | Once separation and Stein have both closed, in either order | Do the equality theorem and fixed-level exponent have independent callers? Is the optional bandwidth extension completed or explicitly deferred? | Gives a combined publication decision point without making Stein wait for coding. |
 | After C59 | Are the two encoders actually local? Which count-to-mass estimates and selected-triple concentration remain for C65? | Slepian-Wolf partner counts alone do not qualify Wyner-Ziv covering or packing. |
 | After C64 | Does the finite strategy reduction compile with the existing conditional DPI, or should this chunk prove the needed specialization? | Resolve the converse's compactness step before committing to a proof route for C67. |
-| Before C69 | Which chunks have exact source-bound independent closure, and what must be rebuilt on a clean candidate? | A website summary or an individual green build does not qualify a release. |
+| Before C69 | Are both tracks' mathematical packages integrated and their exact consumer rows available? | Qualify the combined mathematical/API candidate. |
+| Before C70 | Does the single register show both tracks' mathematical work and C69 integrated on identified sources? | Track 1 owns the last chunk; its exit concerns the entire programme. |
 
 Out of this map: continuous or Gaussian sources, error exponents beyond Stein, second-order coding rates, multiterminal lossy regions beyond Wyner-Ziv, executable optimizer implementations, and a guaranteed release date. They are not prerequisites for any endpoint above.

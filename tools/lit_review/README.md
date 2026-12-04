@@ -13,12 +13,12 @@ workflow state; the actual implementation agent makes native reviewer calls.
 - `core/`: inherited state, original-report/evidence contracts and guarded fixtures.
 - `tests/`: isolated source-copy/adapter checks; not mathematical acceptance.
 
-Canonical chunks run from C9 through C69. `C09` uses `C9` storage and preserves
+Canonical chunks run from C9 through C70. `C09` uses `C9` storage and preserves
 the exact approved step spelling. PLAN and STEP requests include the
 [post-release map](../../docs/plans/post-release-chunk-map.md) for C9--C24, the
 [Release 3 map](../../docs/plans/release-3-chunk-map.md) for C25--C40, and the
-[post-v0.3 map](../../docs/plans/post-v0.3-chunk-map.md) for C41--C69. The
-exact chunk plan and criteria govern each review. For C41--C69 both delivery
+[post-v0.3 map](../../docs/plans/post-v0.3-chunk-map.md) for C41--C70. The
+exact chunk plan and criteria govern each review. For C41--C70 both delivery
 modes include the map and the exact chunk plan, and admission rejects a
 programme map submitted as the plan.
 Prefixes: `lit-review:`, `lit-message:`, `lit-finding:`, `lit-auth:`.

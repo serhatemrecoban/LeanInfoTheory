@@ -1,5 +1,9 @@
 # Project Log
 
+## Roadmap 4: parallel scheduling after C41 (2026-12-04)
+
+The [dual-ID map](plans/post-v0.3-chunk-map.md#schedule-and-identity) and [parallel procedure](parallel-chunks.md) distinguish signed-off chunk work from integration on a shared candidate. C42/C53 are the proposed pilot, C69 retains mathematical/API qualification, and C70 is Track 1's joint closeout. This change does not start a chunk or authorize publication.
+
 This log records the project history and design notes at a useful level of
 detail. It is not meant to list every small command or proof attempt. It should
 help a future contributor understand what has been built, why the files are
