@@ -1,5 +1,25 @@
 # Project Log
 
+## Chunk 4.1.1 (C42), step C42.05 — Cumulative qualification and C43 handoff
+
+The handoff to Chunk 4.1.2 (C43) records the twelve pilot declarations, their import paths, the deterministic and noisy decoded joints, and the compiled calculation of prior-weighted row losses. It maps all five steps to their criteria and evidence. The private qualification record identifies the tested source and gate outcomes. The separate final receipt identifies the reconciled cumulative review and accepted source. The coordinator uses those records and the named import and API changes to check integration before C43 consumes the interface. [C42 handoff](handoffs/chunk-42.md) · [Approved closeout criteria](plans/post-v0.3-chunk-42.md#c4205--cumulative-review-and-handoff-to-chunk-412-c43)
+
+## Chunk 4.1.1 (C42), step C42.04 — Hamming loss after decoding
+
+Pushing the source and received word through the decoder gives the joint law used in the Hamming mean. Its mean equals the expected symbol-error fraction and can therefore be computed from the coordinate-error probabilities. For a deterministic block source code and any word law, strict excess at zero equals whole-word error at positive length. The first-bit-flip decoder gives mean loss 1/n and block error one. In the one-letter noisy example, the received mismatch has probability 1/4, and complementing the received bit gives a decoded mean and strict excess at 1/2 both equal to 3/4. Step acceptance is recorded in the private C42 execution session. [Bridge](../LeanInfoTheory/Shannon/SourceChannelDistortion.lean) · [Transmission examples](../LeanInfoTheory/Examples/SourceChannelSymbolError.lean) · [Source-code example](../LeanInfoTheory/Examples/LossySourceCoding.lean) · [Approved plan](plans/post-v0.3-chunk-42.md#c4204--hamming-loss-after-decoding-the-received-word)
+
+## Chunk 4.1.1 (C42), step C42.03 — Bounded loss and strict excess
+
+For any nonnegative threshold, the mean loss is at most the threshold plus the support bound times the probability of strict excess. Bounding each realized coordinate also bounds the word average, including the empty word. A one-message code that always reconstructs a fair bit as false has mean loss and strict excess both equal to one half at a budget of one half. The asymmetric complement-code calculation tests which coordinate is the source and whether ties enter the event. Step acceptance is recorded in the private C42 execution session. [Theorems](../LeanInfoTheory/Shannon/LossySourceCoding.lean) · [One-letter calculations](../LeanInfoTheory/Examples/LossySourceCoding.lean) · [Approved plan](plans/post-v0.3-chunk-42.md#c4203--bounded-loss-and-the-limits-of-a-mean-criterion)
+
+## Chunk 4.1.1 (C42), step C42.02 — Mean loss and strict excess on a realized pair
+
+The [loss observables](../LeanInfoTheory/Shannon/LossySourceCoding.lean) take a joint law and a source-first nonnegative cost. For words, both use the same average letter loss. A tie contributes zero to the strict excess. The pushforward formula gives the source-weighted mean for a deterministic code and recovers the finite-loss form of Yan et al.’s iid expectation at positive length. The [permanent callers](../LeanInfoTheory/Examples/LossySourceCoding.lean) also compare copying with an independent reconstruction of a fair bit and expand a channel joint into prior-weighted row losses for C43. Step acceptance is recorded in the private C42 execution session. [Approved plan](plans/post-v0.3-chunk-42.md#c4202--mean-and-strict-excess-on-one-law)
+
+## Chunk 4.1.1 (C42), step C42.01 — Deterministic block reconstruction
+
+The [lossy block code](../LeanInfoTheory/Shannon/LossySourceCoding.lean) accepts distinct source and reconstruction alphabets. Specializing both to the same alphabet recovers the existing block code by definitional equality. The reconstruction joint pairs each sampled source word with its decoded word under any source law. The [focused examples](../LeanInfoTheory/Examples/LossySourceCoding.lean) check the graph and marginals, including an iid input and a singleton reconstruction alphabet. This pilot adds five supported declarations on the C42 branch. Step acceptance is recorded in the private C42 execution session. [Approved plan](plans/post-v0.3-chunk-42.md#c4201--code-and-deterministic-reconstruction-law)
+
 ## Roadmap 4: parallel scheduling after C41 (2026-12-04)
 
 The [dual-ID map](plans/post-v0.3-chunk-map.md#schedule-and-identity) and [parallel procedure](parallel-chunks.md) distinguish signed-off chunk work from integration on a shared candidate. C42/C53 are the proposed pilot, C69 retains mathematical/API qualification, and C70 is Track 1's joint closeout. This change does not start a chunk or authorize publication.

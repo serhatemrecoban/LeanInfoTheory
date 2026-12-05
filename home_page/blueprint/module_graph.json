@@ -6,8 +6,8 @@
     "Semantic bridge layer",
     "Non-stable anchors"
   ],
-  "local_edge_count": 431,
-  "module_count": 166,
+  "local_edge_count": 443,
+  "module_count": 169,
   "modules": [
     {
       "external_imports": [],
@@ -237,6 +237,7 @@
         "LeanInfoTheory.Shannon.IidInformationDensity",
         "LeanInfoTheory.Shannon.IidSourceCodingCover",
         "LeanInfoTheory.Shannon.InformationDensity",
+        "LeanInfoTheory.Shannon.LossySourceCoding",
         "LeanInfoTheory.Shannon.OperationalCapacity",
         "LeanInfoTheory.Shannon.OperationalExpurgation",
         "LeanInfoTheory.Shannon.PrefixCode",
@@ -247,6 +248,7 @@
         "LeanInfoTheory.Shannon.SemanticBridge",
         "LeanInfoTheory.Shannon.SourceChannelCode",
         "LeanInfoTheory.Shannon.SourceChannelConverse",
+        "LeanInfoTheory.Shannon.SourceChannelDistortion",
         "LeanInfoTheory.Shannon.SourceChannelEquivocation",
         "LeanInfoTheory.Shannon.SourceChannelPrefix",
         "LeanInfoTheory.Shannon.SourceChannelSeparation",
@@ -557,6 +559,17 @@
       "external_imports": [],
       "layer": "Finite Shannon layer",
       "local_imports": [
+        "LeanInfoTheory.Probability.FiniteChannel"
+      ],
+      "name": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
         "LeanInfoTheory.Shannon.ChannelCodingAsymptotic",
         "LeanInfoTheory.Shannon.ChannelCodingOneShot",
         "LeanInfoTheory.Shannon.IidInformationDensity"
@@ -659,6 +672,18 @@
       ],
       "name": "LeanInfoTheory.Shannon.SourceChannelConverse",
       "path": "LeanInfoTheory/Shannon/SourceChannelConverse.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Finite Shannon layer",
+      "local_imports": [
+        "LeanInfoTheory.Shannon.LossySourceCoding",
+        "LeanInfoTheory.Shannon.SourceChannelSymbolError"
+      ],
+      "name": "LeanInfoTheory.Shannon.SourceChannelDistortion",
+      "path": "LeanInfoTheory/Shannon/SourceChannelDistortion.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -1243,6 +1268,7 @@
         "LeanInfoTheory.Examples.InformationDecomposition",
         "LeanInfoTheory.Examples.InformationDensity",
         "LeanInfoTheory.Examples.KLTop",
+        "LeanInfoTheory.Examples.LossySourceCoding",
         "LeanInfoTheory.Examples.NeymanPearson",
         "LeanInfoTheory.Examples.OperationalCapacity",
         "LeanInfoTheory.Examples.OperationalExpurgation",
@@ -1738,6 +1764,22 @@
       "summary": "Disjoint-support PMF example exposing the infinite-KL toReal zero trap."
     },
     {
+      "external_imports": [
+        "Mathlib.Probability.Distributions.Uniform"
+      ],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Probability.Iid",
+        "LeanInfoTheory.Probability.TotalVariation",
+        "LeanInfoTheory.Shannon.LossySourceCoding",
+        "LeanInfoTheory.Shannon.SourceCoding"
+      ],
+      "name": "LeanInfoTheory.Examples.LossySourceCoding",
+      "path": "LeanInfoTheory/Examples/LossySourceCoding.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
       "external_imports": [],
       "layer": "Non-stable anchors",
       "local_imports": [
@@ -1967,6 +2009,8 @@
       "external_imports": [],
       "layer": "Non-stable anchors",
       "local_imports": [
+        "LeanInfoTheory.Shannon.SourceChannelDistortion",
+        "LeanInfoTheory.Shannon.SourceChannelSymbolConverse",
         "LeanInfoTheory.Shannon.SourceChannelSymbolError",
         "LeanInfoTheory.Shannon.StandardChannelCapacity"
       ],
@@ -2205,5 +2249,5 @@
   "root": "LeanInfoTheory",
   "root_reachable_count": 5,
   "schema": "lean-info-theory.module-graph.v1",
-  "separate_import_count": 161
+  "separate_import_count": 164
 }
