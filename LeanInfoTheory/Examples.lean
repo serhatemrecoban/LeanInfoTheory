@@ -33,6 +33,7 @@ import LeanInfoTheory.Examples.SourceChannelSymbolConverse
 import LeanInfoTheory.Examples.SourceChannelEquivocation
 import LeanInfoTheory.Examples.SourceChannelSeparationPackage
 import LeanInfoTheory.Examples.SourceCoding
+import LeanInfoTheory.Examples.LossySourceCoding
 import LeanInfoTheory.Examples.SourceCodingAsymptotic
 import LeanInfoTheory.Examples.SourceCodingCover
 import LeanInfoTheory.Examples.SourceCodingTypicalSet

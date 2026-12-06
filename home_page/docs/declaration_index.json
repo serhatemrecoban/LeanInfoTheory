@@ -1,5 +1,5 @@
 {
-  "declaration_count": 1081,
+  "declaration_count": 1093,
   "declarations": [
     {
       "doc": "Public project name used by documentation and the website.",
@@ -6042,6 +6042,116 @@
       "short_name": "real_logSum_eq_iff_exists_constant_ratio_of_support"
     },
     {
+      "doc": "A total encoder from source words to `M` messages and a total decoder to reconstruction words of the same length. Equal alphabets give the existing `BlockSourceCode` by definitional equality.",
+      "kind": "abbrev",
+      "kind_label": "Definition",
+      "line": 38,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.LossyBlockSourceCode",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "LossyBlockSourceCode"
+    },
+    {
+      "doc": "The message selected for a source word.",
+      "kind": "abbrev",
+      "kind_label": "Definition",
+      "line": 46,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.LossyBlockSourceCode.encoder",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "encoder"
+    },
+    {
+      "doc": "The reconstruction word assigned to a message.",
+      "kind": "abbrev",
+      "kind_label": "Definition",
+      "line": 49,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.LossyBlockSourceCode.decoder",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "decoder"
+    },
+    {
+      "doc": "Encode a source word and decode the resulting message.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 52,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.LossyBlockSourceCode.reconstruct",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "reconstruct"
+    },
+    {
+      "doc": "The joint law of the source word drawn from `S` and its reconstruction.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 56,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.LossyBlockSourceCode.reconstructionJoint",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "reconstructionJoint"
+    },
+    {
+      "doc": "Mean letter loss of a realized pair of words. The empty-word average is zero. This is the finite-loss version of Yan et al.'s `blockDistortion`.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 68,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.blockDistortion",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "blockDistortion"
+    },
+    {
+      "doc": "Expected source-first loss under the supplied joint law. For an iid source and deterministic reconstruction this specializes to the finite-loss form of Yan et al.'s `expectedDistortion`.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 74,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.meanDistortion",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "meanDistortion"
+    },
+    {
+      "doc": "Probability that the loss on the sampled pair strictly exceeds a real threshold.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 78,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.excessDistortionProbability",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "excessDistortionProbability"
+    },
+    {
+      "doc": "Compute mean distortion on a pushforward by summing over the original samples.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 82,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.meanDistortion_map",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "meanDistortion_map"
+    },
+    {
+      "doc": "A bound on every realized letter loss also bounds their average, at every length. This adapts Yan et al.'s `blockDistortion_le_bound` to a bound along the given words.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 94,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.blockDistortion_le",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "blockDistortion_le"
+    },
+    {
+      "doc": "A cost bounded on the support of the realized pair has mean at most the threshold plus the support bound times the probability of strict excess.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 103,
+      "module": "LeanInfoTheory.Shannon.LossySourceCoding",
+      "name": "LeanInfoTheory.Shannon.meanDistortion_le_add_mul_excessDistortionProbability",
+      "path": "LeanInfoTheory/Shannon/LossySourceCoding.lean",
+      "short_name": "meanDistortion_le_add_mul_excessDistortionProbability"
+    },
+    {
       "doc": "A nonnegative rate attained from below, up to every positive tolerance, by one deterministic block-code family with positive message counts and vanishing uniform-message average error. The same family is used at every tolerance.",
       "kind": "def",
       "kind_label": "Definition",
@@ -9922,6 +10032,16 @@
       "short_name": "entropy_le_channelCapacity_of_tendsto_sourceChannelErrorProbability"
     },
     {
+      "doc": "At positive length, mean Hamming distortion of the decoded reconstruction equals the expected fraction of symbol errors under the source and memoryless channel.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 31,
+      "module": "LeanInfoTheory.Shannon.SourceChannelDistortion",
+      "name": "LeanInfoTheory.Shannon.meanDistortion_eq_sourceChannelSymbolErrorFraction",
+      "path": "LeanInfoTheory/Shannon/SourceChannelDistortion.lean",
+      "short_name": "meanDistortion_eq_sourceChannelSymbolErrorFraction"
+    },
+    {
       "doc": "Above capacity, one deterministic encoder family attains the excess of source entropy over channel capacity as its limiting equivocation per source symbol.",
       "kind": "theorem",
       "kind_label": "Theorem",
@@ -10812,12 +10932,12 @@
       "short_name": "card_wordTypes_le"
     }
   ],
-  "documented_count": 1080,
+  "documented_count": 1092,
   "kind_counts": {
-    "Definition": 171,
+    "Definition": 179,
     "Inductive": 4,
     "Instance": 4,
-    "Theorem": 902
+    "Theorem": 906
   },
   "modules": [
     "LeanInfoTheory.Basic",
@@ -10865,6 +10985,7 @@
     "LeanInfoTheory.Shannon.InfoMeasures",
     "LeanInfoTheory.Shannon.InformationDensity",
     "LeanInfoTheory.Shannon.LogSum",
+    "LeanInfoTheory.Shannon.LossySourceCoding",
     "LeanInfoTheory.Shannon.OperationalCapacity",
     "LeanInfoTheory.Shannon.OperationalExpurgation",
     "LeanInfoTheory.Shannon.PrefixCode",
@@ -10896,6 +11017,7 @@
     "LeanInfoTheory.Shannon.SemanticBridge.Theorems",
     "LeanInfoTheory.Shannon.SourceChannelCode",
     "LeanInfoTheory.Shannon.SourceChannelConverse",
+    "LeanInfoTheory.Shannon.SourceChannelDistortion",
     "LeanInfoTheory.Shannon.SourceChannelEquivocation",
     "LeanInfoTheory.Shannon.SourceChannelPrefix",
     "LeanInfoTheory.Shannon.SourceChannelSeparation",

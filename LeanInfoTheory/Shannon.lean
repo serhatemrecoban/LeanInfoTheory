@@ -48,6 +48,8 @@ import LeanInfoTheory.Shannon.SourceChannelSymbolError
 import LeanInfoTheory.Shannon.SourceChannelSymbolConverse
 import LeanInfoTheory.Shannon.SourceChannelEquivocation
 import LeanInfoTheory.Shannon.SourceCoding
+import LeanInfoTheory.Shannon.LossySourceCoding
+import LeanInfoTheory.Shannon.SourceChannelDistortion
 import LeanInfoTheory.Shannon.SourceCodingAsymptotic
 import LeanInfoTheory.Shannon.SourceCodingCover
 import LeanInfoTheory.Shannon.IidSourceCodingCover
