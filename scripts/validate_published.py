@@ -45,7 +45,7 @@ PROMOTION_PINS = "docs/compatibility/v0.3.0-promotion.json"
 PROMOTION_TEMPLATE = "scripts/templates/promote-release3-pages.yml"
 R3_TEMPLATE_SHA256 = "b35a84c9e49d5ec8ddae588b78f722cf486e71026a41f552c3ee39bf3630ec76"
 R3_MAIN_PROMOTION_SHA256 = "029fe109b3408803077207c0f0d4d63050fe9c51a78da913ffa6e04a940dcaf6"
-R3_MAINTENANCE_PROMOTION_SHA256 = "f168c38792fad68afcbf01ba2203061d5623d3d4495546f5a207e52dcbe7809c"
+R3_MAINTENANCE_PROMOTION_SHA256 = "d2d9784c6bc228173b094f6204a0a2772bdf428e63b2ea663eaa8a7aa1e12e6b"
 
 
 def check_release3_promotion(current: dict, workflow: bytes) -> None:
