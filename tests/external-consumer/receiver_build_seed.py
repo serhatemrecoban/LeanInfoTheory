@@ -28,6 +28,15 @@ def stamp(info):
     return info.st_mode, info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
 
 
+def matches_handle(info, before):
+    observed = stamp(info)
+    mode = before[0]
+    # Windows stat infers .exe execute bits from its name; fstat has no name.
+    mask = ~0o111 if os.name == "nt" else -1
+    return (info.st_nlink == 1 and observed[0] & mask == mode & mask
+            and observed[1:] == before[1:])
+
+
 def inventory(root):
     plain_directory(root)
     items = {}
@@ -85,11 +94,11 @@ def copy_builds(donor, packages, names):
                 continue
             h = hashlib.sha256()
             with a.open("rb") as inp, b.open("xb") as out:
-                require(stamp(os.fstat(inp.fileno())) == before, f"seed changed at open: {a}")
+                require(matches_handle(os.fstat(inp.fileno()), before), f"seed changed at open: {a}")
                 while block := inp.read(1024 * 1024):
                     h.update(block)
                     out.write(block)
-                require(stamp(os.fstat(inp.fileno())) == before, f"seed changed while copying: {a}")
+                require(matches_handle(os.fstat(inp.fileno()), before), f"seed changed while copying: {a}")
             with b.open("rb") as copy:
                 require(hashlib.file_digest(copy, "sha256").digest() == h.digest(), f"copy differs: {b}")
             require(plain(b).st_size == before[3] and not a.samefile(b), f"not an independent copy: {b}")

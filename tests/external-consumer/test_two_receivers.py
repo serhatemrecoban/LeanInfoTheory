@@ -210,6 +210,19 @@ class ReceiverTests(unittest.TestCase):
                 (tree / "outside").unlink()
             self.assertFalse((packages / "Cli/.lake/build").exists())
 
+    def test_executable_name_and_open_handle_identify_the_same_seed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            source = root / "donor/Cli/.lake/build/bin/cache.exe"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"copy test only")
+            packages = root / "packages"
+            (packages / "Cli").mkdir(parents=True)
+            builds.copy_builds(root / "donor", packages, ["Cli"])
+            copy = packages / "Cli/.lake/build/bin/cache.exe"
+            self.assertEqual(copy.read_bytes(), source.read_bytes())
+            self.assertFalse(copy.samefile(source))
+
     def test_seed_builds_requires_local_seed_and_fresh_destination(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
