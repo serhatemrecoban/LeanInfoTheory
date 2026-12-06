@@ -1,5 +1,9 @@
 # Project Log
 
+## Interim v0.4.0 candidate: integration and downstream qualification
+
+The C42-only integration at `7c746394` preceded the first clean combined candidate at `6ca0419802ecd20fd8701505a1c8f829ecad1b4d`. The latter passed the full development suite and standalone hygiene, including C53's deferred checks. Two independent pre-metadata captures gave the same 987-declaration compiled surface (SHA-256 `fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994`). The [downstream receiver example](../tests/external-consumer/TwoReceivers.lean) compiled against the exact local Git dependency. The [interim release notes](releases/v0.4.0.md) use 7 December 2026 for the DOI-free candidate. Final-source qualification, public promotion and Zenodo verification are separate stages; this entry does not attest to publication or close Roadmap 4.
+
 ## Roadmap 4 pilot integration: C42 distortion and C53 binary testing
 
 C42 was checked on its own before C53 was applied. Their source and example modules retain the reviewed implementations; the shared umbrellas and growth policy include both sets of additions. The regenerated inventory contains 987 declarations in 90 supported modules, against 964 in 87 modules at the common starting commit. The [C42 handoff](handoffs/chunk-42.md) and [C53 handoff](handoffs/chunk-53.md) describe the respective consumers. The primary coordination register records the exact commits and integration checks, separately from both pilot reviews and from any publication decision.

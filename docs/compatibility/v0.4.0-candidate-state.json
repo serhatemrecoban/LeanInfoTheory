@@ -1,0 +1,23 @@
+{
+  "schema": "lean-info-theory.release-4-candidate.v1",
+  "phase": "candidate",
+  "target_version": "0.4.0",
+  "release_date": "2026-12-07",
+  "main_url": "https://serhatemrecoban.github.io/LeanInfoTheory/",
+  "entry_route": "/LeanInfoTheory/docs/v0.4.0/",
+  "api_repository": "serhatemrecoban/LeanInfoTheory-API-v0.4.0",
+  "api_url": "https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/",
+  "publishable": false,
+  "stage3": {
+    "source": "6ca0419802ecd20fd8701505a1c8f829ecad1b4d",
+    "tree": "80c5bd965bc37e5d63ac997105a05b0c56ef38a9",
+    "pre_metadata_capture_sha256": "956917790bc2a6dd1d4c72c44f3a66b1367cacb9159a4befc05ca75463f54d9d",
+    "surface_sha256": "fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994",
+    "project_lean_sources_sha256": "aaff66432eec76fbe50006a111a9c4cf581d1310f83d4bedef6054f943a40492",
+    "historical_retention": [601, 811, 918],
+    "declarations": 987,
+    "modules": 90,
+    "root_exports": 92,
+    "simp": 94
+  }
+}

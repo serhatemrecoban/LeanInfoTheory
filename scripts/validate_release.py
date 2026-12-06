@@ -601,7 +601,11 @@ def check_release_metadata() -> None:
     if (ROOT / r3.STATE_PATH).exists():
         from validate_development import DEVELOPMENT_CI_SHA256
         import validate_published
-        validate_published.check_maintenance(ci_sha256=DEVELOPMENT_CI_SHA256)
+        ci = DEVELOPMENT_CI_SHA256
+        if fourth_release() is not None:
+            from validate_development import CANDIDATE_CI_SHA256
+            ci = CANDIDATE_CI_SHA256
+        validate_published.check_maintenance(ci_sha256=ci)
         check_toolchain_contract()
         return
     errors: list[str] = []
@@ -1072,9 +1076,28 @@ def check_candidate_release_contract() -> None:
     print("Historical v0.2.0 candidate policy and immutable references checked; publication disabled")
 
 
+def fourth_release():
+    # Historical tooling overlays need not contain the fourth-release module.
+    if any((ROOT / p).exists() or (ROOT / p).is_symlink() for p in
+           ("scripts/validate_release4.py", "docs/compatibility/v0.4.0-candidate-state.json")):
+        import release4_state
+        return release4_state
+    return None
+
+
 def check_release_documentation_contract() -> None:
+    r4 = fourth_release()
     state = release_state.load_state(ROOT)
     candidate_documents = []
+    if r4 is not None:
+        fourth = r4.check_metadata(ROOT)
+        notes = release_state.require_file(ROOT, "docs/releases/v0.4.0.md")
+        source = notes.read_text(encoding="utf-8")
+        for marker in (fourth["api_url"], "987 supported declarations in 90 modules",
+                       "https://arxiv.org/abs/2612.03923", "CONTRIBUTING.md"):
+            if marker not in source:
+                raise ValidationError(f"v0.4.0 notes missing release information: {marker}")
+        candidate_documents.append((notes, source))
     if (ROOT / r3.STATE_PATH).is_file():
         from check_release_pages import R3_ENDPOINTS
         notes = release_state.require_file(ROOT, "docs/releases/v0.3.0.md")
@@ -1124,6 +1147,8 @@ def check_release_documentation_contract() -> None:
         install_tag = "v0.2.0"
         if (ROOT / r3.STATE_PATH).exists() and r3.load_state(ROOT)["phase"] != "preparation":
             install_tag = r3.TAG
+        if r4 is not None:
+            install_tag = r4.TAG
         readme_markers = tuple(f'rev = "{install_tag}"' if marker == 'rev = "v0.1.0"'
                               else marker for marker in readme_markers)
     errors = [
@@ -1287,10 +1312,17 @@ def check_release_interlock() -> None:
     workflow_dir = ROOT / ".github" / "workflows"
     workflows = sorted(workflow_dir.glob("*.yml")) + sorted(workflow_dir.glob("*.yaml"))
     workflow_names = {path.name for path in workflows}
-    if workflow_names != EXPECTED_WORKFLOWS:
+    expected_workflows = EXPECTED_WORKFLOWS
+    if fourth_release() is not None:
+        from validate_published import R3_MAINTENANCE_PROMOTION_SHA256
+        promotion = workflow_dir / "promote-release-pages.yml"
+        if raw_sha256(promotion) != R3_MAINTENANCE_PROMOTION_SHA256:
+            raise ValidationError("published v0.3.0 manual promotion workflow changed")
+        expected_workflows = expected_workflows | {promotion.name}
+    if workflow_names != expected_workflows:
         raise ValidationError(
             "workflow set changed and requires explicit release-safety review: "
-            f"expected {sorted(EXPECTED_WORKFLOWS)}, found {sorted(workflow_names)}"
+            f"expected {sorted(expected_workflows)}, found {sorted(workflow_names)}"
         )
     for path in workflows:
         source = path.read_text(encoding="utf-8")
@@ -2350,6 +2382,11 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     try:
+        if fourth_release() is not None and args.command in {"all", "static", "compatibility"}:
+            if args.targets:
+                raise ValidationError(f"{args.command} does not accept Lake targets")
+            run_command((sys.executable, "scripts/validate_development.py", args.command))
+            return 0
         if args.command == "targets":
             print("\n".join(MAINTAINED_TARGETS))
         elif args.command == "static":

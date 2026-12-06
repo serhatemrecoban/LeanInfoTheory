@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Theorem highlights | LeanInfoTheory</title>
-    <meta name="description" content="Read Lean statements for Neyman–Pearson testing, one-shot coding, channel capacity, lossless separation, prefix codes and type classes, with their assumptions and limits.">
+    <meta name="description" content="Find Lean theorems about symbol error at capacity, mean and excess distortion, finite-block likelihood tests and earlier coding results, with their hypotheses.">
     <link rel="canonical" href="https://serhatemrecoban.github.io/LeanInfoTheory/theorems.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LeanInfoTheory">
     <meta property="og:title" content="Theorem highlights | LeanInfoTheory">
-    <meta property="og:description" content="Read Lean statements for Neyman–Pearson testing, one-shot coding, channel capacity, lossless separation, prefix codes and type classes, with their assumptions and limits.">
+    <meta property="og:description" content="Find Lean theorems about symbol error at capacity, mean and excess distortion, finite-block likelihood tests and earlier coding results, with their hypotheses.">
     <meta property="og:url" content="https://serhatemrecoban.github.io/LeanInfoTheory/theorems.html">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Theorem highlights | LeanInfoTheory">
-    <meta name="twitter:description" content="Read Lean statements for Neyman–Pearson testing, one-shot coding, channel capacity, lossless separation, prefix codes and type classes, with their assumptions and limits.">
+    <meta name="twitter:description" content="Find Lean theorems about symbol error at capacity, mean and excess distortion, finite-block likelihood tests and earlier coding results, with their hypotheses.">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -23,7 +23,7 @@
       <nav class="project-links" aria-label="Project links">
         <a href="./" class="btn">Home</a>
         <a href="docs/" class="btn">Docs</a>
-        <a href="blueprint/" class="btn">Blueprint</a>
+        <a href="blueprint/" class="btn">v0.3.0 blueprint</a>
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory" class="btn">GitHub</a>
       </nav>
     </header>
@@ -33,6 +33,26 @@
         Select a theorem to read its Lean signature, or follow an example to see how to use it.
         The <a href="docs/api-index.html">declaration index</a> lists names and owning modules.
       </p>
+
+      <section aria-labelledby="v04-results">
+        <h2 id="v04-results">Three questions answered in v0.4.0</h2>
+        <ul>
+          <li><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/SourceChannelSymbolConverse.html#LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_iff">When can the expected symbol-error fraction vanish?</a>
+            For a finite iid source, one use per symbol of a finite memoryless channel with nonempty input, and deterministic
+            encoders and decoders, the answer is exactly <i>H ≤ C</i>. Above capacity a single positive floor works for
+            every code at every positive length. At equality the criterion is symbol error, not whole-word error.</li>
+          <li><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/LossySourceCoding.html#LeanInfoTheory.Shannon.meanDistortion_le_add_mul_excessDistortionProbability">How does excess probability control the mean?</a>
+            If a nonnegative loss is bounded by <i>B</i> on the joint support, its mean is at most
+            <i>t + B Pr[loss &gt; t]</i> for <i>t ≥ 0</i>. Both quantities use the same original/reconstruction pair.
+            <a href="docs/release-4-examples.html">Compute two exact means</a>.</li>
+          <li><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Probability/IidBinaryTesting.html#PMF.BinaryTest.isLeast_iidMinTypeIIError">What does the best fixed-level iid test attain?</a>
+            For finite laws and positive length the minimum randomized miss probability exists whenever <i>0 &lt; α &lt; 1</i>.
+            It is <i>1 − α</i> for equal laws. If the null support is contained in the alternative support, likelihood tails
+            bound the optimum. The threshold test accepts supported ties and rejects outside the null support.</li>
+        </ul>
+        <p>These are not an operational R(D) theorem or Stein’s lemma.
+          See the <a href="module-guide.html#v04-modules">focused imports</a> for related results.</p>
+      </section>
 
       <section aria-labelledby="candidate-results">
         <h2 id="candidate-results">Six theorems in v0.3.0</h2>

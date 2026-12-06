@@ -16,17 +16,28 @@ maintained information-theory library.
 Created and maintained by [Serhat Emre Coban](https://serhatemrecoban.github.io/).
 [Collaboration guide](CONTRIBUTING.md) · [Contributors and acknowledgments](#contributors-and-acknowledgments)
 
-Version **0.3.0** added 107 declarations across six packages. That release contains
-**918 supported declarations in 77 supported modules**.
+Version **0.4.0** (7 December 2026) contains **987 supported declarations in 90 modules**.
+Its 69 additions cover transmission at capacity, channel optimization, block distortion and finite-block testing.
 LeanInfoTheory uses the **Apache-2.0** license.
 
 [Get started](#installation) ·
 [Practical guides](https://serhatemrecoban.github.io/LeanInfoTheory/docs/) ·
-[v0.3.0 API reference](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.3.0/) ·
+[v0.4.0 API reference](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.4.0/) ·
 [Theorem highlights](https://serhatemrecoban.github.io/LeanInfoTheory/theorems.html) ·
 [PFR case study](https://serhatemrecoban.github.io/LeanInfoTheory/docs/research-projects.html#pfr-case-study) ·
-[Cite v0.3.0](#citation) ·
+[Cite v0.4.0](#citation) ·
 [Watch my LeanInfoTheory talk at EPFL](https://youtu.be/CXHebbD7ouA)
+
+## What's new in v0.4.0
+
+- **How many symbols can a decoder recover?** For a finite iid source and a finite memoryless channel with nonempty input and one use per source symbol, vanishing expected symbol-error fraction is achievable exactly when `H ≤ C`. This includes equality; it does not assert vanishing *block* error there. This is one of seven packages motivated by Shannon’s 1948 paper, alongside minimum cover budgets, equivocation, capacity optimizers and fair-bit fidelity. [Symbol-error theorem](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/SourceChannelSymbolConverse.html#LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_iff)
+- **How much distortion does a reconstruction incur?** Compute the mean loss and the probability of strictly exceeding a threshold on the same source/reconstruction pair. At positive length, decoded Hamming loss averages to the expected fraction of wrong symbols. [Prove the mean loss for two receivers](https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-4-examples.html#two-receivers)
+- **How small can a test’s miss probability be?** At positive iid blocklength and size cap `0 < α < 1`, a randomized optimum exists for every pair of finite laws. With null support included in alternative support, likelihood tails give finite-block bounds on that optimum. [Fixed-level testing API](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Probability/IidBinaryTesting.html#PMF.BinaryTest.isLeast_iidMinTypeIIError)
+
+From the v0.3.0 baseline (918 declarations, 77 modules), the Shannon 1948 work adds 46 declarations to reach 964 in 87 modules; distortion adds 12, and testing adds 11. The lightweight root still exports 92 declarations and the reviewed `simp` set has 94. No general R(D) theorem or Stein’s lemma is part of v0.4.0. [Release notes](docs/releases/v0.4.0.md) · [Project paper on arXiv](https://arxiv.org/abs/2612.03923)
+
+<details>
+<summary>Historical v0.3.0 highlights and examples</summary>
 
 ## What's new in v0.3.0
 
@@ -59,6 +70,8 @@ Use a focused import to bring a package into your own proof. Each example links 
 
 The [v0.3.0 release notes](docs/releases/v0.3.0.md) give the assumptions
 and scope of each package.
+
+</details>
 
 ## What you can build
 
@@ -95,7 +108,11 @@ results stay in LeanInfoTheory when their ownership and assumptions are general.
 
 ## Release
 
-### v0.3.0
+### v0.4.0
+
+See the [fourth-release notes](docs/releases/v0.4.0.md) for results, assumptions and attribution.
+
+### Historical v0.3.0
 
 The [third-release notes](docs/releases/v0.3.0.md) cover six packages, the supported imports and the limits of the coding theorems. The lightweight root exports 92 declarations.
 
@@ -153,23 +170,23 @@ See the [compatibility checks](docs/compatibility/README.md) for their limits.
 
 ## Installation
 
-LeanInfoTheory `v0.3.0` targets Lean 4 and mathlib `v4.33.1`. Align the
+LeanInfoTheory `v0.4.0` targets Lean 4 and mathlib `v4.33.1`. Align the
 consumer project's `lean-toolchain` with:
 
 ```text
 leanprover/lean4:v4.33.1
 ```
 
-Add the tagged v0.3.0 dependency to your project's `lakefile.toml`.
+For a tag-based installation, add the v0.4.0 dependency to your project's `lakefile.toml`.
 
 ```toml
 [[require]]
 name = "LeanInfoTheory"
 git = "https://github.com/serhatemrecoban/LeanInfoTheory"
-rev = "v0.3.0"
+rev = "v0.4.0"
 ```
 
-Projects pinned to a previous version can use the [v0.2.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.2.0/) or the [v0.1.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.1.0/).
+Projects pinned to an earlier tag can use the [v0.3.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.3.0/), [v0.2.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.2.0/) or the [v0.1.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.1.0/).
 
 Update dependencies, fetch the mathlib cache, and build:
 
@@ -181,7 +198,7 @@ lake build
 
 LeanInfoTheory declares `fixedToolchain = true`. Lake may prioritize that
 toolchain during dependency resolution, so a consumer should not silently mix
-LeanInfoTheory `v0.3.0` with incompatible Lean, mathlib, or other fixed-toolchain
+LeanInfoTheory `v0.4.0` with incompatible Lean, mathlib, or other fixed-toolchain
 dependencies. Use the immutable version tag rather than an untagged branch when
 reproducibility matters.
 
@@ -303,10 +320,10 @@ example {α : Type*} [Finite α]
 
 ## Choosing imports
 
-The table lists imports available in both v0.2.0 and v0.3.0.
-The [six new packages](#whats-new-in-v030) list the focused
-imports added in v0.3.0. Umbrella imports load the supported stack
-of the version you installed.
+For the new results, start with `LeanInfoTheory.Shannon.SourceChannelSymbolConverse`,
+`LeanInfoTheory.Shannon.LossySourceCoding`, `LeanInfoTheory.Shannon.SourceChannelDistortion`
+or `LeanInfoTheory.Probability.IidBinaryTesting`. The [module guide](https://serhatemrecoban.github.io/LeanInfoTheory/module-guide.html#v04-modules) groups the other focused imports by question.
+The table below lists earlier imports retained in v0.4.0.
 
 | Import | Intended use |
 | --- | --- |
@@ -330,8 +347,8 @@ Focused semantic submodules remain supported imports when the full bridge is
 unnecessary. The exact historical supported list and frozen declarations are in
 the [`v0.1.x` public API contract](docs/v0.1-public-api.md) and its
 [frozen release manifest](docs/v0.1-public-api.json). The
-[current manifest](docs/current-public-api.json) lists all 918 supported
-declarations and their owning modules in v0.3.0.
+[current manifest](docs/current-public-api.json) lists all 987 supported
+declarations and their owning modules in v0.4.0.
 
 `LeanInfoTheory.Basic`, `LeanInfoTheory.MathlibFragments`, and the
 `LeanInfoTheory.Examples` hierarchy are maintained development, reference, and
@@ -393,7 +410,7 @@ See the [limitations register](docs/lean-info-theory-living-summary.md#11-known-
 
 ## Compatibility policy
 
-The complete v0.2.x supported surface retains public module paths, project-owned
+The retained v0.1.0, v0.2.0 and v0.3.0 surfaces preserve public module paths, project-owned
 names, namespaces, types, assumptions, documented semantics, root exports and
 reviewed attributes. No breaking migration is selected. A minor version number
 does not waive a retained contract; a necessary breaking change needs an explicit
@@ -401,7 +418,7 @@ migration decision. Private declarations, proof terms, generated names, imported
 mathlib declarations and explicitly non-stable modules are outside this promise.
 
 The original 601-declaration contract remains a separate historical comparison.
-The complete 811-declaration comparison retains elaborated types, universes,
+The 811- and 918-declaration comparisons retain elaborated types, universes,
 ownership, import boundaries, root exports and reviewed attributes. Source
 inventory and rendered documentation do not establish compatibility by themselves,
 and equal types do not prove unchanged definition bodies or mathematical semantics.
@@ -429,7 +446,7 @@ Three worked examples from Shannon’s paper show equivocation in bits, the
 prefix-code overhead for a repeated fair bit, and the two-class form of the
 iid AEP. [Research-project guide](home_page/docs/research-projects.html#shannon-1948)
 
-In the development checkout, `LeanInfoTheory.Shannon.SourceChannelSymbolError`
+In v0.4.0, `LeanInfoTheory.Shannon.SourceChannelSymbolError`
 extends source–channel separation to equality for expected symbol-error fraction.
 For a finite iid source and finite memoryless channel with one use per source
 symbol, a single deterministic family has vanishing symbol error when
@@ -454,7 +471,7 @@ returns a fixed symbol leaves both bits uncertain to someone observing
 only its reconstruction.
 [Attaining encoder families](LeanInfoTheory/Shannon/SourceChannelEquivocation.lean) · [Worked example](LeanInfoTheory/Examples/SourceChannelEquivocation.lean)
 
-For fixed-length source coding, the development checkout also gives the exact
+For fixed-length source coding, v0.4.0 also gives the exact
 message budget for any target success probability `0 < q ≤ 1`. It is the
 smallest number of outcomes whose combined probability reaches `q`. For iid
 blocks and a fixed `q < 1`, the logarithm of that count divided by the block
@@ -486,6 +503,7 @@ complementation. A budget of one allows an independent reconstruction.
 [Fair-bit fidelity](LeanInfoTheory/Shannon/FairBitFidelity.lean) · [Values in bits](LeanInfoTheory/Examples/FairBitFidelity.lean)
 
 - [Getting started with information theory in Lean](home_page/docs/getting-started.html).
+- [Two receivers: a worked v0.4.0 proof of mean distortion](https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-4-examples.html).
 - [Six worked examples for v0.3.0](https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-3-examples.html).
 - [Entropy, mutual information, and KL divergence](home_page/docs/information-measures.html).
 - [Markov chains and data processing](home_page/docs/markov-data-processing.html).
@@ -518,8 +536,7 @@ supplement. The separate [signature-bearing API documentation
 gate](docs/api-documentation.md) renders the current supported surface for local
 inspection. The [v0.2.0 API](https://serhatemrecoban.github.io/LeanInfoTheory-API/v0.2.0/)
 and [v0.1.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.1.0/)
-document those published versions. The v0.3.0 API uses its own
-versioned host, as linked in the six packages above. The supporting website is
+document those published versions. The [v0.3.0 API](https://serhatemrecoban.github.io/LeanInfoTheory/docs/v0.3.0/) and [v0.4.0 API](https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/) each have their own versioned host. The [theorem blueprint](https://serhatemrecoban.github.io/LeanInfoTheory/blueprint/) describes v0.3.0. The supporting website is
 <https://serhatemrecoban.github.io/LeanInfoTheory/>.
 
 <details>
@@ -532,7 +549,7 @@ do not need Python or documentation-build tools at runtime. Obtain the release
 snapshot with Git, Elan/Lake, and Python 3.11+ available:
 
 ```sh
-git clone --branch v0.3.0 https://github.com/serhatemrecoban/LeanInfoTheory.git
+git clone --branch v0.4.0 https://github.com/serhatemrecoban/LeanInfoTheory.git
 cd LeanInfoTheory
 lake exe cache get
 python scripts/validate_development.py
@@ -549,9 +566,9 @@ checkout policy keeps Lake manifests byte-stable on Windows as well as Unix.
 This routine suite deliberately excludes the much heavier signature-bearing
 documentation build.
 
-The third-release validator’s `static` command checks source
-and policy, `compatibility` rebuilds the comparisons against v0.1.0 and
-v0.2.0, and `trust` checks imports, reviewed attributes and permitted axioms.
+The development validator’s `static` command checks source
+and policy, `compatibility` rebuilds the comparisons against v0.1.0,
+v0.2.0 and v0.3.0, and `trust` checks imports, reviewed attributes and permitted axioms.
 
 For the v0.2.0 maintenance branch, run `python scripts/validate_published.py` from a clean
 clone that includes the v0.2.0 tag. Its `static` command checks the current citation,
@@ -679,9 +696,13 @@ holder. The project is licensed under the Apache License, Version 2.0; see
 
 ## Citation
 
+Serhat Emre Coban (2026). *LeanInfoTheory* (v0.4.0) [Software]. EPFL, Mathematics of Information Laboratory. [Citation metadata](CITATION.cff).
+
+**Historical v0.3.0 citation:**
+
 Serhat Emre Coban (2026). *LeanInfoTheory* (v0.3.0) [Software]. Zenodo. [10.5281/zenodo.24563089](https://doi.org/10.5281/zenodo.24563089).
 
-[Repository citation file](CITATION.cff) · [BibTeX](https://zenodo.org/records/24563089/export/bibtex) · [Release and source](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0) · [Tagged citation metadata](https://github.com/serhatemrecoban/LeanInfoTheory/blob/v0.3.0/CITATION.cff).
+[BibTeX](https://zenodo.org/records/24563089/export/bibtex) · [Release and source](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0) · [Tagged citation metadata](https://github.com/serhatemrecoban/LeanInfoTheory/blob/v0.3.0/CITATION.cff).
 
 The [v0.2.0 archive](https://doi.org/10.5281/zenodo.23973538) and
 [v0.1.0 archive](https://doi.org/10.5281/zenodo.22229599) identify those specific releases.

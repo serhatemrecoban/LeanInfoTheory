@@ -39,7 +39,12 @@ def archive(package: Path, name: str, output: Path, *, allow_rehearsal: bool = F
         for host in (release3.MAIN, release3.API):
             if (package / host / stage.PREVIEW_MARKER).exists() != (purpose == "rehearsal"):
                 raise ValueError("release artifact purpose differs from rehearsal markers")
-    tree = package / name
+    return archive_site(package / name, name, receipt, output, file_manifest)
+
+
+def archive_site(tree: Path, name: str, receipt: dict, output: Path,
+                 file_manifest: Path | None) -> str:
+    """Write and re-read an archive in a caller-validated fresh destination."""
     expected = split.inventory(tree)
     size = split.check_capacity(expected)
     digest, count, _, observed_size = stage.tree_digest(tree)

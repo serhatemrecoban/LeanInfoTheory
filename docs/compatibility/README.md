@@ -1,5 +1,35 @@
 # Historical and current API evidence
 
+## Local v0.4.0 candidate
+
+Stage 3 fixed the **mathematical surface**, before changing release metadata:
+987 declarations, 90 modules, 92 root exports and 94 reviewed simp names.
+The validator re-exports all compiled types and boundaries and checks their
+canonical surface SHA-256, `fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994`.
+Counts alone do not establish a match. The dated capture also binds the
+DOI-free 2026-12-07 citation, package, compiler, nine dependency revisions,
+producer sources, and exact clean Git commit and tree.
+
+From the selected clean checkout, set `$commit` to its **full expected SHA**.
+Run each command only after the preceding one exits zero:
+
+```powershell
+$env:LAKE_ARTIFACT_CACHE = 'false'
+python -B scripts/validate_development.py
+python -B scripts/validate_release.py hygiene
+python -B scripts/validate_release4.py capture --expected-commit $commit --output tmp/v04-final-contract.json
+```
+
+Repeat capture in the second clean checkout with independent project outputs;
+compare the complete capture hashes on the same platform. This is local
+candidate evidence, not approval, publication, DOI assignment, an external
+install, or documentation/Pages qualification. The three released contracts
+still retain 601, 811 and 918 declarations. Replay published v0.3 on its own
+checkout; do not apply its exact published gate to v0.4. **Future v0.5 growth
+needs a separately reviewed immutable v0.4 baseline** and retention checks
+against it; neither this capture nor the generated current manifest establishes
+that baseline. See [capture details and historical fixture replay](v0.4.0-candidate.md).
+
 ## Development after v0.3.0
 
 Run `python -B scripts/validate_development.py` on a clean development checkpoint to exercise the CI gates. Its `compatibility` command compiles the current Shannon umbrella, exports the current public types, and compares the same export against the 601, 811 and 918 declarations released in v0.1.0, v0.2.0 and v0.3.0. It reports additions since each of the last two releases. The comparisons preserve released types, owners, focused visibility and imports, root aliases and simp membership. The current policy governs additions to supported imports, simp and root exports. A new module and its import into the full umbrella each need their own approval in `current-api-policy.json`. Use `trust` to include the independent historical check, the current environment and the all-project axiom audit.
@@ -8,7 +38,7 @@ On a clean published-maintenance checkout, `python -B scripts/validate_published
 
 Trust checks require private project build outputs. If a local Lake artifact cache restores outputs as hardlinks, set `$env:LAKE_ARTIFACT_CACHE = 'false'` for the PowerShell session (on POSIX, `export LAKE_ARTIFACT_CACHE=false`) before building the fixture. For an existing fixture, start with private copies of any affected build outputs. The pinned dependency cache can still be shared.
 
-The following commands exercise the post-v0.3.0 controls in a fresh ignored fixture. The fixture uses its own Git history and project build outputs. If the development checkout has no warm build, pass `--cache-root <warm-checkout>` to `prepare` to supply the pinned dependencies and an initial project build.
+The following commands exercise the post-v0.3.0 controls in a fresh ignored fixture on the matching historical development checkout, **not the v0.4 candidate**. Follow the [exact tooling and README pairing](v0.4.0-candidate.md#historical-growth-fixture) when replaying the two groups. The fixture uses its own Git history and project build outputs. If the development checkout has no warm build, pass `--cache-root <warm-checkout>` to `prepare` to supply the pinned dependencies and an initial project build.
 
 ```powershell
 python -B scripts/compatibility/run_post_v03_fixtures.py prepare tmp/gq-v03

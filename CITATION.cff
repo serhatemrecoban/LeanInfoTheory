@@ -2,9 +2,8 @@ cff-version: 1.2.0
 message: "If you use LeanInfoTheory in your work, please cite the software using this metadata."
 type: software
 title: "LeanInfoTheory"
-version: "0.3.0"
-date-released: 2026-11-26
-doi: "10.5281/zenodo.24563089"
+version: "0.4.0"
+date-released: 2026-12-07
 authors:
   - family-names: "Coban"
     given-names: "Serhat Emre"

@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Module guide | LeanInfoTheory</title>
-    <meta name="description" content="Choose a focused LeanInfoTheory import for hypothesis testing, coding, capacity, prefix lengths or type classes. Find the core entropy, KL and finite probability modules.">
+    <meta name="description" content="Choose a focused import for symbol-error transmission, lossy reconstruction, iid tests, channel capacity or finite source coding. Find the exact API for your version.">
     <link rel="canonical" href="https://serhatemrecoban.github.io/LeanInfoTheory/module-guide.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LeanInfoTheory">
     <meta property="og:title" content="Module guide | LeanInfoTheory">
-    <meta property="og:description" content="Choose a focused LeanInfoTheory import for hypothesis testing, coding, capacity, prefix lengths or type classes. Find the core entropy, KL and finite probability modules.">
+    <meta property="og:description" content="Choose a focused import for symbol-error transmission, lossy reconstruction, iid tests, channel capacity or finite source coding. Find the exact API for your version.">
     <meta property="og:url" content="https://serhatemrecoban.github.io/LeanInfoTheory/module-guide.html">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Module guide | LeanInfoTheory">
-    <meta name="twitter:description" content="Choose a focused LeanInfoTheory import for hypothesis testing, coding, capacity, prefix lengths or type classes. Find the core entropy, KL and finite probability modules.">
+    <meta name="twitter:description" content="Choose a focused import for symbol-error transmission, lossy reconstruction, iid tests, channel capacity or finite source coding. Find the exact API for your version.">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -24,22 +24,42 @@
         <a href="./" class="btn">Home</a>
         <a href="docs/" class="btn">Docs</a>
         <a href="theorems.html" class="btn">Theorems</a>
-        <a href="blueprint/" class="btn">Blueprint</a>
+        <a href="blueprint/" class="btn">v0.3.0 blueprint</a>
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory" class="btn">GitHub</a>
       </nav>
     </header>
 
     <main class="main-content" role="main">
       <p class="lead">
-        This guide covers all 77 supported modules in v0.3.0.
-        Search the <a href="docs/v0.3.0/">v0.3.0 API reference</a> for exact types
+        Choose a module by the result you need. Search the <a href="docs/v0.4.0/">v0.4.0 API reference</a> for exact types across 90 supported modules
         or the <a href="docs/api-index.html">source-derived declaration inventory</a> for names and owners.
-        The historical <a href="docs/v0.2.0/">v0.2.0</a> and <a href="docs/v0.1.0/">v0.1.0</a>
+        The historical <a href="docs/v0.3.0/">v0.3.0</a>, <a href="docs/v0.2.0/">v0.2.0</a> and <a href="docs/v0.1.0/">v0.1.0</a>
         references document the imports available at each published tag.
       </p>
 
-      <section class="notice" aria-labelledby="candidate-modules">
-        <h2 id="candidate-modules">Focused imports for the six new packages</h2>
+      <section class="notice" aria-labelledby="v04-modules">
+        <h2 id="v04-modules">Which v0.4.0 import do I need?</h2>
+        <p>Prefix the module names below with <code>LeanInfoTheory.</code>.
+          The <a href="theorems.html#v04-results">theorem guide</a> gives assumptions and links to signatures.</p>
+        <ul>
+          <li><strong>Transmit a source:</strong> <code>Shannon.SourceChannelPrefix</code> for reliable prefixes;
+            <code>Shannon.SourceChannelSymbolError</code> and <code>Shannon.SourceChannelSymbolConverse</code> for expected symbol error;
+            <code>Shannon.SourceChannelEquivocation</code> for uncertainty given the channel output.</li>
+          <li><strong>Find a message budget:</strong> <code>Probability.FiniteCover</code> for minimum covers,
+            <code>Shannon.SourceCodingCover</code> for one-shot budgets and <code>Shannon.IidSourceCodingCover</code> for the entropy limit.</li>
+          <li><strong>Optimize a channel input:</strong> <code>Shannon.StandardChannelCapacity</code> for equal-row-entropy channels,
+            <code>Shannon.SemanticBridge.ChannelKL</code> for KL compensation and <code>Shannon.ChannelCapacityOptimality</code> for the rowwise criterion.</li>
+          <li><strong>Measure fidelity:</strong> <code>Shannon.FairBitFidelity</code> for the single-bit optimum;
+            <code>Shannon.LossySourceCoding</code> for reconstruction laws, means and strict excess;
+            <code>Shannon.SourceChannelDistortion</code> for the decoded Hamming identity.
+            <a href="docs/release-4-examples.html">Compare two receivers</a>.</li>
+          <li><strong>Test iid observations:</strong> <code>Probability.IidBinaryTesting</code> for the attained minimum
+            type-II error, likelihood statistic and finite-block threshold bounds.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="candidate-modules">
+        <h2 id="candidate-modules">Historical v0.3.0 packages and imports</h2>
         <p>Version 0.3.0 adds 20 modules and 107 declarations to v0.2.0.
           The <a href="theorems.html#candidate-results">theorem highlights</a> give the mathematical
           assumptions. Information is in nats except where a result explicitly converts to bits.</p>

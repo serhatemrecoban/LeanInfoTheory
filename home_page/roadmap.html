@@ -14,7 +14,7 @@
         <a href="./" class="btn">Home</a>
         <a href="docs/" class="btn">Docs</a>
         <a href="theorems.html" class="btn">Theorems</a>
-        <a href="blueprint/" class="btn">Blueprint</a>
+        <a href="blueprint/" class="btn">v0.3.0 blueprint</a>
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory" class="btn">GitHub</a>
       </nav>
     </header>
@@ -43,8 +43,8 @@
           </tr>
           <tr>
             <td><span class="status-pill proved">Implemented</span></td>
-            <td>Third-release mathematics.</td>
-            <td>Version 0.3.0 has 918 supported declarations in 77 modules. Compatibility checks cover the 601 declarations from v0.1.0 and the 811 from v0.2.0.</td>
+            <td>Fourth-release mathematics.</td>
+            <td>Version 0.4.0 has 987 supported declarations in 90 modules. Compatibility checks retain 601, 811 and 918 declarations from the three earlier releases.</td>
           </tr>
           <tr>
             <td><span class="status-pill planned">Planned</span></td>
@@ -54,21 +54,24 @@
           <tr>
             <td><span class="status-pill separate">Later</span></td>
             <td>Larger infrastructure or research-facing milestones.</td>
-            <td>Broader finite information theory, downstream applications, and a technical report or paper.</td>
+            <td>Broader finite information theory and downstream applications.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="candidate">Third release</h2>
+      <h2>Fourth release</h2>
+      <p>The <a href="theorems.html#v04-results">v0.4.0 results</a> cover transmission at capacity in symbol error,
+        lossy reconstruction and fixed-level finite-block iid testing. A general R(D) theorem and Stein’s lemma remain outside this release.</p>
+      <h2 id="candidate">Historical third release</h2>
       <p>
-        The six new packages cover randomized tests, one-shot channel
+        Its six packages cover randomized tests, one-shot channel
         codes, operational capacity and expurgation, lossless source–channel
         separation, binary prefix coding and finite type classes.
         Follow a <a href="docs/release-3-examples.html">worked Lean example</a> or
         consult the <a href="theorems.html#candidate-results">theorem statements and assumptions</a>.
       </p>
       <p>
-        The <a href="blueprint/">theorem blueprint</a> gives mathematical statements for all 918 public declarations
+        The historical <a href="blueprint/">v0.3.0 theorem blueprint</a> gives mathematical statements for all 918 public declarations
         and includes a worked proof of the exact-size Neyman–Pearson theorem. Browse the 77 modules online or
         <a href="https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.3.0/blueprint.pdf">download the v0.3.0 PDF</a>.
       </p>
@@ -81,7 +84,7 @@
         <li>Finite-iid AEP, strict typical sets, deterministic fixed-length source codes, above-entropy achievability and source-coding converses.</li>
         <li>Attained finite-channel information capacity, standard channel formulas, and actual-code finite and asymptotic channel weak converses.</li>
       </ul>
-      <p>See the <a href="theorems.html#candidate-results">capability map</a> for hypotheses and limitations, and the <a href="module-guide.html">module guide</a> for focused imports.</p>
+      <p>See the <a href="theorems.html#v04-results">capability map</a> for hypotheses and limitations, and the <a href="module-guide.html">module guide</a> for focused imports.</p>
 
       <h2>Released foundation</h2>
       <p>
@@ -109,7 +112,7 @@
       <h2>Later</h2>
       <ul class="roadmap-list">
         <li><span class="status-pill separate">Later</span> Formalize additional reusable finite information-theory results motivated by downstream applications.</li>
-        <li><span class="status-pill separate">Later</span> Write a technical report or short paper describing the Lean library.</li>
+        <li><span class="status-pill separate">Background</span> <a href="https://arxiv.org/abs/2612.03923">Read the project paper on arXiv</a> for the library design and case studies.</li>
       </ul>
     </main>
   </body>

@@ -14,15 +14,23 @@ import release3_state as r3
 
 # The development branch uses the reviewed build workflow.
 DEVELOPMENT_CI_SHA256 = "b3907b8b8b01600147e8fbc2e6fd03cf1a23b5567c1b6a71bd57b7a57c4c5188"
+# Candidate workflow changes require a separate exact pin; historical fixtures
+# continue to exercise DEVELOPMENT_CI_SHA256.
+CANDIDATE_CI_SHA256 = "bfd02ecabfd2de7e2f452e6ecae8fa428988c5633a5f6be724bcb778e2c6ef08"
 
 
 def check_static() -> None:
     # Required even during preparation: removing the policy cannot fall back to v0.2.
-    state = r3.check_metadata(release.ROOT)
+    fourth = published.fourth_candidate()
+    if fourth:
+        import release4_state as r4
+        state = r4.check_historical_tag(release.ROOT)
+    else:
+        state = r3.check_metadata(release.ROOT)
     if "retained_api" in state:
         from compatibility import candidate_contract
         candidate_contract.load_release3_snapshot(release.ROOT)
-    published.check_static(ci_sha256=DEVELOPMENT_CI_SHA256)
+    published.check_static(ci_sha256=CANDIDATE_CI_SHA256 if fourth else DEVELOPMENT_CI_SHA256)
     release.run_command((sys.executable, "scripts/test_release3_state.py"))
     release.run_command((sys.executable, "scripts/compatibility/test_candidate_contract.py"))
     release.run_command((sys.executable, "scripts/test_release3_promotion.py"))
@@ -30,6 +38,11 @@ def check_static() -> None:
     release.run_command((sys.executable, "scripts/test_release3_links.py"))
     release.run_command((sys.executable, "scripts/test_release_pages.py"))
     release.run_command((sys.executable, "tests/external-consumer/test_run.py"))
+    if fourth:
+        release.check_release_interlock()
+        release.run_command((sys.executable, "scripts/test_release4_state.py"))
+        release.run_command((sys.executable, "scripts/test_release4_pages.py"))
+        release.run_command((sys.executable, "tests/external-consumer/test_two_receivers.py"))
 
 
 def check_compiled() -> None:

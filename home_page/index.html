@@ -9,19 +9,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LeanInfoTheory">
     <meta property="og:title" content="LeanInfoTheory | Information Theory Library for Lean 4">
-    <meta property="og:description" content="Explore finite information theory in Lean 4. Version 0.3.0 adds Neyman–Pearson testing, channel coding, lossless separation, prefix codes and the method of types.">
+    <meta property="og:description" content="Explore finite information theory in Lean 4. Version 0.4.0 covers transmission at capacity, distortion on reconstructed words and fixed-level iid tests.">
     <meta property="og:url" content="https://serhatemrecoban.github.io/LeanInfoTheory/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="LeanInfoTheory | Information Theory Library for Lean 4">
-    <meta name="twitter:description" content="Explore finite information theory in Lean 4. Version 0.3.0 adds Neyman–Pearson testing, channel coding, lossless separation, prefix codes and the method of types.">
+    <meta name="twitter:description" content="Explore finite information theory in Lean 4. Version 0.4.0 covers transmission at capacity, distortion on reconstructed words and fixed-level iid tests.">
     <meta
       name="description"
-      content="Explore finite information theory in Lean 4. Version 0.3.0 adds Neyman–Pearson testing, channel coding, lossless separation, prefix codes and the method of types."
+      content="Explore finite information theory in Lean 4. Version 0.4.0 covers transmission at capacity, distortion on reconstructed words and fixed-level iid tests."
     >
     <meta name="citation_title" content="LeanInfoTheory">
     <meta name="citation_author" content="Coban, Serhat Emre">
-    <meta name="citation_publication_date" content="2026-11-26">
-    <meta name="citation_doi" content="10.5281/zenodo.24563089">
+    <meta name="citation_publication_date" content="2026-12-07">
     <link rel="stylesheet" href="styles.css">
     <style>
       @media screen and (max-width: 42em) {
@@ -82,7 +81,7 @@
         <a href="docs/getting-started.html" class="btn">Get Started</a>
         <a href="docs/" class="btn">Docs</a>
         <a href="theorems.html" class="btn">Theorems</a>
-        <a href="blueprint/" class="btn">Blueprint</a>
+        <a href="blueprint/" class="btn">v0.3.0 blueprint</a>
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory" class="btn">GitHub</a>
       </nav>
     </header>
@@ -110,16 +109,34 @@
           </a>
         </p>
         <p>
-          Latest stable release: <code>v0.3.0</code>, dated 26 November 2026.
-          <strong>918 supported declarations. 77 supported modules.</strong>
-          Explore the <a href="docs/v0.3.0/">versioned API</a> or
-          <a href="https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.3.0">release notes</a>.
-          <a href="license.html#citation">Cite v0.3.0</a> ·
-          <a href="https://doi.org/10.5281/zenodo.24563089">Version DOI 10.5281/zenodo.24563089</a>.
+          <strong>LeanInfoTheory v0.4.0</strong> · 7 December 2026 · 987 supported declarations in 90 modules.
+          <a href="#candidate-heading">What’s new</a> · <a href="docs/v0.4.0/">Versioned API</a> ·
+          <a href="https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.4.0">Release notes</a> ·
+          <a href="license.html#citation">Cite v0.4.0</a>.
           <a href="https://youtu.be/CXHebbD7ouA">Watch the LeanInfoTheory talk at EPFL</a>
           (30 October 2026).
-          <a href="https://arxiv.org/html/2612.03923v1">Read the arXiv paper</a>.
+          <a href="https://arxiv.org/abs/2612.03923">Read the project paper on arXiv</a> (<a href="https://arxiv.org/html/2612.03923v1">HTML</a>).
         </p>
+      </section>
+
+      <section class="notice" aria-labelledby="candidate-heading">
+        <h2 id="candidate-heading">What is new in v0.4.0</h2>
+        <ul>
+          <li><strong><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/SourceChannelSymbolConverse.html#LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_iff">Reliable transmission at capacity.</a></strong>
+            With one use of a finite memoryless channel per iid source symbol and a nonempty channel input alphabet,
+            the expected fraction of wrong symbols can vanish exactly when source entropy does not exceed capacity.
+            Equality concerns symbols, not whole words.</li>
+          <li><strong><a href="docs/release-4-examples.html#two-receivers">Measure reconstruction loss.</a></strong>
+            Pair each word with its reconstruction. A receiver that copies has zero mean Hamming loss;
+            one that flips every bit has loss one at every positive length, whatever the source law.</li>
+          <li><strong><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Probability/IidBinaryTesting.html#PMF.BinaryTest.isLeast_iidMinTypeIIError">Test two iid laws at fixed false-alarm level.</a></strong>
+            At positive length and a size cap strictly between zero and one, a randomized test attains the smallest
+            miss probability. For identical laws the minimum is one minus the cap.</li>
+        </ul>
+        <p>The Shannon 1948 work adds 46 declarations, distortion adds 12, and finite-block testing adds 11.
+          See the <a href="module-guide.html#v04-modules">focused imports</a> or
+          <a href="theorems.html#v04-results">theorems and assumptions</a>. The
+          <a href="docs/release-3-examples.html">six v0.3.0 examples</a> remain available.</p>
       </section>
 
       <section class="project-summary" aria-labelledby="summary-heading">
@@ -159,36 +176,6 @@
           <li><a href="docs/markov-data-processing.html">Markov chains and data processing</a>: turn conditional independence into information inequalities.</li>
           <li><a href="docs/mathlib.html">LeanInfoTheory and mathlib</a>: a dedicated finite-information-theory API on shared probability foundations.</li>
         </ul>
-      </section>
-
-      <section class="notice" aria-labelledby="candidate-heading">
-        <h2 id="candidate-heading">What is new in v0.3.0</h2>
-        <p>
-          Version 0.3.0 has <strong>918 supported declarations across 77 modules</strong>,
-          including 107 additions since v0.2.0. Three theorems illustrate what you can prove.
-        </p>
-        <ul>
-          <li><strong><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Probability/NeymanPearson.html#PMF.BinaryTest.exists_likelihoodThresholdTest">Neyman–Pearson testing.</a></strong>
-            For two laws on a finite alphabet, a threshold test attains any prescribed false-alarm probability
-            and maximizes power among tests of at most that size. It uses one rejection probability for all ties.
-            <a href="docs/release-3-examples.html#finite-testing">Testing example</a></li>
-          <li><strong><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/OperationalCapacity.html#LeanInfoTheory.Shannon.isLUB_isAchievableRate">Operational channel capacity.</a></strong>
-            For a finite memoryless channel with nonempty input alphabet, capacity is the least upper bound of
-            rates achievable with vanishing uniform-message average error. The direct theorem gives a code family
-            for each nonnegative rate strictly below capacity. <a href="docs/release-3-examples.html#capacity">Capacity and expurgation example</a></li>
-          <li><strong><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/SourceChannelSeparation.html#LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_errorProbability_zero">Lossless source–channel separation.</a></strong>
-            A finite iid source can be reconstructed with vanishing block error when its entropy is strictly
-            below channel capacity, using one channel use per source symbol. These theorems leave equality undecided.
-            <a href="docs/release-3-examples.html#separation">Separation example</a></li>
-        </ul>
-        <p>
-          The other three packages use <a href="docs/release-3-examples.html#one-shot">information density
-          to bound one-shot decoding error</a>, bound the <a href="docs/release-3-examples.html#prefix">optimal
-          binary prefix length in bits</a>, and compute <a href="docs/release-3-examples.html#types">iid
-          type-class probabilities from counts and KL divergence</a>. See the
-          <a href="module-guide.html#candidate-modules">focused imports</a> or
-          <a href="theorems.html#candidate-results">theorems and their assumptions</a>.
-        </p>
       </section>
 
       <section aria-labelledby="dashboard-heading">
@@ -234,13 +221,14 @@
             <span class="status-pill proved">Generated references</span>
             <h3>Documentation Artifacts</h3>
             <p>
-              Search the v0.3.0 reference for the exact signatures of
-              918 supported declarations in 77 modules. Search also covers imported
+              Search the v0.4.0 reference for the exact signatures of
+              987 supported declarations in 90 modules. Search also covers imported
               dependencies. The source inventory lists names and owners, and the
               module map shows direct imports between Lean modules.
             </p>
             <p class="dashboard-links">
-              <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/">Full v0.3.0 API reference</a>
+              <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/">Full v0.4.0 API reference</a>
+              <a href="docs/v0.3.0/">v0.3.0 API reference</a>
               <a href="docs/v0.2.0/">v0.2.0 API reference</a>
               <span aria-hidden="true">/</span>
               <a href="docs/api-index.html">Source inventory</a>
@@ -348,7 +336,7 @@
           <a href="theorems.html">Theorem highlights</a>
           <a href="docs/api-index.html">Generated declaration index</a>
           <a href="module-guide.html">Module guide</a>
-          <a href="blueprint/">Blueprint</a>
+          <a href="blueprint/">v0.3.0 blueprint</a>
           <a href="blueprint/dep_graph_document.html">Module dependency map</a>
           <a href="development.html">Development</a>
           <a href="prior-art.html">Prior art</a>
@@ -436,7 +424,7 @@
       <section aria-labelledby="next-heading">
         <h2 id="next-heading">Project Direction</h2>
         <p>
-          The third release builds on the quantitative probability, coding and
+          For earlier results, see the <a href="docs/v0.3.0/">v0.3.0 API</a> and the quantitative probability, coding and
           capacity results in the <a href="docs/v0.2.0/">v0.2.0 API</a>. For the original
           entropy and information-measure library, consult the <a href="docs/v0.1.0/">v0.1.0 API</a>
           or its <a href="https://doi.org/10.5281/zenodo.22229599">archived source</a>.
@@ -450,7 +438,7 @@
           <li><span class="status-pill separate">Case study</span> <a href="https://serhatemrecoban.github.io/Shannon1948Lean/">Shannon’s 1948 paper in Lean</a> uses LeanInfoTheory v0.3.0 to formalize selected results on prefix coding, channel capacity, and reliable transmission.
             When source entropy equals channel capacity (<var>H</var> = <var>C</var>), the <a href="https://serhatemrecoban.github.io/Shannon1948Lean/api/SC08CapacityBoundary.html#ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_eq">expected fraction of incorrectly decoded source symbols can still tend to zero</a>.</li>
           <li><span class="status-pill separate">Open in LeanInfoTheory</span> Formalize the strong converse for finite discrete memoryless channels.</li>
-          <li><span class="status-pill proved">Published</span> Browse all 918 v0.3.0 declarations by module or search their mathematical statements in the <a href="blueprint/">theorem blueprint</a>. <a href="https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.3.0/blueprint.pdf">Download the full PDF</a>.</li>
+          <li><span class="status-pill proved">Published</span> Browse all 918 v0.3.0 declarations by module or search their mathematical statements in the <a href="blueprint/">historical v0.3.0 theorem blueprint</a>. <a href="https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.3.0/blueprint.pdf">Download the full PDF</a>.</li>
         </ul>
       </section>
 

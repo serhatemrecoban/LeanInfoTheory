@@ -56,7 +56,9 @@ class MetadataTest(unittest.TestCase):
         self.package.write_bytes(package)
 
     def test_live_state(self):
-        self.assertEqual(state.check_metadata()["target_version"], "0.3.0")
+        import release4_state as r4
+        current = r4.check_historical_tag(state.ROOT) if r4.selected(state.ROOT) else state.check_metadata()
+        self.assertEqual(current["target_version"], "0.3.0")
 
     def test_reviewed_contract_pins_are_version_specific(self):
         pins = EXAMPLE_CONTRACT_PINS
@@ -178,6 +180,10 @@ class MetadataTest(unittest.TestCase):
         self.select(self.ready, self.tagged_cff, self.tagged_package)
         from_repo = state.ROOT / ".github/workflows"
         shutil.copytree(from_repo, self.root / ".github/workflows")
+        # This is a v0.3 candidate fixture, including its period-specific CI pin.
+        if (state.ROOT / "docs/compatibility/v0.4.0-candidate-state.json").exists():
+            ci = ".github/workflows/lean_action_ci.yml"
+            (self.root / ci).write_bytes(published.git("show", "v0.3.0:" + ci))
         # This fixture models the candidate before its production pins were selected.
         promotion_path = ".github/workflows/promote-release-pages.yml"
         (self.root / promotion_path).write_bytes(published.git("show", "v0.3.0:" + promotion_path))
@@ -286,6 +292,9 @@ class MetadataTest(unittest.TestCase):
         # Copy the real pinned producer sources. Only the proposed version/date,
         # package and DOI-free citation differ from the preparation checkout.
         files = set(docs.source_inputs(state.ROOT)) | set(exporter.candidate.producer_identity(state.ROOT))
+        # The synthetic preparation producer must not select a fourth-release state.
+        import release4_state as r4
+        files -= {r4.STATE_PATH, "scripts/validate_release4.py"}
         for name in files:
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)

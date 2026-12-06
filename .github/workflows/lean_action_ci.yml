@@ -12,7 +12,7 @@ on:
         type: boolean
 
       pages_dry_run:
-        description: Verify all three sites and archive the main site and v0.3.0 API (requires api_docs)
+        description: Rehearse all four sites and archive the main site and v0.4.0 API (requires api_docs; never deploys)
         required: false
         default: false
         type: boolean
@@ -74,7 +74,7 @@ jobs:
           lint: "false"
           use-mathlib-cache: "true"
 
-      - name: Build maintained targets and check examples, both retained APIs, trust and hygiene
+      - name: Build maintained targets and check examples, retained APIs, trust and hygiene
         run: python scripts/validate_development.py compiled
 
   api-documentation:
@@ -124,23 +124,34 @@ jobs:
           DOCGEN_SRC: github
         run: python scripts/validate_release.py api-docs
 
-      - name: Verify the three sites and archive the two deployment targets
+      - name: Retain the exact source configuration and two-pass API attestation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v0.4-api-attestation-${{ github.sha }}
+          path: |
+            docbuild/.lake/build/api-doc-build-config.json
+            docbuild/.lake/build/api-doc-build-attestation.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Restore pinned historical inputs and rehearse all four sites without publication
         if: ${{ inputs.pages_dry_run && !inputs.publish }}
         run: |
-          package=".lake/release-pages/$GITHUB_SHA"
-          python scripts/package_release_pages.py build --release-3 --expected-commit "$GITHUB_SHA"
-          mkdir -p "$RUNNER_TEMP/qualification"
-          cp "$package/receipt.json" "$RUNNER_TEMP/qualification/receipt.json"
-          python scripts/archive_release_pages.py "$package" LeanInfoTheory "$RUNNER_TEMP/main/artifact.tar" --file-manifest "$RUNNER_TEMP/qualification/main-files.json"
-          python scripts/archive_release_pages.py "$package" LeanInfoTheory-API-v0.3.0 "$RUNNER_TEMP/api/artifact.tar" --file-manifest "$RUNNER_TEMP/qualification/api-files.json"
-          cat "$package/receipt.json" >> "$GITHUB_STEP_SUMMARY"
+          history="$RUNNER_TEMP/history"
+          package="$RUNNER_TEMP/rehearsed-sites"
+          python scripts/release4_pages.py restore-history --output "$history"
+          python scripts/release4_pages.py build --expected-commit "$GITHUB_SHA" --history "$history" --output "$package"
+          receipt_sha=$(python scripts/release4_pages.py check --expected-commit "$GITHUB_SHA" --history "$history" --output "$package" --print-receipt-sha256)
+          python scripts/release4_pages.py archive --package "$package" --expected-commit "$GITHUB_SHA" --receipt-sha256 "$receipt_sha" --output "$RUNNER_TEMP/qualification"
+          jq '{source, source_tree, purpose, publishable, sites}' "$package/receipt.json" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Retain the release source and all three site identities
+      - name: Retain the exact rehearsal source, four site identities and archive manifests
         if: ${{ inputs.pages_dry_run && !inputs.publish }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pages-receipt-${{ github.sha }}
-          path: ${{ runner.temp }}/qualification/
+          name: rehearsal-v0.4-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/qualification/*.json
           if-no-files-found: error
           retention-days: 14
 
@@ -148,8 +159,8 @@ jobs:
         if: ${{ inputs.pages_dry_run && !inputs.publish }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: main-pages-${{ github.sha }}
-          path: ${{ runner.temp }}/main/artifact.tar
+          name: rehearsal-v0.4-main-${{ github.sha }}
+          path: ${{ runner.temp }}/qualification/main/artifact.tar
           if-no-files-found: error
           retention-days: 14
 
@@ -157,7 +168,7 @@ jobs:
         if: ${{ inputs.pages_dry_run && !inputs.publish }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: api-pages-${{ github.sha }}
-          path: ${{ runner.temp }}/api/artifact.tar
+          name: rehearsal-v0.4-api-${{ github.sha }}
+          path: ${{ runner.temp }}/qualification/api/artifact.tar
           if-no-files-found: error
           retention-days: 14

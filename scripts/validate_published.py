@@ -70,8 +70,11 @@ def check_release3_promotion(current: dict, workflow: bytes) -> None:
         require((pins["annotated_tag"], pins["release_commit"]) == (archive["tag_object"], archive["source_commit"]),
                 "promotion and Zenodo verification identify different sources")
         cff = cff.replace(f'doi: "{archive["version_doi"]}"\n'.encode(), b"", 1)
-    r3.check_tag(ROOT, current["release_date"], pins["annotated_tag"], pins["release_commit"],
-                 cff, r3.require_file(ROOT, "lakefile.toml").read_bytes())
+    package = r3.require_file(ROOT, "lakefile.toml").read_bytes()
+    if fourth_candidate():
+        import release4_state as r4
+        cff, package = r4.historical_tag_inputs(ROOT)
+    r3.check_tag(ROOT, current["release_date"], pins["annotated_tag"], pins["release_commit"], cff, package)
     template = git("show", pins["release_commit"] + ":" + PROMOTION_TEMPLATE)
     require(hashlib.sha256(template).hexdigest() == R3_TEMPLATE_SHA256,
             "promotion template differs from the reviewed release source")
@@ -99,8 +102,20 @@ class Page(HTMLParser):
             self.images.append(values.get("src", ""))
 
 
+def fourth_candidate() -> bool:
+    # This module is also exercised by the post-v0.3 fixtures on archived source.
+    return any((ROOT / name).exists() or (ROOT / name).is_symlink() for name in
+               ("scripts/validate_release4.py", "docs/compatibility/v0.4.0-candidate-state.json"))
+
+
 def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"]) -> None:
-    current = r3.check_metadata(ROOT) if (ROOT / r3.STATE_PATH).exists() else None
+    fourth = None
+    if fourth_candidate():
+        import release4_state as r4
+        fourth = r4.check_metadata(ROOT)
+        current = r4.check_historical_tag(ROOT)
+    else:
+        current = r3.check_metadata(ROOT) if (ROOT / r3.STATE_PATH).exists() else None
     third_version = current is not None and current["phase"] != "preparation"
     if current is not None:
         template = r3.require_file(ROOT, PROMOTION_TEMPLATE).read_bytes()
@@ -146,6 +161,10 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
         issued = current["release_date"]
         version = r3.TAG
         counts = ("918 supported declarations", "77 supported modules")
+    if fourth:
+        doi, issued, version = None, fourth["release_date"], "v" + fourth["target_version"]
+        counts = ("987 supported declarations in 90 modules", "https://arxiv.org/abs/2612.03923",
+                  fourth["entry_route"], "CONTRIBUTING.md", "#contributors-and-acknowledgments")
     doi_url = "https://doi.org/" + doi if doi else None
     for name in ("index.html", "license.html"):
         page = Page(ROOT / "home_page" / name)
@@ -166,7 +185,7 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
     for marker in (f'rev = "{version}"', *counts,
                    WORKFLOW + "/badge.svg", "youtu.be/CXHebbD7ouA", "#pfr-case-study"):
         require(marker in readme, f"Missing release information in README: {marker}")
-    phase = current["phase"] if current else "v0.2.0 maintenance"
+    phase = "v0.4.0 local candidate" if fourth else current["phase"] if current else "v0.2.0 maintenance"
     print(f"Release metadata ({phase}), frozen boundaries and reviewed manual deployment passed.", flush=True)
 
 
@@ -197,6 +216,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("all", "static"), default="all", nargs="?")
     full = parser.parse_args().command == "all"
+    if fourth_candidate():
+        raise ValueError("v0.4.0 is an unpublished candidate. Use validate_development.py and "
+                         "validate_release4.py capture; replay published checks in their tagged checkout.")
     if full:
         release.check_clean_repository_state("before checking the published release")
     development = (ROOT / r3.STATE_PATH).exists()

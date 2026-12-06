@@ -14,6 +14,7 @@ PAGES = (
     "docs/getting-started.html", "docs/information-measures.html",
     "docs/markov-data-processing.html", "docs/research-projects.html",
     "docs/mathlib.html", "docs/release-3-examples.html",
+    "docs/v0.4.0/index.html", "docs/release-4-examples.html",
 )
 EXAMPLE_IDS = (
     "guide-entropy-pure", "guide-mi-nonneg",
@@ -21,6 +22,7 @@ EXAMPLE_IDS = (
     "shannon-equivocation", "shannon-prefix", "shannon-aep",
     "r3-finite-testing", "r3-one-shot", "r3-capacity",
     "r3-separation", "r3-prefix", "r3-types",
+    "r4-two-receivers",
 )
 
 

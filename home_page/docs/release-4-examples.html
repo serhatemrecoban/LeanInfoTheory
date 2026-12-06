@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two Receivers and Mean Distortion | LeanInfoTheory</title>
+    <meta name="description" content="Compare exact and bitwise-flipped reconstructions in LeanInfoTheory v0.4.0. Prove their mean Hamming losses for any positive-length Boolean word law.">
+    <link rel="canonical" href="https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-4-examples.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LeanInfoTheory">
+    <meta property="og:title" content="Two Receivers and Mean Distortion | LeanInfoTheory">
+    <meta property="og:description" content="Compare exact and bitwise-flipped reconstructions in LeanInfoTheory v0.4.0. Prove their mean Hamming losses for any positive-length Boolean word law.">
+    <meta property="og:url" content="https://serhatemrecoban.github.io/LeanInfoTheory/docs/release-4-examples.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Two Receivers and Mean Distortion | LeanInfoTheory">
+    <meta name="twitter:description" content="Compare exact and bitwise-flipped reconstructions in LeanInfoTheory v0.4.0. Prove their mean Hamming losses for any positive-length Boolean word law.">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+    <header class="page-header">
+      <h1 class="project-name">Two receivers, one source</h1>
+      <p class="project-tagline">A worked v0.4.0 proof of mean distortion.</p>
+      <nav class="project-links" aria-label="Project links">
+        <a href="../" class="btn">Home</a>
+        <a href="./" class="btn">Guides</a>
+        <a href="v0.4.0/" class="btn">v0.4.0 API</a>
+      </nav>
+    </header>
+    <main id="content" class="main-content">
+      <p class="lead">One receiver returns the source word unchanged. The other flips every bit.
+        Their mean fractions of incorrect symbols are zero and one, even when the bits are biased or dependent.</p>
+      <h2 id="two-receivers">Pair each source word with its reconstruction</h2>
+      <p>Start with any law <code>p</code> on Boolean words of length <code>n</code>.
+        Use <code>p.map</code> to keep the original and reconstructed words together: the first receiver
+        sees the pair <i>(s, s)</i>, the second <i>(s, not s)</i>. The loss depends on that pairing;
+        the two marginal distributions alone do not determine it.</p>
+      <p><a href="getting-started.html">Set up Lake</a>, place this block in <code>TwoReceivers.lean</code>,
+        and run <code>lake env lean TwoReceivers.lean</code> in the consumer project.</p>
+      <pre><code class="language-lean" data-lean-example="r4-two-receivers">import LeanInfoTheory.Shannon.LossySourceCoding
+
+namespace TwoReceivers
+
+open LeanInfoTheory.Shannon
+open scoped NNReal
+
+private def hamming (x y : Bool) : ℝ≥0 := if x = y then 0 else 1
+
+private theorem flip_loss (b : Bool) : hamming b (!b) = 1 := by
+  cases b &lt;;&gt; rfl
+
+/-- The same source is reconstructed faithfully by one receiver and bitwise flipped
+by the other. At positive blocklength their expected per-symbol losses are 0 and 1. -/
+theorem receiver_means {n : ℕ} (hn : 0 &lt; n) (p : PMF (Fin n → Bool)) :
+    meanDistortion (p.map (fun s =&gt; (s, s))) (blockDistortion hamming) = 0 ∧
+    meanDistortion (p.map (fun s =&gt; (s, fun i =&gt; !(s i)))) (blockDistortion hamming) = 1 := by
+  classical
+  constructor
+  · rw [meanDistortion_map]
+    simp [blockDistortion, hamming]
+  · have hflip (s : Fin n → Bool) :
+        blockDistortion hamming s (fun i =&gt; !(s i)) = 1 := by
+      simp only [blockDistortion, flip_loss, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, mul_one]
+      exact div_self (Nat.cast_ne_zero.mpr hn.ne')
+    rw [meanDistortion_map]
+    simpa only [hflip, NNReal.coe_one, mul_one] using p.sum_toReal
+
+end TwoReceivers</code></pre>
+      <h2>Why positive length matters</h2>
+      <p><a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/LossySourceCoding.html#LeanInfoTheory.Shannon.meanDistortion_map"><code>meanDistortion_map</code></a> rewrites each expectation as a sum over the original source law.
+        All losses for the first receiver are zero. For the second receiver the block loss is <i>n/n</i>;
+        the hypothesis <code>hn</code> makes it one, and the source masses sum to one.
+        At length zero the block loss is zero even for the bitwise flip.</p>
+      <p>The same cost can measure a different quantity: <code>excessDistortionProbability</code> counts
+        pairs with loss <em>strictly above</em> a threshold. A loss equal to the threshold does not count.
+        Neither quantity on its own is an operational rate–distortion theorem.</p>
+      <footer class="site-footer"><a href="../module-guide.html#v04-modules">Focused imports</a> ·
+        <a href="../theorems.html#v04-results">Theorem highlights</a> · <a href="release-3-examples.html">Historical v0.3.0 examples</a></footer>
+    </main>
+  </body>
+</html>

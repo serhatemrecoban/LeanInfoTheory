@@ -125,8 +125,8 @@ class Snapshot:
     commit: str
     supported_declarations: int
     supported_modules: int
-    search_declarations: int
-    search_modules: int
+    search_declarations: int | None
+    search_modules: int | None
 
 
 def release_snapshots(commit: str) -> tuple[Snapshot, ...]:
@@ -153,12 +153,14 @@ class AnchorLinks(HTMLParser):
 
 
 class ThreeHostLinks(SplitLinks):
+    snapshots_for = staticmethod(release_snapshots)
+
     def __init__(self, site: Path, sites: dict, commit: str, repository: Path):
         super().__init__(site, commit)
-        self.snapshots = release_snapshots(commit)
+        self.snapshots = self.snapshots_for(commit)
         self.hosts = tuple(snapshot.mount.split("/")[0] + "/" for snapshot in self.snapshots)
         if set(sites) != {host.rstrip("/") for host in self.hosts}:
-            raise ValueError("expected the main site and both permanent API hosts")
+            raise ValueError("expected exactly the main site and permanent API hosts")
         self.repository = repository
         self.source_lines: dict[tuple[str, str], list[str]] = {}
         self.load_files(sites)
@@ -278,6 +280,9 @@ class ThreeHostLinks(SplitLinks):
                     "instances": 1243, "instancesFor": 3082}
         if {key: len(value) for key, value in data.items()} != expected:
             raise ValueError(f"{snap.version}: incomplete search database")
+        self.check_search_destinations(snap, manifest, data)
+
+    def check_search_destinations(self, snap: Snapshot, manifest: dict, data: dict) -> None:
         modules, results = data["modules"], data["declarations"]
         if not set(manifest["supported_modules"]).issubset(modules):
             raise ValueError(f"{snap.version}: missing supported search module")

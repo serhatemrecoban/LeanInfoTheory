@@ -175,6 +175,9 @@ def main() -> None:
     parser.add_argument("--group", choices=("all", "retention", "growth"), default="all",
                         help="check one group in a separately prepared private checkout")
     args = parser.parse_args()
+    if (ROOT / "scripts/validate_release4.py").exists() or (ROOT / "docs/compatibility/v0.4.0-candidate-state.json").exists():
+        parser.error("replay from the historical v0.3 development checkout, not the v0.4 candidate; "
+                     "see docs/compatibility/v0.4.0-candidate.md#historical-growth-fixture")
     out = fixtures.fixture_directory(args.directory)
     if args.action == "prepare":
         fixtures.prepare(out, release=release_commit(ROOT), cache_root=args.cache_root.resolve())

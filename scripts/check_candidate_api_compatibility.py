@@ -22,6 +22,7 @@ import candidate_contract as candidate
 import current_api
 import release_state
 import release3_state as r3
+import release4_state as r4
 
 
 def checkpoint(evidence: legacy.RunEvidence, label: str) -> dict:
@@ -45,7 +46,7 @@ def fresh_contract(evidence: legacy.RunEvidence, *, deterministic: bool) -> dict
     dependencies = legacy.retained.dependency_identity(ROOT)
     candidate.require(dependencies == historical["dependencies"], "INPUT: historical dependency pins differ")
     start = checkpoint(evidence, "checkpoint-before")
-    if deterministic and start["clean"] and (identity["schema"] == r3.IDENTITY_SCHEMA or
+    if deterministic and start["clean"] and (identity["schema"] in {r3.IDENTITY_SCHEMA, r4.IDENTITY_SCHEMA} or
                                               identity["phase"] in release_state.SECOND_RELEASE_PHASES):
         release_state.require_candidate_content(ROOT)
     legacy.unredirected_tree(ROOT / ".lake/build")
@@ -121,6 +122,9 @@ def run_check(evidence: legacy.RunEvidence) -> dict:
         return {"outcome": "NOT_APPLICABLE", "retention": "not-applicable",
                 "message": "Historical state has no candidate retained baseline."}
     identity = release_state.effective_contract_identity(ROOT)
+    if identity["schema"] == r4.IDENTITY_SCHEMA:
+        raise ValueError("v0.4.0 is an unpublished candidate; use validate_release4.py capture "
+                         "with the exact clean commit, not the historical approval checker")
     if identity["schema"] == r3.IDENTITY_SCHEMA:
         if "retained_api" not in r3.load_state(ROOT):
             candidate.require(identity["phase"] == "preparation",
@@ -160,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         evidence = legacy.RunEvidence()
         if args.mode == "capture":
+            if r4.selected(ROOT):
+                raise ValueError("use validate_release4.py capture --expected-commit for v0.4.0")
             output = capture_destination(args.output, evidence)
             contract = fresh_contract(evidence, deterministic=True)
             raw = legacy.encode(contract)

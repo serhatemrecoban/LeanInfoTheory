@@ -119,6 +119,9 @@ def expected_package_version(state: dict) -> str:
 def effective_contract_identity(root: Path = ROOT) -> dict:
     """Metadata of the actual doc-gen or structural-export producer."""
     import release3_state as r3
+    import release4_state as r4
+    if r4.selected(root):
+        return r4.contract_identity(root)
     if (root / r3.STATE_PATH).exists():
         return r3.contract_identity(root)
     return contract_identity(root)
@@ -171,7 +174,11 @@ def check_legacy_configuration(root: Path, baseline_release_source_sha256: dict)
         raw = require_file(root, relative).read_bytes().replace(b"\r\n", b"\n")
         if relative == "lakefile.toml":
             import release3_state as r3
-            if (root / r3.STATE_PATH).exists() and r3.check_metadata(root)["phase"] != "preparation":
+            import release4_state as r4
+            if r4.selected(root):
+                r4.check_metadata(root)
+                raw = raw.replace(b'\nversion = "0.4.0"\n', b'\nversion = "0.2.0"\n', 1)
+            elif (root / r3.STATE_PATH).exists() and r3.check_metadata(root)["phase"] != "preparation":
                 # The R3 gate has verified the whole package against its tagged
                 # v0.2 bytes after projecting exactly this line.
                 raw = raw.replace(b'\nversion = "0.3.0"\n', b'\nversion = "0.2.0"\n', 1)
@@ -201,6 +208,12 @@ def validation_inputs(root: Path = ROOT) -> tuple[str, ...]:
             if "retained_api" in r3.load_state(root):
                 inputs.extend((r3.CONTRACT_PATH, r3.APPROVAL_PATH, r3.REVIEW_PATH))
             for relative in inputs:
+                require_file(root, relative)
+                paths.append(relative)
+        import release4_state as r4
+        if r4.selected(root):
+            r4.check_metadata(root)
+            for relative in r4.VALIDATION_INPUTS:
                 require_file(root, relative)
                 paths.append(relative)
     return tuple(paths)

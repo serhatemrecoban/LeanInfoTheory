@@ -24,7 +24,7 @@
       <nav class="project-links" aria-label="Project links">
         <a href="../" class="btn">Home</a>
         <a href="./" class="btn">Guides</a>
-        <a href="v0.3.0/" class="btn">v0.3.0 API</a>
+        <a href="v0.4.0/" class="btn">v0.4.0 API</a>
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory" class="btn">GitHub</a>
       </nav>
     </header>
@@ -74,7 +74,7 @@
           a signal <var>X</var>, an observation <var>Y</var> and a processed observation
           <var>Z</var>, all finite-valued. To prove I(X; Z) ≤ I(X; Y), first use your model’s
           assumptions to show that X → Y → Z is a Markov chain. Given that hypothesis, the
-          library’s <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.3.0/v0.3.0/LeanInfoTheory/Shannon/SemanticBridge/Markov.html#LeanInfoTheory.Shannon.mutualInfoOf_dataProcessing">data processing inequality</a>
+          library’s <a href="https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/LeanInfoTheory/Shannon/SemanticBridge/Markov.html#LeanInfoTheory.Shannon.mutualInfoOf_dataProcessing">data processing inequality</a>
           gives the bound. The <a href="markov-data-processing.html">worked Lean example</a>
           shows how to apply it.</li>
       </ol>
@@ -221,8 +221,7 @@ example {A : Type*} [Fintype A] (p : PMF A) {ε δ : ℝ} (hε : 0 &lt; ε) (hδ
           <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC04TypicalSequences.lean">Case-study two-class theorem</a></p>
       </section>
 
-      <p>For an older proof, use the <a href="v0.1.0/">v0.1.0 API</a> or the
-        <a href="v0.2.0/">v0.2.0 API</a> matching its dependency. To
+      <p>For an older proof, choose the <a href="./#versions">versioned API matching its dependency</a>. The case-study links above keep their original versions. To
         <a href="https://github.com/serhatemrecoban/LeanInfoTheory/issues">report a missing
         theorem or an import problem</a>, include the library version, the intended statement
         and a small Lean example.</p>

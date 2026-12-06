@@ -1148,7 +1148,9 @@ class WebsiteDependencyBaselinePolicyTests(unittest.TestCase):
 class DiscoveryTests(unittest.TestCase):
     def test_live_source_metadata_and_examples(self) -> None:
         check_discovery(SITE_ROOT)
-        self.assertEqual(len(read_guide_examples(SITE_ROOT)), 13)
+        examples = read_guide_examples(SITE_ROOT)
+        self.assertEqual(len(examples), 14)
+        self.assertEqual(examples[-1][0], "r4-two-receivers")
 
     def test_html_entities_decode_to_lean(self) -> None:
         page = DiscoveryPage()
@@ -1162,6 +1164,7 @@ class DiscoveryTests(unittest.TestCase):
             ("index.html", '<meta name="twitter:card"', '<meta name="robots" content="noindex"><meta name="twitter:card"'),
             ("sitemap.xml", "</urlset>", '<url><loc>https://serhatemrecoban.github.io/LeanInfoTheory/</loc></url></urlset>'),
             ("docs/getting-started.html", 'data-lean-example="guide-entropy-pure"', ''),
+            ("docs/release-4-examples.html", 'data-lean-example="r4-two-receivers"', ''),
         )
         for relative, old, new in cases:
             with self.subTest(relative=relative, change=old), tempfile.TemporaryDirectory() as raw:

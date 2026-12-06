@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import check_public_api_compatibility as legacy
 import release_state
 import release3_state as r3
+import release4_state as r4
 
 SCHEMA = "lean-info-theory.candidate-retained-contract.v1"
 APPROVAL_SCHEMA = "lean-info-theory.candidate-retained-approval.v1"
@@ -65,6 +66,8 @@ def portable_path(value, label: str) -> None:
 
 def identity_projection(identity: dict) -> dict:
     """Lifecycle observations are provenance, not a self-referential producer input."""
+    if isinstance(identity, dict) and identity.get("schema") == r4.IDENTITY_SCHEMA:
+        return r4.identity_projection(identity)
     if isinstance(identity, dict) and identity.get("schema") == r3.IDENTITY_SCHEMA:
         return r3.identity_projection(identity)
     object_fields(identity, IDENTITY_FIELDS | {"phase", "retention", "state_sha256"},
@@ -148,7 +151,7 @@ def compare_declarations(old: list[dict], current: list[dict]) -> None:
 def excluded_producer_paths() -> set[str]:
     return {release_state.STATE_PATH, release_state.CANDIDATE_CONTRACT_PATH,
             release_state.CANDIDATE_APPROVAL_PATH, r3.STATE_PATH,
-            r3.CONTRACT_PATH, r3.APPROVAL_PATH}
+            r3.CONTRACT_PATH, r3.APPROVAL_PATH, r4.STATE_PATH}
 
 
 def producer_identity(root: Path = ROOT) -> dict[str, str]:
@@ -158,6 +161,8 @@ def producer_identity(root: Path = ROOT) -> dict[str, str]:
     paths = set(legacy.INPUTS) | set(OWN_INPUTS)
     if (root / r3.STATE_PATH).exists():
         paths.add("scripts/release3_state.py")
+    if r4.selected(root):
+        paths.update((*r4.VALIDATION_INPUTS, "CITATION.cff"))
     paths |= {path.relative_to(root).as_posix() for path in (root / "LeanInfoTheory").rglob("*.lean")}
     paths.add("LeanInfoTheory.lean")
     paths -= excluded_producer_paths()
@@ -216,6 +221,9 @@ def validate_contract(contract: dict) -> dict:
     require(set(OWN_INPUTS) <= set(producer["files"]), "INPUT: missing candidate machinery")
     if contract["release_identity"]["schema"] == r3.IDENTITY_SCHEMA:
         require("scripts/release3_state.py" in producer["files"], "INPUT: missing Release 3 state reader")
+    if contract["release_identity"]["schema"] == r4.IDENTITY_SCHEMA:
+        inputs = (set(r4.VALIDATION_INPUTS) - {r4.STATE_PATH}) | {"CITATION.cff"}
+        require(inputs <= set(producer["files"]), "INPUT: missing Release 4 candidate producer files")
     require(isinstance(producer["dependencies"], dict) and bool(producer["dependencies"]),
             "INPUT: empty dependency identity")
     for name, revision in producer["dependencies"].items():
@@ -262,6 +270,7 @@ def compare_contracts(baseline: dict, current: dict) -> None:
 
 def validate_approval(approval: dict, raw: bytes, contract: dict) -> None:
     release = contract["release_identity"]
+    require(release["schema"] != r4.IDENTITY_SCHEMA, "APPROVAL: v0.4.0 capture is not approval")
     third_release = release["schema"] == r3.IDENTITY_SCHEMA
     extra = {"review_sha256", "capture_commit_payload"} if third_release else set()
     object_fields(approval, APPROVAL_FIELDS | extra, "approval")
@@ -298,8 +307,8 @@ def validate_approval(approval: dict, raw: bytes, contract: dict) -> None:
 def load_approved_snapshot(root: Path = ROOT) -> tuple[dict, bytes, bytes]:
     """Return the parsed contract and the exact bytes validated in this load."""
     identity = release_state.effective_contract_identity(root)
-    third_release = identity["schema"] == r3.IDENTITY_SCHEMA
-    if not third_release:
+    later_release = identity["schema"] in {r3.IDENTITY_SCHEMA, r4.IDENTITY_SCHEMA}
+    if not later_release:
         require(identity["retention"] == "established", "NOT_ESTABLISHED: complete candidate retention is pending")
     path = root / release_state.CANDIDATE_CONTRACT_PATH
     approval_path = root / release_state.CANDIDATE_APPROVAL_PATH
@@ -313,7 +322,7 @@ def load_approved_snapshot(root: Path = ROOT) -> tuple[dict, bytes, bytes]:
     require(contract["producer"]["dependencies"] == historical["dependencies"]
             and contract["producer"]["exporter_sha256"] == historical["exporter"]["sha256"],
             "APPROVAL: capture differs from immutable dependency/exporter pins")
-    if third_release:
+    if later_release:
         require(legacy.sha256(raw) == r3.V02_REFERENCE[release_state.CANDIDATE_CONTRACT_PATH]
                 and legacy.sha256(approval_raw) == r3.V02_REFERENCE[release_state.CANDIDATE_APPROVAL_PATH],
                 "IDENTITY: historical v0.2.0 capture or approval differs from the released bytes")
@@ -329,7 +338,12 @@ def load_approved_contract(root: Path = ROOT) -> dict:
 
 def load_release3_snapshot(root: Path) -> tuple[dict, bytes, bytes]:
     """Read the reviewed 918 contract separately from the published 811 reference."""
-    identity = r3.contract_identity(root)
+    # Under R4 the live metadata is deliberately not the archived R3 producer.
+    fourth_release = r4.selected(root)
+    if fourth_release:
+        r4.check_historical_tag(root)
+    else:
+        identity = r3.contract_identity(root)
     pins = r3.load_state(root).get("retained_api")
     require(pins is not None, "NOT_ESTABLISHED: v0.3.0 requires the separately approved contract and review digests")
     raw = release_state.require_file(root, r3.CONTRACT_PATH).read_bytes()
@@ -342,9 +356,14 @@ def load_release3_snapshot(root: Path) -> tuple[dict, bytes, bytes]:
             "APPROVAL: expected a third-release contract")
     validate_approval(envelope, raw, contract)
     capture = contract["release_identity"]
-    require(identity_projection(capture) == identity_projection(identity),
-            "IDENTITY: approved v0.3.0 capture differs from the current release")
-    if identity["phase"] == "candidate-ready":
+    if fourth_release:
+        citation, _ = r4.historical_tag_inputs(root)
+        require(capture["citation_sha256"] == legacy.sha256(citation),
+                "IDENTITY: approved v0.3.0 capture differs from the archived tagged citation")
+    else:
+        require(identity_projection(capture) == identity_projection(identity),
+                "IDENTITY: approved v0.3.0 capture differs from the current release")
+    if not fourth_release and identity["phase"] == "candidate-ready":
         require(capture["citation_sha256"] == identity["citation_sha256"], "IDENTITY: candidate citation changed")
     require(contract["declaration_count"] == 918 and len(contract["boundaries"]["supported_modules"]) == 77
             and len(contract["boundaries"]["root_exports"]) == 92 and len(contract["boundaries"]["simp"]) == 94,

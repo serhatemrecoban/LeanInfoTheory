@@ -69,7 +69,7 @@ def compare_retained(release: dict, current: dict, label: str) -> list[str]:
     return sorted(set(by_name) - retained_names)
 
 
-def run_check(evidence: legacy.RunEvidence) -> dict:
+def derive(evidence: legacy.RunEvidence, *, deterministic: bool) -> tuple[dict, dict]:
     own_source = Path(__file__).resolve()
     own_digest = legacy.sha256(own_source.read_bytes())
     release, artifact, approval = candidate.load_approved_snapshot(ROOT)
@@ -82,7 +82,7 @@ def run_check(evidence: legacy.RunEvidence) -> dict:
     # Build once, serialize all current types once, run the independent 601
     # comparison on its own historical records, and audit all focused imports.
     # The producer fingerprint must be stable during this run, but can evolve.
-    current = exact.fresh_contract(evidence, deterministic=False)
+    current = exact.fresh_contract(evidence, deterministic=deterministic)
     added_names = compare_retained(release, current, "V02_RETAINED")
     added_since_third = compare_retained(frozen, current, "V03_RETAINED")
     candidate.recheck_release3_snapshot(ROOT, frozen_raw, review_raw)
@@ -90,7 +90,7 @@ def run_check(evidence: legacy.RunEvidence) -> dict:
                    (ROOT / exact.release_state.CANDIDATE_APPROVAL_PATH).read_bytes() == approval and
                    legacy.sha256(own_source.read_bytes()) == own_digest,
                    "FRESHNESS: development checker or frozen contract/approval changed during comparison")
-    return {
+    result = {
         "v0.3.0_retained": frozen["declaration_count"],
         "v0.3.0_contract_sha256": legacy.sha256(frozen_raw),
         "v0.3.0_approval_sha256": legacy.sha256(review_raw),
@@ -107,6 +107,16 @@ def run_check(evidence: legacy.RunEvidence) -> dict:
         "checkpoint": current["checkpoint"],
         "qualification": "Compiled structural compatibility. Mathematical semantics and step approval require review.",
     }
+    # The archived v0.3 growth fixture also exercises this checker in a v0.3
+    # checkout. Only the candidate layer imposes the later exact-surface bound.
+    if (ROOT / "scripts/validate_release4.py").exists() or (ROOT / "docs/compatibility/v0.4.0-candidate-state.json").exists():
+        from release4_state import verify_current
+        result["v0.4.0_surface_sha256"] = verify_current(ROOT, current, result)
+    return current, result
+
+
+def run_check(evidence: legacy.RunEvidence) -> dict:
+    return derive(evidence, deterministic=False)[1]
 
 
 def main() -> int:
