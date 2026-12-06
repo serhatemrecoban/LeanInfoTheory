@@ -16,6 +16,7 @@ import LeanInfoTheory.Probability.FiniteProduct
 import LeanInfoTheory.Probability.FiniteCover
 import LeanInfoTheory.Probability.FiniteTopology
 import LeanInfoTheory.Probability.Iid
+import LeanInfoTheory.Probability.IidBinaryTesting
 import LeanInfoTheory.Probability.NeymanPearson
 import LeanInfoTheory.Probability.ProductChannel
 import LeanInfoTheory.Probability.StandardChannels

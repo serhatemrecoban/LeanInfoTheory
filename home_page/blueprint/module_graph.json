@@ -6,8 +6,8 @@
     "Semantic bridge layer",
     "Non-stable anchors"
   ],
-  "local_edge_count": 443,
-  "module_count": 169,
+  "local_edge_count": 448,
+  "module_count": 171,
   "modules": [
     {
       "external_imports": [],
@@ -140,6 +140,18 @@
       "external_imports": [],
       "layer": "Shared foundation",
       "local_imports": [
+        "LeanInfoTheory.Probability.Iid",
+        "LeanInfoTheory.Probability.NeymanPearson"
+      ],
+      "name": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Shared foundation",
+      "local_imports": [
         "LeanInfoTheory.Probability.BinaryTesting"
       ],
       "name": "LeanInfoTheory.Probability.NeymanPearson",
@@ -217,6 +229,7 @@
         "LeanInfoTheory.Probability.FiniteProduct",
         "LeanInfoTheory.Probability.FiniteTopology",
         "LeanInfoTheory.Probability.Iid",
+        "LeanInfoTheory.Probability.IidBinaryTesting",
         "LeanInfoTheory.Probability.NeymanPearson",
         "LeanInfoTheory.Probability.ProductChannel",
         "LeanInfoTheory.Probability.StandardChannels",
@@ -1262,6 +1275,7 @@
         "LeanInfoTheory.Examples.FiniteProductSemantics",
         "LeanInfoTheory.Examples.FiniteTopology",
         "LeanInfoTheory.Examples.Iid",
+        "LeanInfoTheory.Examples.IidBinaryTesting",
         "LeanInfoTheory.Examples.IidInformation",
         "LeanInfoTheory.Examples.IidInformationDensity",
         "LeanInfoTheory.Examples.IndependenceProcessing",
@@ -1687,6 +1701,17 @@
       ],
       "name": "LeanInfoTheory.Examples.Iid",
       "path": "LeanInfoTheory/Examples/Iid.lean",
+      "root_reachable": false,
+      "summary": "Local LeanInfoTheory module."
+    },
+    {
+      "external_imports": [],
+      "layer": "Non-stable anchors",
+      "local_imports": [
+        "LeanInfoTheory.Probability.IidBinaryTesting"
+      ],
+      "name": "LeanInfoTheory.Examples.IidBinaryTesting",
+      "path": "LeanInfoTheory/Examples/IidBinaryTesting.lean",
       "root_reachable": false,
       "summary": "Local LeanInfoTheory module."
     },
@@ -2249,5 +2274,5 @@
   "root": "LeanInfoTheory",
   "root_reachable_count": 5,
   "schema": "lean-info-theory.module-graph.v1",
-  "separate_import_count": 164
+  "separate_import_count": 166
 }

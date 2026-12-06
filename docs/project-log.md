@@ -1,5 +1,39 @@
 # Project Log
 
+## Roadmap 4 pilot integration: C42 distortion and C53 binary testing
+
+C42 was checked on its own before C53 was applied. Their source and example modules retain the reviewed implementations; the shared umbrellas and growth policy include both sets of additions. The regenerated inventory contains 987 declarations in 90 supported modules, against 964 in 87 modules at the common starting commit. The [C42 handoff](handoffs/chunk-42.md) and [C53 handoff](handoffs/chunk-53.md) describe the respective consumers. The primary coordination register records the exact commits and integration checks, separately from both pilot reviews and from any publication decision.
+
+## Chunk 4.2.1 (C53), C53.06 — Cumulative testing review and C54 handoff
+
+The isolated C53 branch adds 11 public declarations in `Probability.IidBinaryTesting`. The new external-style caller checks attainment and comparison for arbitrary laws, both strict tails under changes off null support, supported ties, and the size condition for the witness. The handoff gives a compiling specialization at `n(D + ε)` and `n(D − ε)` and the finite-KL and overlapping singular regressions that belong to C54. [Chunk 4.2.2 (C54) handoff](handoffs/chunk-53.md) · [C53.06 criteria](plans/post-v0.3-chunk-53.md#c53-06)
+
+The supported inventory is 975 declarations in 88 modules on this branch. The warning-as-error builds, compatibility, static, trust and documentation gates passed. Trust audited 5,472 constants. The lead deferred both clean checks. The integration coordinator must run the full development suite and hygiene check on the first authorized clean integration candidate containing C53. C54 may start only after both pass. The private completion record governs acceptance of the reviewed C53 source.
+
+## Chunk 4.2.1 (C53), C53.05 — Finite-sample testing examples
+
+The length-two Boolean example compares two admissible tests at size cap `1/4`. Accepting both mixed-word ties gives size `1/16` and miss `7/16`. Rejecting each tie with probability `1/2` gives size and miss `1/4`. The Neyman–Pearson power comparison identifies this as the attained optimum. The same public converse gives the lower bound `3/16` for every admissible test. On a singleton observation space, the randomized optimum is `3/4` while every feasible deterministic event has miss one. The sparse and disjoint examples check how null support affects the likelihood test and when attainment remains available. [Permanent examples](../LeanInfoTheory/Examples/IidBinaryTesting.lean) · [C53.05 criteria](plans/post-v0.3-chunk-53.md#c53-05)
+
+The symbolic caller uses two separate tail estimates at thresholds `u` and `v`. A null upper-tail probability at most `(1 − α)/2` gives the strictly positive lower bound `exp(-u) · (1 − α)/2` on the optimum. A null lower-tail probability at most α independently gives the upper bound `exp(-v)`. These are the finite-sample inputs for C54.
+
+## Chunk 4.2.1 (C53), C53.04 — Explicit threshold witness
+
+The test accepts a word precisely when it lies in the null support and its log likelihood is at least `t`. A supported tie has rejection probability zero. A word outside the null support has rejection probability one, even if it has positive alternative mass. The exact size is therefore `Pⁿ[Lₙ < t]`. Under `P.support ⊆ Q.support`, each accepted word has alternative mass at most `exp(-t)` times its null mass. Summing gives the miss bound for every threshold. At positive length and an interior level, the bound transfers to the attained optimum whenever the strict lower tail is at most α. This adapts Polyanskiy–Wu (2024), §14.4, Corollary 14.12, by accepting supported ties. [C53.04 contract](plans/post-v0.3-chunk-53.md#c53-04) · [Threshold witness](../LeanInfoTheory/Probability/IidBinaryTesting.lean)
+
+## Chunk 4.2.1 (C53), C53.03 — Finite-sample testing converse
+
+For any threshold `t`, word law `Pⁿ` and size cap `α`, the null acceptance probability is at least `1 − α`. When `P.support ⊆ Q.support`, acceptance mass on words with `Lₙ ≤ t` is at most `exp(t)` times their alternative acceptance mass. The remaining words contribute at most the strict upper-tail probability under the null. This comparison uses each test’s actual acceptance weight, including fractional weights at ties. It gives the lower bound `exp(-t) · (1 − α − Pⁿ[Lₙ > t])` on the miss probability, even when the bound is nonpositive. Applied to the attaining test, it also bounds the fixed-level optimum. This is Polyanskiy–Wu (2024), §14.3, equation (14.9), in the library’s rejection convention. [C53.03 contract](plans/post-v0.3-chunk-53.md#c53-03) · [Converse theorems](../LeanInfoTheory/Probability/IidBinaryTesting.lean)
+
+## Chunk 4.2.1 (C53), C53.02 — Supported iid log likelihood
+
+`PMF.iidLogLikelihoodRatio` sums the natural logs of the single-letter null-to-alternative mass ratios. If `P.support ⊆ Q.support`, every letter of a `Pⁿ`-supported word has positive mass under both laws. The sum therefore equals the log of the block-mass ratio there. The coordinate sum uses the same observable as the finite KL expansion. Intersecting either strict threshold event with `Pⁿ.support` preserves its null probability, so C54 can use the sum even though the word-wise value outside that support is an extension. [C53.02 contract](plans/post-v0.3-chunk-53.md#c53-02) · [Focused probability module](../LeanInfoTheory/Probability/IidBinaryTesting.lean)
+
+## Chunk 4.2.1 (C53), C53.01 — Attained iid testing optimum
+
+At a fixed size cap `0 < α < 1` and positive length `n`, `PMF.BinaryTest.isLeast_iidMinTypeIIError` gives both an attaining randomized test and comparison with every admissible competitor. It applies the released exact-size Neyman–Pearson theorem to the two word laws. No relation between their supports is needed. For the same null and alternative law, the optimizer rejects with probability `α` under both, giving minimum miss probability `1 - α`.
+
+The focused owner adds one definition and two theorems on the C53 branch. The lead selected C53.01 from revision 2. The source-bound review and completion record govern step acceptance. [C53.01 contract](plans/post-v0.3-chunk-53.md#c53-01) · [Focused owner](../LeanInfoTheory/Probability/IidBinaryTesting.lean)
+
 ## Chunk 4.1.1 (C42), step C42.05 — Cumulative qualification and C43 handoff
 
 The handoff to Chunk 4.1.2 (C43) records the twelve pilot declarations, their import paths, the deterministic and noisy decoded joints, and the compiled calculation of prior-weighted row losses. It maps all five steps to their criteria and evidence. The private qualification record identifies the tested source and gate outcomes. The separate final receipt identifies the reconciled cumulative review and accepted source. The coordinator uses those records and the named import and API changes to check integration before C43 consumes the interface. [C42 handoff](handoffs/chunk-42.md) · [Approved closeout criteria](plans/post-v0.3-chunk-42.md#c4205--cumulative-review-and-handoff-to-chunk-412-c43)

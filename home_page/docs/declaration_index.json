@@ -1,5 +1,5 @@
 {
-  "declaration_count": 1093,
+  "declaration_count": 1104,
   "declarations": [
     {
       "doc": "Public project name used by documentation and the website.",
@@ -2250,6 +2250,116 @@
       "name": "PMF.iid_map_perm",
       "path": "LeanInfoTheory/Probability/Iid.lean",
       "short_name": "iid_map_perm"
+    },
+    {
+      "doc": "The infimum of the type-II errors of randomized tests on length-`n` iid words whose rejection probability under `P` is at most `\u03b1`. At positive length and `0 < \u03b1 < 1`, `isLeast_iidMinTypeIIError` gives an attaining test.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 52,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidMinTypeIIError"
+    },
+    {
+      "doc": "At positive length and an interior size cap, the optimum is attained and is at most the type-II error of every randomized test satisfying the cap.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 70,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.isLeast_iidMinTypeIIError",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "isLeast_iidMinTypeIIError"
+    },
+    {
+      "doc": "For identical laws the least type-II error is one minus the prescribed size. The randomized optimizer has exactly that size.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 80,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError_self",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidMinTypeIIError_self"
+    },
+    {
+      "doc": "The sum, in nats, of the single-letter log likelihoods of the null `P` relative to the alternative `Q`. The real expression is defined on every word. Changing its values off the support of the null word law preserves both strict tail probabilities under that law.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 96,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.iidLogLikelihoodRatio",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidLogLikelihoodRatio"
+    },
+    {
+      "doc": "On a null-supported word, single-letter support inclusion identifies the sum of log likelihoods with the natural log of the ratio of the word masses.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 101,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.iidLogLikelihoodRatio_eq_log_div_of_mem_support",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidLogLikelihoodRatio_eq_log_div_of_mem_support"
+    },
+    {
+      "doc": "Every randomized test of size at most `\u03b1` has this lower bound on its miss probability. Words at the threshold stay outside the strict upper tail under the null.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 141,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.exp_neg_mul_le_typeIIError",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "exp_neg_mul_le_typeIIError"
+    },
+    {
+      "doc": "At a positive length and an interior size cap, the strict upper tail under the null gives a lower bound on the attained minimum type-II error.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 173,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.exp_neg_mul_le_iidMinTypeIIError",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "exp_neg_mul_le_iidMinTypeIIError"
+    },
+    {
+      "doc": "The deterministic test accepting the null on its support when the log likelihood is at least `t`. It rejects every word outside the null support.",
+      "kind": "def",
+      "kind_label": "Definition",
+      "line": 183,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidLogLikelihoodTest",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidLogLikelihoodTest"
+    },
+    {
+      "doc": "The size of the supported likelihood test is the strict lower-tail probability under the null, including when the two laws have different supports.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 189,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.size_iidLogLikelihoodTest",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "size_iidLogLikelihoodTest"
+    },
+    {
+      "doc": "Under support inclusion, the supported likelihood test has miss probability at most `exp (-t)` for every real threshold.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 205,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.typeIIError_iidLogLikelihoodTest_le_exp_neg",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "typeIIError_iidLogLikelihoodTest_le_exp_neg"
+    },
+    {
+      "doc": "At positive length and an interior size cap, the strict lower-tail bound makes the supported likelihood test admissible and bounds the optimum.",
+      "kind": "theorem",
+      "kind_label": "Theorem",
+      "line": 236,
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError_le_exp_neg_of_tail_le",
+      "path": "LeanInfoTheory/Probability/IidBinaryTesting.lean",
+      "short_name": "iidMinTypeIIError_le_exp_neg_of_tail_le"
     },
     {
       "doc": "Reject above the alternative-to-null mass threshold, accept below it, and reject with probability `\u03b3` on its boundary.",
@@ -10932,12 +11042,12 @@
       "short_name": "card_wordTypes_le"
     }
   ],
-  "documented_count": 1092,
+  "documented_count": 1103,
   "kind_counts": {
-    "Definition": 179,
+    "Definition": 182,
     "Inductive": 4,
     "Instance": 4,
-    "Theorem": 906
+    "Theorem": 914
   },
   "modules": [
     "LeanInfoTheory.Basic",
@@ -10958,6 +11068,7 @@
     "LeanInfoTheory.Probability.FiniteProduct",
     "LeanInfoTheory.Probability.FiniteTopology",
     "LeanInfoTheory.Probability.Iid",
+    "LeanInfoTheory.Probability.IidBinaryTesting",
     "LeanInfoTheory.Probability.NeymanPearson",
     "LeanInfoTheory.Probability.ProductChannel",
     "LeanInfoTheory.Probability.StandardChannels",

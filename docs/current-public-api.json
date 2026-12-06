@@ -13,7 +13,7 @@
     "release_commit": "0bef5ef5124d7c33afc1aaed8d4f34a1c3a5ce8f",
     "release_tag": "v0.1.0"
   },
-  "declaration_count": 976,
+  "declaration_count": 987,
   "declarations": [
     {
       "attributes": [],
@@ -5130,6 +5130,42 @@
     {
       "attributes": [],
       "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.exp_neg_mul_le_iidMinTypeIIError"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.exp_neg_mul_le_typeIIError"
+    },
+    {
+      "attributes": [],
+      "kind": "def",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidLogLikelihoodTest"
+    },
+    {
+      "attributes": [],
+      "kind": "def",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError_le_exp_neg_of_tail_le"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.iidMinTypeIIError_self"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
       "module": "LeanInfoTheory.Probability.BinaryTesting",
       "name": "PMF.BinaryTest.isLeast_equalPriorError"
     },
@@ -5138,6 +5174,12 @@
       "kind": "theorem",
       "module": "LeanInfoTheory.Probability.BinaryTesting",
       "name": "PMF.BinaryTest.isLeast_errorSum"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.isLeast_iidMinTypeIIError"
     },
     {
       "attributes": [],
@@ -5207,6 +5249,12 @@
     },
     {
       "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.size_iidLogLikelihoodTest"
+    },
+    {
+      "attributes": [],
       "kind": "def",
       "module": "LeanInfoTheory.Probability.BinaryTesting",
       "name": "PMF.BinaryTest.tvTest"
@@ -5216,6 +5264,12 @@
       "kind": "def",
       "module": "LeanInfoTheory.Probability.BinaryTesting",
       "name": "PMF.BinaryTest.typeIIError"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.BinaryTest.typeIIError_iidLogLikelihoodTest_le_exp_neg"
     },
     {
       "attributes": [],
@@ -5681,6 +5735,18 @@
     },
     {
       "attributes": [],
+      "kind": "def",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.iidLogLikelihoodRatio"
+    },
+    {
+      "attributes": [],
+      "kind": "theorem",
+      "module": "LeanInfoTheory.Probability.IidBinaryTesting",
+      "name": "PMF.iidLogLikelihoodRatio_eq_log_div_of_mem_support"
+    },
+    {
+      "attributes": [],
       "kind": "theorem",
       "module": "LeanInfoTheory.Probability.Iid",
       "name": "PMF.iid_map_perm"
@@ -6060,25 +6126,25 @@
       "name": "PMF.two_mul_totalVariation_isGreatest_bounded"
     }
   ],
-  "documented_declaration_count": 976,
+  "documented_declaration_count": 987,
   "full_umbrella": "LeanInfoTheory.Shannon",
   "kind_counts": {
     "abbrev": 21,
-    "def": 113,
+    "def": 116,
     "instance": 3,
-    "theorem": 839
+    "theorem": 847
   },
   "lightweight_root": "LeanInfoTheory",
   "lightweight_root_direct_imports": [
     "LeanInfoTheory.InformationMeasures",
     "LeanInfoTheory.Probability.Finite"
   ],
-  "local_module_count": 169,
+  "local_module_count": 171,
   "namespace_counts": {
     "LeanInfoTheory.Shannon": 823,
-    "PMF": 153
+    "PMF": 164
   },
-  "non_stable_module_count": 80,
+  "non_stable_module_count": 81,
   "non_stable_modules": [
     "LeanInfoTheory.Basic",
     "LeanInfoTheory.Examples",
@@ -6114,6 +6180,7 @@
     "LeanInfoTheory.Examples.FiniteProductSemantics",
     "LeanInfoTheory.Examples.FiniteTopology",
     "LeanInfoTheory.Examples.Iid",
+    "LeanInfoTheory.Examples.IidBinaryTesting",
     "LeanInfoTheory.Examples.IidInformation",
     "LeanInfoTheory.Examples.IidInformationDensity",
     "LeanInfoTheory.Examples.IndependenceProcessing",
@@ -6540,7 +6607,7 @@
     "Declaration types and assumptions remain governed by the Lean source and signature-bearing API documentation."
   ],
   "simp_declaration_count": 94,
-  "supported_module_count": 89,
+  "supported_module_count": 90,
   "supported_modules": [
     "LeanInfoTheory",
     "LeanInfoTheory.InformationMeasures",
@@ -6553,6 +6620,7 @@
     "LeanInfoTheory.Probability.FiniteProduct",
     "LeanInfoTheory.Probability.FiniteTopology",
     "LeanInfoTheory.Probability.Iid",
+    "LeanInfoTheory.Probability.IidBinaryTesting",
     "LeanInfoTheory.Probability.NeymanPearson",
     "LeanInfoTheory.Probability.ProductChannel",
     "LeanInfoTheory.Probability.StandardChannels",

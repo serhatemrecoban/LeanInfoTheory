@@ -53,6 +53,7 @@ import LeanInfoTheory.Examples.FiniteProduct
 import LeanInfoTheory.Examples.FiniteProductSemantics
 import LeanInfoTheory.Examples.FiniteTopology
 import LeanInfoTheory.Examples.Iid
+import LeanInfoTheory.Examples.IidBinaryTesting
 import LeanInfoTheory.Examples.IidInformation
 import LeanInfoTheory.Examples.ProductKL
 import LeanInfoTheory.Examples.IndependenceProcessing
