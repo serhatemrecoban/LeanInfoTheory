@@ -1314,11 +1314,14 @@ def check_release_interlock() -> None:
     workflow_names = {path.name for path in workflows}
     expected_workflows = EXPECTED_WORKFLOWS
     if fourth_release() is not None:
-        from validate_published import R3_MAINTENANCE_PROMOTION_SHA256
+        from validate_published import R3_MAINTENANCE_PROMOTION_SHA256, R4_MAIN_PROMOTION_SHA256
         promotion = workflow_dir / "promote-release-pages.yml"
         if raw_sha256(promotion) != R3_MAINTENANCE_PROMOTION_SHA256:
             raise ValidationError("published v0.3.0 manual promotion workflow changed")
-        expected_workflows = expected_workflows | {promotion.name}
+        fourth_promotion = workflow_dir / "promote-v04-pages.yml"
+        if not fourth_promotion.is_file() or raw_sha256(fourth_promotion) != R4_MAIN_PROMOTION_SHA256:
+            raise ValidationError("reviewed v0.4.0 manual promotion workflow missing or changed")
+        expected_workflows = expected_workflows | {promotion.name, fourth_promotion.name}
     if workflow_names != expected_workflows:
         raise ValidationError(
             "workflow set changed and requires explicit release-safety review: "

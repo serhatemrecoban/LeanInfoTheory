@@ -46,6 +46,7 @@ PROMOTION_TEMPLATE = "scripts/templates/promote-release3-pages.yml"
 R3_TEMPLATE_SHA256 = "b35a84c9e49d5ec8ddae588b78f722cf486e71026a41f552c3ee39bf3630ec76"
 R3_MAIN_PROMOTION_SHA256 = "029fe109b3408803077207c0f0d4d63050fe9c51a78da913ffa6e04a940dcaf6"
 R3_MAINTENANCE_PROMOTION_SHA256 = "d2d9784c6bc228173b094f6204a0a2772bdf428e63b2ea663eaa8a7aa1e12e6b"
+R4_MAIN_PROMOTION_SHA256 = "8b9b0988b55562726b989ae721ffdce5412701d3e20c44e3a2517f62944ecf3e"
 
 
 def check_release3_promotion(current: dict, workflow: bytes) -> None:
@@ -135,8 +136,7 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
     if fourth is not None:
         name = "promote-v04-pages.yml"
         expected_workflows.add(name)
-        require(hashlib.sha256((workflows / name).read_bytes()).hexdigest() ==
-                "8b9b0988b55562726b989ae721ffdce5412701d3e20c44e3a2517f62944ecf3e",
+        require(hashlib.sha256((workflows / name).read_bytes()).hexdigest() == R4_MAIN_PROMOTION_SHA256,
                 "Review changed v0.4.0 manual-only Pages promotion workflow")
     require(found == expected_workflows,
             "Review changes to the set of GitHub workflows")
