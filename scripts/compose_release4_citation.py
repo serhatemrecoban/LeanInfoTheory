@@ -14,7 +14,11 @@ CITATION_SOURCE = "1f52d2067d9b63282ab5f389faf75f2d6b5c6da9"
 DOI = "10.5281/zenodo.24926961"
 BASE = "194b2ca814140a8c9a998abaae388edd5a27ec06db33c3a7d8571149b74e429f"
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "license.html")
+CITATION_PAGES = ("index.html", "license.html")
+BLUEPRINT_SOURCE = "5a46d3d8ea4885c53370a1f7b311657a6f2f3505"
+PAGES = (*CITATION_PAGES, "blueprint/index.html", "blueprint/dep_graph_document.html",
+         "concept-note.html", "development.html", "docs/api-index.html", "docs/index.html",
+         "module-guide.html", "prior-art.html", "roadmap.html", "theorems.html")
 
 
 def digest(raw):
@@ -33,18 +37,23 @@ def require(ok, message):
 
 def render(commit, path):
     raw = subprocess.check_output(["git", "show", commit + ":home_page/" + path], cwd=ROOT)
-    return raw.replace(b"github.com/serhatemrecoban/LeanInfoTheory/blob/v0.4.0/",
-                       b"github.com/serhatemrecoban/LeanInfoTheory/blob/" + SOURCE.encode() + b"/")
+    prefix = b"github.com/serhatemrecoban/LeanInfoTheory/blob/"
+    for ref in (b"master", b"v0.4.0"):
+        raw = raw.replace(prefix + ref + b"/", prefix + SOURCE.encode() + b"/")
+    return raw
 
 
 def compose(base, output):
     require(sha(base) == BASE and not output.exists(), "unexpected input archive or non-fresh output")
     subprocess.run(["git", "merge-base", "--is-ancestor", CITATION_SOURCE, "HEAD"], cwd=ROOT, check=True)
-    pages = {p:render(CITATION_SOURCE, p) for p in PAGES}
+    subprocess.run(["git", "merge-base", "--is-ancestor", BLUEPRINT_SOURCE, "HEAD"], cwd=ROOT, check=True)
+    pages = {p: render(BLUEPRINT_SOURCE, p) for p in PAGES}
     for p, data in pages.items():
-        require(render("HEAD", p) == data and b'https://doi.org/' + DOI.encode() in data
-                and data.count(b'<meta name="citation_doi" content="' + DOI.encode() + b'">') == 1,
-                "citation source changed: " + p)
+        require(render("HEAD", p) == data, "presentation source changed: " + p)
+        if p in CITATION_PAGES:
+            require(b'https://doi.org/' + DOI.encode() in data and
+                    data.count(b'<meta name="citation_doi" content="' + DOI.encode() + b'">') == 1,
+                    "citation changed: " + p)
     changed, seen, hashes, dirs = set(), set(), {}, set()
     with tarfile.open(base, "r:") as src, tarfile.open(output, "x:", format=tarfile.GNU_FORMAT) as dst:
         for item in src:
@@ -66,7 +75,9 @@ def compose(base, output):
                 require(provenance["source"] == SOURCE and provenance["publishable"] is True
                         and provenance["purpose"] == "release", "wrong main-site provenance")
                 provenance["citation"] = {"source": CITATION_SOURCE, "doi": DOI, "base_tar_sha256": BASE,
-                                          "pages": {p:digest(data) for p,data in pages.items()}}
+                                          "pages": {p: digest(render(CITATION_SOURCE, p)) for p in CITATION_PAGES}}
+                provenance["blueprint"] = {"source": BLUEPRINT_SOURCE,
+                                          "pages": {p: digest(data) for p, data in pages.items()}}
                 raw = (json.dumps(provenance, sort_keys=True, indent=2) + "\n").encode()
                 changed.add(name)
             item.size = len(raw)
