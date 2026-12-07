@@ -117,8 +117,11 @@ class Module:
 def load_edition(version, content, api_root=None):
     manifest = tagged_json(version, "docs/current-public-api.json")
     graph = tagged_json(version, "home_page/blueprint/module_graph.json")
-    contract = tagged_json(version, f"docs/compatibility/{version}-candidate-contract.json")
-    api = contract["release_identity"]["api_url"]
+    if version == "v0.4.0":
+        api = tagged_json(version, "docs/compatibility/v0.4.0-candidate-state.json")["api_url"]
+    else:
+        contract = tagged_json(version, f"docs/compatibility/{version}-candidate-contract.json")
+        api = contract["release_identity"]["api_url"]
     commit = subprocess.check_output(["git", "rev-parse", version + "^{commit}"], cwd=ROOT, text=True).strip()
     names = set(manifest["supported_modules"])
     scope = {row["name"]: row for row in manifest["declarations"]}

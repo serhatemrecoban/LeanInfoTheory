@@ -109,6 +109,12 @@ article caption, .proof-dependencies figcaption { font-weight:600; text-align:le
   .directory-section { margin:1.4rem 0; }
 }
 @media (max-width: 28rem) { .project { margin-left: 0; width: 100%; } }
+.edition-list { max-width: 52rem; margin: auto; padding: 3rem 1.25rem; }
+.edition-list section { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.25rem; }
+.edition-list h2 { margin: .35rem 0; }
+.new-mark { font-weight: 700; color: #824019; margin-left: .5em; }
+.review-note { color: #62411f; }
+.change-list { overflow-wrap: anywhere; }
 @page { size: A4; margin: 16mm 17mm 19mm; @bottom-right { content: counter(page); font: 9pt Arial,sans-serif; color:#466358; } }
 @media print {
   :root { font-size:10pt; color:#1e3037; }

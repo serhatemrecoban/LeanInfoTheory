@@ -1,0 +1,13 @@
+{
+  "LeanInfoTheory.Shannon.LossyBlockSourceCode": "A total encoder from source words to M messages and a total decoder to reconstruction words of the same length. Equal alphabets give the existing BlockSourceCode by definitional equality.",
+  "LeanInfoTheory.Shannon.LossyBlockSourceCode.decoder": "The reconstruction word assigned to a message.",
+  "LeanInfoTheory.Shannon.LossyBlockSourceCode.encoder": "The message selected for a source word.",
+  "LeanInfoTheory.Shannon.LossyBlockSourceCode.reconstruct": "Encode a source word and decode the resulting message.",
+  "LeanInfoTheory.Shannon.LossyBlockSourceCode.reconstructionJoint": "The joint law of the source word drawn from S and its reconstruction.",
+  "LeanInfoTheory.Shannon.blockDistortion": "For source word s and reconstruction word z of length n, the block distortion is the sum of the nonnegative letter losses d(sᵢ,zᵢ) divided by n. At n = 0 it is zero.",
+  "LeanInfoTheory.Shannon.blockDistortion_le": "If d(sᵢ,zᵢ) ≤ B at each position of a particular word pair, its block distortion is at most B. No bound on unused letter pairs is required.",
+  "LeanInfoTheory.Shannon.excessDistortionProbability": "Under the supplied joint law H, the probability of excess distortion is Pr[c(X,Z) > t]. A cost equal to t is not an excess.",
+  "LeanInfoTheory.Shannon.meanDistortion": "For a joint law H on source and reconstruction, the mean distortion is the expectation of the nonnegative cost c(x,z), with the source in the first coordinate.",
+  "LeanInfoTheory.Shannon.meanDistortion_le_add_mul_excessDistortionProbability": "For t ≥ 0, if the nonnegative cost c is at most B on the support of H, then E[c] ≤ t + B Pr[c > t]. Costs off the support need not satisfy the bound.",
+  "LeanInfoTheory.Shannon.meanDistortion_map": "If (X,Z) = f(ω) for ω drawn from q, its mean distortion equals the sum over ω of q(ω) times the cost of f(ω)."
+}

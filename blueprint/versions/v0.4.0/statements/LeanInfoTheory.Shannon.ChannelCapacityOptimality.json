@@ -1,0 +1,5 @@
+{
+  "LeanInfoTheory.Shannon.klDiv_row_eq_channelCapacity_of_mem_support": "Each row used with positive probability by a capacity-achieving input has KL divergence exactly equal to capacity against that input's output law.",
+  "LeanInfoTheory.Shannon.klDiv_row_le_channelCapacity_of_mutualInfo_eq": "Against an optimal output law, every channel row has divergence at most capacity, including rows whose input has zero prior mass.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_eq_channelCapacity_iff_klDiv_row_le": "An input law attains capacity exactly when all rows, including unused ones, have divergence against its output bounded by that input's own mutual information."
+}

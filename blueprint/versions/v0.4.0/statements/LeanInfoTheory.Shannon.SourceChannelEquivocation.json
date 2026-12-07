@@ -1,0 +1,4 @@
+{
+  "LeanInfoTheory.Shannon.exists_encoder_tendsto_sourceChannelEquivocation_div": "For every finite iid source and memoryless channel, one deterministic encoder family attains the optimal asymptotic equivocation max 0 (H - C), in nats per source symbol with one channel use per symbol.",
+  "LeanInfoTheory.Shannon.exists_encoder_tendsto_sourceChannelEquivocation_div_of_channelCapacity_lt_entropy": "Above capacity, one deterministic encoder family attains the excess of source entropy over channel capacity as its limiting equivocation per source symbol."
+}

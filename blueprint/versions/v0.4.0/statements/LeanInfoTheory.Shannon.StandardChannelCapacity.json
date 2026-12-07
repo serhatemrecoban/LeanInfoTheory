@@ -1,0 +1,16 @@
+{
+  "LeanInfoTheory.Shannon.channelCapacity_deterministicChannel_id": "The noiseless identity channel on a finite nonempty alphabet A has capacity ln |A| nats per use.",
+  "LeanInfoTheory.Shannon.channelCapacity_const": "A channel on finite alphabets whose output has the same law r for every input has capacity zero when the input alphabet is nonempty.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_binarySymmetricChannel": "For a binary symmetric channel with crossover probability 0 ≤ ε ≤ 1 and any input law, I(X;Y) = H(Y) − h(ε), where h is binary entropy in nats.",
+  "LeanInfoTheory.Shannon.channelCapacity_binarySymmetricChannel": "The capacity of the binary symmetric channel with crossover probability 0 ≤ ε ≤ 1 is ln 2 − h(ε) nats per use, where h is binary entropy in nats.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_binarySymmetricChannel_uniformOfFintype": "For every crossover probability 0 ≤ ε ≤ 1, a uniform binary input attains the capacity of the binary symmetric channel.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_binaryErasureChannel": "For a binary erasure channel with erasure probability 0 ≤ ε ≤ 1 and any input law p, the mutual information between input and output is (1 − ε)H(p).",
+  "LeanInfoTheory.Shannon.channelCapacity_binaryErasureChannel": "The binary erasure channel with erasure probability 0 ≤ ε ≤ 1 has capacity (1 − ε) ln 2 nats per use.",
+  "LeanInfoTheory.Shannon.channelCapacity_deterministicChannel_id_bits": "Measured in bits per use, the capacity of the noiseless identity channel on a finite nonempty alphabet A is log₂ |A|.",
+  "LeanInfoTheory.Shannon.channelCapacity_const_bits": "For a channel on finite alphabets with a nonempty input alphabet, if every input gives the same output distribution r, its capacity is zero bits per use.",
+  "LeanInfoTheory.Shannon.channelCapacity_binarySymmetricChannel_bits": "The binary symmetric channel with crossover probability 0 ≤ ε ≤ 1 has capacity 1 − h₂(ε) bits per use, where h₂ is binary entropy in bits.",
+  "LeanInfoTheory.Shannon.channelCapacity_binaryErasureChannel_bits": "The binary erasure channel with erasure probability 0 ≤ ε ≤ 1 has capacity 1 − ε bits per use.",
+  "LeanInfoTheory.Shannon.channelCapacity_eq_log_card_sub_of_row_entropy_eq": "When every channel row has entropy h and a uniform output is attainable, capacity is the logarithm of the output alphabet size minus h, in nats.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_eq_channelCapacity_iff_bind_eq_uniformOfFintype": "For equal-entropy rows and an attainable uniform output, a supplied input law achieves capacity exactly when its output distribution is uniform.",
+  "LeanInfoTheory.Shannon.mutualInfo_channelJoint_eq_entropy_bind_sub_of_row_entropy_eq": "When every channel row has entropy h, mutual information under any input law is the output entropy minus h, in nats."
+}

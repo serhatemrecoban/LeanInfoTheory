@@ -1,0 +1,8 @@
+{
+  "LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_of_entropy_eq_channelCapacity": "At equality of source entropy and channel capacity, one deterministic family of codes has vanishing expected fraction of incorrectly reconstructed symbols, with one channel use per source symbol. The family is defined at every block length.",
+  "LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_of_entropy_le_channelCapacity": "An iid source at or below the capacity of a finite memoryless channel admits one deterministic code family whose expected normalized Hamming error tends to zero.",
+  "LeanInfoTheory.Shannon.sourceChannelSymbolErrorFraction": "Expected fraction of incorrectly reconstructed symbols under the iid source and memoryless channel. The empty word has loss zero.",
+  "LeanInfoTheory.Shannon.sourceChannelSymbolErrorFraction_le_errorProbability": "For each code, the expected fraction of symbol errors is at most the probability of reconstructing the whole block incorrectly.",
+  "LeanInfoTheory.Shannon.sourceChannelSymbolErrorFraction_nonneg": "The expected fraction of symbol errors is nonnegative at every block length.",
+  "LeanInfoTheory.Shannon.sourceChannelSymbolErrorFraction_zero_length": "At block length zero, the expected symbol-error fraction is zero for every code."
+}

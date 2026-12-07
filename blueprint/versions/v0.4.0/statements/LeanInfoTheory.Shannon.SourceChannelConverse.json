@@ -1,0 +1,7 @@
+{
+  "LeanInfoTheory.Shannon.mul_entropy_le_mul_channelCapacity_add_error": "Consider an iid source with law p on a finite alphabet S and a finite memoryless channel W with a nonempty input alphabet. For any encoder and decoder using n channel uses for n source symbols, with block error probability e, nH(p) ≤ nC(W) + ln 2 + e · n · ln |S|.",
+  "LeanInfoTheory.Shannon.entropy_le_channelCapacity_of_tendsto_sourceChannelErrorProbability": "For an iid finite-alphabet source and a finite memoryless channel with nonempty input alphabet, suppose a sequence of encoders and decoders uses the channel once per symbol and its block error tends to zero. Then H(p) ≤ C(W).",
+  "LeanInfoTheory.Shannon.mul_entropy_sub_channelCapacity_le_sourceChannelEquivocation": "For any deterministic encoder with one use of the memoryless channel per iid source symbol, H(Sⁿ|Yⁿ) ≥ n(H(S) − C), including n = 0.",
+  "LeanInfoTheory.Shannon.sourceChannelEquivocation": "Source-word entropy conditional on the channel output word, in nats. The deterministic encoder acts before the memoryless channel.",
+  "LeanInfoTheory.Shannon.sourceChannelEquivocation_eq_mul_entropy_of_channelCapacity_eq_zero": "If channel capacity is zero, then H(Sⁿ|Yⁿ) = n H(S) for every deterministic encoder and every blocklength."
+}

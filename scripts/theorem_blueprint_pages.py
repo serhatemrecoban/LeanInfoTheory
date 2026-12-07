@@ -30,7 +30,10 @@ def link(href, label, attrs=""):
 
 
 class Edition:
-    def __init__(self, version, modules, titles, article, template):
+    def __init__(self, version, modules, titles, article, template, additions=(), show_markers=False, overview=""):
+        self.additions = frozenset(additions)
+        self.show_markers = show_markers
+        self.overview = overview
         self.version = version
         self.modules = modules
         self.by_name = {m.name: m for m in modules}
@@ -84,8 +87,10 @@ class Edition:
         if e.name == NEYM:
             url = HOST + self.version + "/finite-testing.html" if printing else base + "finite-testing.html"
             example = link(url, "Read the worked proof")
+        marker = (f' <span class="new-mark">* New in {escape(self.version)}</span>'
+                  if self.show_markers and e.name in self.additions else "")
         return (f'<article class="entry" id="{escape(e.name)}" data-kind="{e.kind}">'
-                f'<div class="entry-meta"><span>{e.kind}</span></div><h3><code>{escape(e.name)}</code></h3>'
+                f'<div class="entry-meta"><span>{e.kind}</span>{marker}</div><h3><code>{escape(e.name)}</code></h3>'
                 f'<p class="meaning">{escape(e.statement)}</p>{inputs}{extra}{refs}'
                 f'<div class="entry-links">{link(e.api, "Lean API")} {link(e.source, "Source")} {example}</div></article>')
 
@@ -120,6 +125,9 @@ class Edition:
                  f'<h1>Theorem blueprint</h1><p class="lead">Browse the mathematical statements of all {len(self.owner)} '
                  f'public declarations in {len(self.modules)} modules. Each entry gives the Lean name, its inputs, '
                  'and a link to the formal statement and source.</p></header>']
+        if self.overview:
+            parts.append('<p>' + link(base + "whats-new.html", f"What’s new: {len(self.additions)} declarations")
+                         + ' · ' + link(HOST, "All blueprint editions") + '</p>')
         for label, modules in self.groups.items():
             items = []
             for m in modules:
@@ -128,6 +136,21 @@ class Edition:
             parts.append(f'<section class="directory-section"><h2>{escape(label)}</h2><ul class="directory">{"".join(items)}</ul></section>')
         parts.append('<p class="worked-link">' + link(base + "finite-testing.html", "Worked proof of the finite Neyman–Pearson theorem") + "</p>")
         return self.frame("Mathematical reference", "", base, "".join(parts))
+
+    def legend(self):
+        if not self.show_markers:
+            return ""
+        return f'<p class="review-note">* New in {self.version} marks only declarations added in this release.</p>'
+
+    def changes(self):
+        parts = [f'<h1>What’s new in {self.version}</h1>', self.overview, self.legend(),
+                 f'<h2>{len(self.additions)} new declarations</h2>']
+        for m in self.modules:
+            entries = [e for e in m.entries if e.name in self.additions]
+            if entries:
+                parts.append('<h3>' + escape(self.titles[m.name]) + '</h3><ul class="change-list">' + ''.join(
+                    '<li>' + link(route(m.name) + '#' + e.name, e.name) + '</li>' for e in entries) + '</ul>')
+        return self.frame("What’s new", "whats-new.html", "", "".join(parts))
 
     def search_page(self):
         main = ('<h1>Search the blueprint</h1><p id="search-status" role="status">Search by a Lean name, a module, or a mathematical term.</p>'
@@ -145,7 +168,10 @@ class Edition:
         return "window.blueprintSearchIndex=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
     def print_book(self):
-        parts = [f'<header><h1>LeanInfoTheory theorem blueprint</h1><p>{self.version} · {len(self.owner)} public declarations · {len(self.modules)} modules</p></header><h2>Contents</h2>']
+        parts = [f'<header><h1>LeanInfoTheory theorem blueprint</h1><p>{self.version} · {len(self.owner)} public declarations · {len(self.modules)} modules</p></header>']
+        if self.overview:
+            parts += [f'<h2>What’s new in {self.version}</h2>', self.overview, self.legend()]
+        parts.append('<h2>Contents</h2>')
         for label, modules in self.groups.items():
             parts.append("<h3>" + label + "</h3><ul class='print-index'>" + "".join(
                 "<li>" + link("#module-" + m.name, self.titles[m.name]) + "</li>" for m in modules) + "</ul>")

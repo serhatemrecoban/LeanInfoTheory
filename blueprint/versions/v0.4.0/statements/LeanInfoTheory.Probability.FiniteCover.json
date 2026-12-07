@@ -1,0 +1,12 @@
+{
+  "PMF.exists_antitone_mass_equiv": "A finite law admits an enumeration in nonincreasing order of atom mass.",
+  "PMF.exists_finset_minCoverCard": "For q ≤ 1 there is a finite set of mass at least q whose cardinality equals the minimum cover size.",
+  "PMF.minCoverCard": "The minimum number of outcomes whose total mass is at least q. It is zero if q > 1, when no such cover exists.",
+  "PMF.minCoverCard_le_card": "If a finite set S has probability at least q, its cardinality bounds the minimum q-cover size from above.",
+  "PMF.minCoverCard_mono": "For q ≤ r ≤ 1, the minimum q-cover size is at most the minimum r-cover size.",
+  "PMF.minCoverCard_one": "The minimum number of atoms needed to carry probability one is the cardinality of the support.",
+  "PMF.minCoverCard_pos": "For 0 < q ≤ 1 the minimum q-cover size is strictly positive.",
+  "PMF.prefixCoverCard": "The first prefix length whose accumulated mass reaches q in enumeration e. When no prefix reaches q, the natural infimum is zero.",
+  "PMF.prefixCoverCard_eq_minCoverCard": "If outcomes are enumerated by nonincreasing mass and q ≤ 1, the first prefix reaching q has exactly the minimum q-cover size.",
+  "PMF.toOuterMeasure_le_prefix_of_antitone": "For a mass-descending enumeration, the prefix of length s.card has mass at least that of s. Equal-mass atoms may appear in any order."
+}

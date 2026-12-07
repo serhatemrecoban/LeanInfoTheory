@@ -124,8 +124,8 @@ class CitationPagesTests(unittest.TestCase):
         companion = "https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/"
         edition = companion + "v0.3.0/"
         page = (self.site / "blueprint/index.html").read_text(encoding="utf-8")
-        self.assertIn(f'<meta http-equiv="refresh" content="0; url={companion}">', page)
-        self.assertIn(f'<link rel="canonical" href="{companion}">', page)
+        self.assertIn(f'<meta http-equiv="refresh" content="0; url={edition}">', page)
+        self.assertIn(f'<link rel="canonical" href="{edition}">', page)
         links = AnchorLinks()
         links.feed(page)
         links.close()

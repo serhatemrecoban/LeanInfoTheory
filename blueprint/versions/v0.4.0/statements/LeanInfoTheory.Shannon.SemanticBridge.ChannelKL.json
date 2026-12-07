@@ -1,0 +1,3 @@
+{
+  "LeanInfoTheory.Shannon.conditionalKlDiv_const_eq_mutualInfo_add_klDiv": "The input-weighted KL divergence of the channel rows W(·|x) from a fixed law q equals I(X;Y) plus D(Pᵧ ∥ q), where Pᵧ is the channel output law. The equality includes infinite divergence."
+}

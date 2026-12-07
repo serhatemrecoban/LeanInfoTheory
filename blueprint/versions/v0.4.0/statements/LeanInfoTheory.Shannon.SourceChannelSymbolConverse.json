@@ -1,0 +1,8 @@
+{
+  "LeanInfoTheory.Shannon.entropy_le_channelCapacity_of_tendsto_symbolErrorFraction": "Vanishing expected symbol error for a supplied deterministic code family requires source entropy at most the capacity of the memoryless channel.",
+  "LeanInfoTheory.Shannon.exists_pos_le_sourceChannelSymbolErrorFraction_of_channelCapacity_lt_entropy": "Above capacity one positive lower bound on expected symbol error applies to every positive block length and every deterministic encoder and decoder.",
+  "LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_symbolErrorFraction_zero_iff": "A finite iid source admits a deterministic family with vanishing expected symbol error using one memoryless channel use per symbol exactly when its entropy is at most channel capacity.",
+  "LeanInfoTheory.Shannon.sourceChannelEquivocation_div_le_qaryEntropy_symbolErrorFraction": "For n > 0, H(Sⁿ|Yⁿ)/n is at most the q-ary entropy of the expected symbol-error fraction, with q the source alphabet size.",
+  "LeanInfoTheory.Shannon.sourceChannelSymbolErrorFraction_eq_sum_div": "The expected fraction of symbol errors is the average of the coordinate error probabilities under the source/output joint law. At length zero the empty sum and the symbol-error fraction both vanish.",
+  "LeanInfoTheory.Shannon.tendsto_sourceChannelEquivocation_div_of_tendsto_symbolErrorFraction": "For any supplied family with vanishing mean symbol error, equivocation given the channel output tends to zero per source symbol."
+}

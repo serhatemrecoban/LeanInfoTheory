@@ -1,7 +1,7 @@
 # Blueprint
 
 The [theorem blueprint](https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/)
-opens the edition for the latest published release. The
+lists the permanent HTML and PDF editions. [v0.4.0](https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.4.0/) covers 987 declarations in 90 modules. Its [change index](https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.4.0/whats-new.html) links the 69 additions; the inherited 918 statements and worked proof retain their previous text. The
 [v0.3.0 edition](https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.3.0/)
 covers all 918 public declarations in 77 supported modules. Each entry has its Lean name,
 inputs, mathematical statement, and links to its formal declaration and tagged source.
@@ -28,6 +28,8 @@ The build asks GitHub for LeanInfoTheory’s latest published release and
 requires matching chapter sources. It writes the stable entry and that
 edition’s files, preserving other release directories. Review the HTML and
 PDF before publishing through the companion repository’s manual Pages workflow.
+
+For v0.4.0, run `python scripts/check_theorem_blueprint_edition.py PATH_TO_BLUEPRINT_REPO/site` with Poppler’s `pdftotext` available. The temporary review marks in HTML and PDF come from the difference of the two tagged manifests. To remove them, set `show_new_markers` to false in `blueprint/versions/v0.4.0/review.json`, rebuild and rerun the check. Do not change theorem names, anchors, the historical edition or the change index.
 
 ## Layer 0: Existing Foundations
 

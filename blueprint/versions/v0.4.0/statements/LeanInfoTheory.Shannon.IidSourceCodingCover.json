@@ -1,0 +1,5 @@
+{
+  "LeanInfoTheory.Shannon.exists_forall_iid_cover_card_bounds": "For 0 < q < 1 and δ > 0, all sufficiently long iid blocks have a weak typical set of mass at least q and size at most exp(n(H + δ)); every set carrying mass at least q has size at least (q/2) exp(n(H − δ)). Here H is the single-letter entropy in nats.",
+  "LeanInfoTheory.Shannon.tendsto_codeRate_iid_minCoverCard": "At any fixed target mass strictly between zero and one, the least number of iid words covering that mass has exponential rate equal to entropy in nats.",
+  "LeanInfoTheory.Shannon.tendsto_codeRate_iid_prefixCoverCard": "In any nonincreasing enumeration of the iid word masses at each length, the first prefix reaching a fixed interior target mass has entropy rate."
+}

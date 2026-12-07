@@ -1,0 +1,5 @@
+{
+  "LeanInfoTheory.Shannon.exists_sourceChannelCode_tendsto_prefixErrorProbability_zero": "For 0 < ρ < 1 and ρ H(S) < C, there is one deterministic code family for which the probability of any error in the first ⌊ρn⌋ source symbols tends to zero, using n channel uses for n source symbols.",
+  "LeanInfoTheory.Shannon.sourceChannelPrefixErrorProbability": "Probability of incorrectly decoding the first m symbols, under the joint law of the full iid word and the channel output produced by its encoding.",
+  "LeanInfoTheory.Shannon.sourceChannelPrefixErrorProbability_zero": "A decoder always recovers the unique empty prefix, at every channel block length."
+}

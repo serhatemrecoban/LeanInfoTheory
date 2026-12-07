@@ -1,0 +1,4 @@
+{
+  "LeanInfoTheory.Shannon.exists_sourceCode_errorProbability_eq_zero_iff_supportFinset_card_le": "A zero-error code with M messages exists exactly when the source has at most M positive-mass outcomes.",
+  "LeanInfoTheory.Shannon.exists_sourceCode_errorProbability_le_iff_minCoverCard_le": "For 0 < q ≤ 1, a deterministic fixed-length code with M messages and error at most 1 − q exists exactly when the minimum q-cover size is at most M. This includes M = 0."
+}

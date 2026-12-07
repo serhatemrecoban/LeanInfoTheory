@@ -1,0 +1,5 @@
+{
+  "LeanInfoTheory.Shannon.decodingErrorProbability_channelJoint_binarySymmetricChannel": "Under any input law, the probability that a binary symmetric channel changes its input is its crossover probability.",
+  "LeanInfoTheory.Shannon.isLeast_mutualInfo_fairBit_exact": "For a fair bit and a binary reconstruction with mismatch probability exactly d, 0 ≤ d ≤ 1, the minimum mutual information is log 2 − h(d) nats, where h is binary entropy in nats. The binary symmetric channel with crossover d attains it.",
+  "LeanInfoTheory.Shannon.isLeast_mutualInfo_fairBit_le": "For a fair bit and binary reconstruction with mismatch probability at most D, 0 ≤ D ≤ 1, the minimum mutual information is log 2 − h(D) for D ≤ 1/2, and zero for D ≥ 1/2, in nats."
+}

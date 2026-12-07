@@ -1,0 +1,3 @@
+{
+  "LeanInfoTheory.Shannon.meanDistortion_eq_sourceChannelSymbolErrorFraction": "For a positive-length iid source block, deterministic encoder and decoder, and a memoryless channel, the mean of the decoded block Hamming distortion equals the expected fraction of incorrectly reconstructed symbols."
+}
