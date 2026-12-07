@@ -16,6 +16,7 @@ BASE = "194b2ca814140a8c9a998abaae388edd5a27ec06db33c3a7d8571149b74e429f"
 ROOT = Path(__file__).resolve().parents[1]
 CITATION_PAGES = ("index.html", "license.html")
 BLUEPRINT_SOURCE = "5a46d3d8ea4885c53370a1f7b311657a6f2f3505"
+HOMEPAGE_SOURCE = "c7f9ce4f1c3df119ef407387dc76f3550e624442"
 PAGES = (*CITATION_PAGES, "blueprint/index.html", "blueprint/dep_graph_document.html",
          "concept-note.html", "development.html", "docs/api-index.html", "docs/index.html",
          "module-guide.html", "prior-art.html", "roadmap.html", "theorems.html")
@@ -47,7 +48,9 @@ def compose(base, output):
     require(sha(base) == BASE and not output.exists(), "unexpected input archive or non-fresh output")
     subprocess.run(["git", "merge-base", "--is-ancestor", CITATION_SOURCE, "HEAD"], cwd=ROOT, check=True)
     subprocess.run(["git", "merge-base", "--is-ancestor", BLUEPRINT_SOURCE, "HEAD"], cwd=ROOT, check=True)
-    pages = {p: render(BLUEPRINT_SOURCE, p) for p in PAGES}
+    subprocess.run(["git", "merge-base", "--is-ancestor", HOMEPAGE_SOURCE, "HEAD"], cwd=ROOT, check=True)
+    blueprint_pages = {p: render(BLUEPRINT_SOURCE, p) for p in PAGES}
+    pages = {**blueprint_pages, "index.html": render(HOMEPAGE_SOURCE, "index.html")}
     for p, data in pages.items():
         require(render("HEAD", p) == data, "presentation source changed: " + p)
         if p in CITATION_PAGES:
@@ -77,7 +80,8 @@ def compose(base, output):
                 provenance["citation"] = {"source": CITATION_SOURCE, "doi": DOI, "base_tar_sha256": BASE,
                                           "pages": {p: digest(render(CITATION_SOURCE, p)) for p in CITATION_PAGES}}
                 provenance["blueprint"] = {"source": BLUEPRINT_SOURCE,
-                                          "pages": {p: digest(data) for p, data in pages.items()}}
+                                          "pages": {p: digest(data) for p, data in blueprint_pages.items()}}
+                provenance["homepage"] = {"source": HOMEPAGE_SOURCE, "pages": {"index.html": digest(pages["index.html"])}}
                 raw = (json.dumps(provenance, sort_keys=True, indent=2) + "\n").encode()
                 changed.add(name)
             item.size = len(raw)

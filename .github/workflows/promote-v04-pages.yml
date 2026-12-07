@@ -49,7 +49,7 @@ jobs:
           test "$(gh api repos/$repo/git/commits/$source --jq .tree.sha)" = 8ce76fb78e5a34206923d1940710638afe831386
           if [[ "$PUBLISH" == true ]]; then
             [[ "$PREVIOUS" =~ ^[1-9][0-9]*$ ]]
-            test "$PREVIOUS_HASH" = 9bbbf0404632bf1e0c140165bc33c0754ecd0885b24a1575b83a6b28feba03ba
+            test "$PREVIOUS_HASH" = aad5364fa0330e530db02bca2659d5b6b4eed319176d489446252df6c29603b5
             gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS | jq -e --arg sha "$GITHUB_SHA" '.head_sha == $sha and .conclusion == "success" and .event == "workflow_dispatch" and .path == ".github/workflows/promote-v04-pages.yml"' >/dev/null
             gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS/jobs | jq -e 'any(.jobs[]; .name == "Verify qualified archive" and .conclusion == "success") and any(.jobs[]; .name == "Deploy approved archive" and .conclusion == "skipped")' >/dev/null
           fi
@@ -77,8 +77,8 @@ jobs:
           jq -e '.publishable == true and .purpose == "release" and .source == "332af552890b7795bfcd7b88a6998f238c8330ab"' provenance.json >/dev/null
           mv artifact.tar release-base.tar
           python -B scripts/compose_release4_citation.py release-base.tar artifact.tar > composition.json
-          echo '9bbbf0404632bf1e0c140165bc33c0754ecd0885b24a1575b83a6b28feba03ba  artifact.tar' | sha256sum --check --strict
-          echo 'Pages TAR SHA-256: 9bbbf0404632bf1e0c140165bc33c0754ecd0885b24a1575b83a6b28feba03ba' >> "$GITHUB_STEP_SUMMARY"
+          echo 'aad5364fa0330e530db02bca2659d5b6b4eed319176d489446252df6c29603b5  artifact.tar' | sha256sum --check --strict
+          echo 'Pages TAR SHA-256: aad5364fa0330e530db02bca2659d5b6b4eed319176d489446252df6c29603b5' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: github-pages
