@@ -77,6 +77,9 @@ def build(output: Path, browser: str, api_root: Path | None = None) -> None:
         path = f"blueprint/versions/{previous}/finite-testing.html"
         if (content / "finite-testing.html").read_bytes() != subprocess.check_output(["git", "show", f"{version}:{path}"], cwd=ROOT):
             raise ValueError("Inherited worked proof changed")
+        article = (f'<aside class="edition-note"><p>This worked proof is reproduced unchanged from '
+                   f'{escape(previous)}. Its Lean API and source links point to that edition.</p></aside>\n'
+                   + article)
         additions = current.keys() - older
         overview = (content / "whats-new.html").read_text(encoding="utf-8")
     pages = Edition(version, modules, titles, article, template, additions, markers, overview)

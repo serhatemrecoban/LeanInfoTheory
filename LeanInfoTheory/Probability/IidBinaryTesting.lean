@@ -16,8 +16,9 @@ import LeanInfoTheory.Probability.NeymanPearson
 # Fixed-level testing on finite iid words
 
 A randomized test on a word rejects the null `P` with the probability it assigns
-to that word. At a prescribed size cap, `iidMinTypeIIError` is the minimum
-probability of accepting the null under the alternative `Q`. The released
+to that word. At positive length and a size cap strictly between zero and one,
+`iidMinTypeIIError` is the attained minimum probability of accepting the null
+under the alternative `Q`. A negative size cap admits no test. The released
 finite Neyman–Pearson theorem supplies a test of exactly the prescribed size.
 Attainment allows arbitrary pairs of laws, including pairs with disjoint support.
 
@@ -47,8 +48,10 @@ namespace BinaryTest
 variable {X : Type*} [Fintype X]
 
 /-- The infimum of the type-II errors of randomized tests on length-`n` iid words
-whose rejection probability under `P` is at most `α`. At positive length and
-`0 < α < 1`, `isLeast_iidMinTypeIIError` gives an attaining test. -/
+whose rejection probability under the null word law is at most `α`. For `α < 0`
+no test is admissible: the real infimum of the empty set is zero in Lean,
+not the error of an attaining test. At positive length and `0 < α < 1`,
+`isLeast_iidMinTypeIIError` gives an attaining test. -/
 noncomputable def iidMinTypeIIError (P Q : PMF X) (n : ℕ) (α : ℝ) : ℝ :=
   sInf {b : ℝ | ∃ g : PMF.BinaryTest (Fin n → X),
     size g (PMF.iid P n) ≤ α ∧ typeIIError g (PMF.iid Q n) = b}
@@ -89,10 +92,12 @@ end BinaryTest
 
 variable {X : Type*}
 
-/-- The sum, in nats, of the single-letter log likelihoods of the null `P`
-relative to the alternative `Q`. The real expression is defined on every word.
-Changing its values off the support of the null word law preserves both strict
-tail probabilities under that law. -/
+/-- A real-valued sum in nats: a letter contributes the natural log of its
+null mass divided by its alternative mass when both masses are positive, and
+zero otherwise. In particular, a positive null mass and zero alternative mass
+contribute zero rather than the extended log likelihood's positive infinity.
+Under `P.support ⊆ Q.support` the sum agrees with the ordinary log likelihood
+ratio on words in the support of the null word law. -/
 noncomputable def iidLogLikelihoodRatio (P Q : PMF X) (n : ℕ) (w : Fin n → X) : ℝ :=
   ∑ i, Real.log ((P (w i) / Q (w i)).toReal)
 
@@ -178,8 +183,9 @@ theorem exp_neg_mul_le_iidMinTypeIIError (P Q : PMF X) (n : ℕ) (α t : ℝ)
   rw [← hmiss]
   exact exp_neg_mul_le_typeIIError P Q n α t g hPQ hg
 
-/-- The deterministic test accepting the null on its support when the log
-likelihood is at least `t`. It rejects every word outside the null support. -/
+/-- The deterministic test accepting the null exactly on null-supported words
+where the real statistic `iidLogLikelihoodRatio` is at least `t`. It accepts
+supported ties and rejects every word outside the null support. -/
 noncomputable def iidLogLikelihoodTest (P Q : PMF X) (n : ℕ) (t : ℝ) :
     BinaryTest (Fin n → X) :=
   ofEvent {w | w ∈ (iid P n).support ∧ t ≤ iidLogLikelihoodRatio P Q n w}ᶜ

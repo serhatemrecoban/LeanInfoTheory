@@ -1,13 +1,13 @@
 {
   "PMF.BinaryTest.exp_neg_mul_le_iidMinTypeIIError": "For n > 0, 0 < α < 1 and supp(P) ⊆ supp(Q), the minimum type-II error is at least exp(−t) · (1 − α − Pⁿ[Lₙ > t]).",
   "PMF.BinaryTest.exp_neg_mul_le_typeIIError": "Suppose supp(P) ⊆ supp(Q). For any randomized test of size at most α, its type-II error under Qⁿ is at least exp(−t) · (1 − α − Pⁿ[Lₙ > t]), where Lₙ is the sum of log-likelihood ratios. Ties at t are excluded from the upper tail.",
-  "PMF.BinaryTest.iidLogLikelihoodTest": "The deterministic test accepting the null on its support when the log likelihood is at least t. It rejects every word outside the null support.",
-  "PMF.BinaryTest.iidMinTypeIIError": "The infimum of the type-II errors of randomized tests on length-n iid words whose rejection probability under P is at most α. At positive length and 0 < α < 1, isLeast_iidMinTypeIIError gives an attaining test.",
+  "PMF.BinaryTest.iidLogLikelihoodTest": "Accept the null exactly on words of positive Pⁿ-mass where the real statistic iidLogLikelihoodRatio is at least t. This includes supported ties; every word outside the null support is rejected.",
+  "PMF.BinaryTest.iidMinTypeIIError": "The infimum of miss probabilities under Qⁿ among randomized tests with rejection probability at most α under Pⁿ. For α < 0 no test is admissible: Lean’s real infimum of the empty set is 0, not an achievable error. For n > 0 and 0 < α < 1, a test attains the minimum.",
   "PMF.BinaryTest.iidMinTypeIIError_le_exp_neg_of_tail_le": "For n > 0, 0 < α < 1 and supp(P) ⊆ supp(Q), if Pⁿ[Lₙ < t] ≤ α, then the minimum type-II error at size cap α is at most exp(−t).",
   "PMF.BinaryTest.iidMinTypeIIError_self": "For identical null and alternative laws, positive blocklength and 0 < α < 1, the minimum type-II error at size cap α equals 1 − α.",
   "PMF.BinaryTest.isLeast_iidMinTypeIIError": "At positive length and an interior size cap, the optimum is attained and is at most the type-II error of every randomized test satisfying the cap.",
   "PMF.BinaryTest.size_iidLogLikelihoodTest": "The threshold test has size Pⁿ[Lₙ < t]. A null-supported word with Lₙ = t is accepted, and no inclusion between the supports of P and Q is needed for this size formula.",
   "PMF.BinaryTest.typeIIError_iidLogLikelihoodTest_le_exp_neg": "If supp(P) ⊆ supp(Q), the supported threshold test has type-II error under Qⁿ at most exp(−t) for every real threshold t.",
-  "PMF.iidLogLikelihoodRatio": "The sum, in nats, of the single-letter log likelihoods of the null P relative to the alternative Q. The real expression is defined on every word. Changing its values off the support of the null word law preserves both strict tail probabilities under that law.",
+  "PMF.iidLogLikelihoodRatio": "Sum the following real contributions in nats: a letter x contributes log(P(x)/Q(x)) if both masses are positive, and 0 otherwise. When P(x) > 0 and Q(x) = 0, its contribution is 0, not +∞ as in the extended log likelihood. If supp(P) ⊆ supp(Q), the sum agrees with the ordinary log likelihood ratio on words of positive Pⁿ-mass.",
   "PMF.iidLogLikelihoodRatio_eq_log_div_of_mem_support": "If supp(P) ⊆ supp(Q) and w has positive probability under Pⁿ, then Lₙ(w) = log(Pⁿ(w)/Qⁿ(w)). No interpretation at an unsupported word is needed."
 }
