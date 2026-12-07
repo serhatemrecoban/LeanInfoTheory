@@ -1,8 +1,9 @@
-"""Immutable inputs for the local v0.4.0 candidate. No publication/approval state."""
+"""Bind the published v0.4.0 archive and compiled reference to their immutable source."""
 from __future__ import annotations
 
 from hashlib import sha256
 from pathlib import Path
+import subprocess
 
 import release3_state as r3
 from release_state import require_file, strict_json
@@ -12,6 +13,10 @@ TAG = "v0.4.0"
 STATE_PATH = "docs/compatibility/v0.4.0-candidate-state.json"
 STATE_SHA256 = "fd49003996eb18611f2442ed8a0ce8a2c8c1df972cafff3a5b908a7a359b484f"
 IDENTITY_SCHEMA = "lean-info-theory.release-4-metadata-identity.v1"
+PUBLICATION = "docs/compatibility/v0.4.0-publication.json"
+PUBLICATION_SHA256 = "b911498a909d9cdc25b2abb51e0c762e77baa02279fa61f9e2afbfc98b209e64"
+CONTRACT = "docs/compatibility/v0.4.0-compiled-contract.json"
+CITATION_SHA256 = "5328f26a4ee72c8cc13eb5183b568485af58e42a908f58cddaf0f5bb82ec555c"
 SURFACE_FIELDS = ("manifest", "manifest_sha256", "declarations", "declaration_count",
                   "boundaries", "expected_boundaries")
 VALIDATION_INPUTS = (STATE_PATH, "scripts/release4_state.py", "scripts/validate_release4.py",
@@ -44,19 +49,59 @@ def load_state(root: Path = ROOT) -> dict:
 
 def check_metadata(root: Path = ROOT) -> dict:
     state = load_state(root)
+    published = publication(root)
     for name, digest in PINS.items():
+        # Growth is checked against the compiled release and the reviewed current
+        # policy; do not freeze those two development files at their tag bytes.
+        if name in ("docs/current-public-api.json", "docs/compatibility/current-api-policy.json"):
+            continue
+        if name == "CITATION.cff":
+            digest = CITATION_SHA256
         if sha256(require_file(root, name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"v0.4.0 candidate input differs: {name}")
     if any((root / name).exists() or (root / name).is_symlink()
            for name in ("lakefile.lean", ".zenodo.json", "NOTICE")):
         raise ValueError("unexpected alternate package or publication metadata")
-    return state
+    return {**state, "phase": "published-maintenance", "version_doi": published["doi"]}
+
+
+def publication(root: Path) -> dict:
+    raw = require_file(root, PUBLICATION).read_bytes()
+    if sha256(raw).hexdigest() != PUBLICATION_SHA256:
+        raise ValueError("v0.4.0 publication record differs")
+    return strict_json(raw)
+
+
+def released_contract(root: Path) -> dict:
+    from compatibility.candidate_contract import validate_contract
+    record = publication(root)
+    raw = require_file(root, CONTRACT).read_bytes()
+    if sha256(raw).hexdigest() != record["compiled_contract_sha256"]:
+        raise ValueError("v0.4.0 compiled reference differs from the two qualified captures")
+    contract = validate_contract(strict_json(raw))
+    if contract["checkpoint"] != {"kind": "git", "clean": True, "head": record["source"], "tree": record["tree"]}:
+        raise ValueError("v0.4.0 capture is not the released Git tree")
+    verify_surface(contract, load_state(root)["stage3"])
+    return contract
 
 
 def historical_tag_inputs(root: Path) -> tuple[bytes, bytes]:
     """Project verified v0.4 bytes back to the DOI-free v0.3 tag, not a live v0.3 CFF."""
     check_metadata(root)
     citation = require_file(root, "CITATION.cff").read_bytes()
+    record = publication(root)
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root)
+    ref = "refs/tags/" + TAG
+    for kind, field in (("tag", "annotated_tag"), ("commit", "source"), ("tree", "tree")):
+        if git("rev-parse", ref + "^{" + kind + "}").decode().strip() != record[field]:
+            raise ValueError("v0.4.0 tag does not match its verified archive")
+    git("merge-base", "--is-ancestor", record["source"], "HEAD")
+    tagged = git("show", ref + ":CITATION.cff")
+    added = ('doi: "' + record["doi"] + '"\n').encode()
+    if sha256(tagged).hexdigest() != PINS["CITATION.cff"] or citation != tagged.replace(b"authors:\n", added + b"authors:\n"):
+        raise ValueError("maintained citation differs from the DOI-only change to the tag")
+    citation = tagged
     package = require_file(root, "lakefile.toml").read_bytes()
     return (citation.replace(b'version: "0.4.0"', b'version: "0.3.0"')
             .replace(b"date-released: 2026-12-07", b"date-released: 2026-11-26"),
@@ -79,6 +124,8 @@ def identity_projection(identity: dict) -> dict:
                 "entry_route": "/LeanInfoTheory/docs/v0.4.0/", "state_sha256": STATE_SHA256,
                 "citation_sha256": PINS["CITATION.cff"], "lakefile_sha256": PINS["lakefile.toml"],
                 "lock_sha256": PINS["lake-manifest.json"]}
+    if identity.get("phase") == "published-maintenance":
+        expected.update(phase="published-maintenance", state_sha256=PUBLICATION_SHA256, citation_sha256=CITATION_SHA256)
     if identity != expected or identity.get("publishable") is not False:
         raise ValueError("v0.4.0 candidate producer metadata differs")
     return expected
@@ -90,7 +137,7 @@ def contract_identity(root: Path) -> dict:
         **{k: state[k] for k in ("phase", "target_version", "release_date", "api_url",
                                  "entry_route", "publishable")},
         "schema": IDENTITY_SCHEMA, "package_version": state["target_version"],
-        "state_sha256": STATE_SHA256, "citation_sha256": PINS["CITATION.cff"],
+        "state_sha256": PUBLICATION_SHA256, "citation_sha256": CITATION_SHA256,
         "lakefile_sha256": PINS["lakefile.toml"], "lock_sha256": PINS["lake-manifest.json"],
     })
 

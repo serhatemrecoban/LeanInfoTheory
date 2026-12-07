@@ -162,7 +162,7 @@ def producer_identity(root: Path = ROOT) -> dict[str, str]:
     if (root / r3.STATE_PATH).exists():
         paths.add("scripts/release3_state.py")
     if r4.selected(root):
-        paths.update((*r4.VALIDATION_INPUTS, "CITATION.cff"))
+        paths.update((*r4.VALIDATION_INPUTS, r4.PUBLICATION, "CITATION.cff"))
     paths |= {path.relative_to(root).as_posix() for path in (root / "LeanInfoTheory").rglob("*.lean")}
     paths.add("LeanInfoTheory.lean")
     paths -= excluded_producer_paths()
@@ -223,6 +223,9 @@ def validate_contract(contract: dict) -> dict:
         require("scripts/release3_state.py" in producer["files"], "INPUT: missing Release 3 state reader")
     if contract["release_identity"]["schema"] == r4.IDENTITY_SCHEMA:
         inputs = (set(r4.VALIDATION_INPUTS) - {r4.STATE_PATH}) | {"CITATION.cff"}
+        if contract["release_identity"]["phase"] == "published-maintenance":
+            require(producer["files"].get(r4.PUBLICATION) == r4.PUBLICATION_SHA256,
+                    "INPUT: maintenance capture lacks the verified v0.4.0 publication record")
         require(inputs <= set(producer["files"]), "INPUT: missing Release 4 candidate producer files")
     require(isinstance(producer["dependencies"], dict) and bool(producer["dependencies"]),
             "INPUT: empty dependency identity")

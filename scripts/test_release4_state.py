@@ -22,6 +22,7 @@ class CandidateTests(unittest.TestCase):
         ident = release_state.effective_contract_identity(r4.ROOT)
         self.assertEqual(ident["schema"], r4.IDENTITY_SCHEMA)
         self.assertIs(ident["publishable"], False)
+        self.assertEqual(ident["phase"], "published-maintenance")
         self.assertEqual(r4.check_historical_tag(r4.ROOT)["phase"], "published-maintenance")
         self.assertEqual(r4.load_state()["stage3"]["surface_sha256"],
                          "fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994")
@@ -31,7 +32,7 @@ class CandidateTests(unittest.TestCase):
     def test_no_fallback_or_unreviewed_metadata_edits(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for name in (r4.STATE_PATH, *r4.PINS, "scripts/validate_release4.py"):
+            for name in (r4.STATE_PATH, r4.PUBLICATION, *r4.PINS, "scripts/validate_release4.py"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(r4.ROOT / name, path)
@@ -57,6 +58,19 @@ class CandidateTests(unittest.TestCase):
             self.assertTrue(r4.selected(root))
             with self.assertRaises((OSError, ValueError)):
                 release_state.effective_contract_identity(root)
+
+    def test_new_release_declaration_must_survive_reviewed_growth(self):
+        from check_development_api_compatibility import compare_retained
+        frozen = r4.released_contract(r4.ROOT)
+        rows = frozen["declarations"]
+        name = "LeanInfoTheory.Shannon.meanDistortion"
+        self.assertIn(name, {r["name"] for r in rows})
+        without = [r for r in rows if r["name"] != name]
+        extra = {**rows[-1], "name": "Example.approvedGrowth"}
+        with self.assertRaisesRegex(ValueError, "V04_RETAINED: declarations lost"):
+            compare_retained(frozen, {**frozen, "declarations": without + [extra]}, "V04_RETAINED")
+        self.assertEqual(compare_retained(frozen, {**frozen, "declarations": rows + [extra]}, "V04_RETAINED"),
+                         [extra["name"]])
 
     def test_equal_counts_do_not_establish_the_surface(self):
         sample = {"manifest": {"supported_modules": ["A"]}, "manifest_sha256": "b" * 64,

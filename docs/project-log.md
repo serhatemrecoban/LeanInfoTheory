@@ -1,5 +1,9 @@
 # Project Log
 
+## Interim v0.4.0: archived and returned to Roadmap 4
+
+The [immutable release](https://github.com/serhatemrecoban/LeanInfoTheory/releases/tag/v0.4.0) and all four versioned documentation routes passed publication checks. A fresh public Lake install compiled the two-receiver proof at `332af552890b7795bfcd7b88a6998f238c8330ab`. On 7 December the [Zenodo version record](https://zenodo.org/records/24926961) and DataCite registration were verified. All 596 archived files matched the tagged Git tree. The maintained citation now points to the version DOI; the tagged CFF, fixed API documentation, and historical releases remain unchanged. See the [handoff](handoffs/v0.4.0-roadmap4.md) for the distinct release and development roles.
+
 ## Interim v0.4.0 candidate: integration and downstream qualification
 
 The C42-only integration at `7c746394` preceded the first clean combined candidate at `6ca0419802ecd20fd8701505a1c8f829ecad1b4d`. The latter passed the full development suite and standalone hygiene, including C53's deferred checks. Two independent pre-metadata captures gave the same 987-declaration compiled surface (SHA-256 `fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994`). The [downstream receiver example](../tests/external-consumer/TwoReceivers.lean) compiled against the exact local Git dependency. The [interim release notes](releases/v0.4.0.md) use 7 December 2026 for the DOI-free candidate. Final-source qualification, public promotion and Zenodo verification are separate stages; this entry does not attest to publication or close Roadmap 4.

@@ -46,7 +46,7 @@ PROMOTION_TEMPLATE = "scripts/templates/promote-release3-pages.yml"
 R3_TEMPLATE_SHA256 = "b35a84c9e49d5ec8ddae588b78f722cf486e71026a41f552c3ee39bf3630ec76"
 R3_MAIN_PROMOTION_SHA256 = "029fe109b3408803077207c0f0d4d63050fe9c51a78da913ffa6e04a940dcaf6"
 R3_MAINTENANCE_PROMOTION_SHA256 = "d2d9784c6bc228173b094f6204a0a2772bdf428e63b2ea663eaa8a7aa1e12e6b"
-R4_MAIN_PROMOTION_SHA256 = "8b9b0988b55562726b989ae721ffdce5412701d3e20c44e3a2517f62944ecf3e"
+R4_MAIN_PROMOTION_SHA256 = "4e734467b3cd71b972aa9b38a4ea9449aef90276b624306e6996fc70559b1978"
 
 
 def check_release3_promotion(current: dict, workflow: bytes) -> None:
@@ -169,10 +169,11 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
         version = r3.TAG
         counts = ("918 supported declarations", "77 supported modules")
     if fourth:
-        doi, issued, version = None, fourth["release_date"], "v" + fourth["target_version"]
+        doi, issued, version = fourth["version_doi"], fourth["release_date"], "v" + fourth["target_version"]
         counts = ("987 supported declarations in 90 modules", "https://arxiv.org/abs/2612.03923",
                   fourth["entry_route"], "CONTRIBUTING.md", "#contributors-and-acknowledgments")
     doi_url = "https://doi.org/" + doi if doi else None
+    workflow = WORKFLOW.replace("promote-release-pages", "promote-v04-pages") if fourth else WORKFLOW
     for name in ("index.html", "license.html"):
         page = Page(ROOT / "home_page" / name)
         require(page.meta.get("citation_doi", []) == ([doi] if doi else []) and
@@ -180,7 +181,7 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
                 page.meta.get("citation_author") == ["Coban, Serhat Emre"] and
                 (doi_url is None or doi_url in page.links), f"Incorrect visible or indexed citation: {name}")
         if name == "index.html":
-            require(WORKFLOW in page.links and WORKFLOW + "/badge.svg" in page.images,
+            require(workflow in page.links and workflow + "/badge.svg" in page.images,
                     "Homepage badge must link to the current deployment")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     rights_holder = "École polytechnique fédérale de Lausanne (EPFL)"
@@ -190,9 +191,9 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
     if doi_url:
         require(doi_url in readme, "Missing version DOI link in README")
     for marker in (f'rev = "{version}"', *counts,
-                   WORKFLOW + "/badge.svg", "youtu.be/CXHebbD7ouA", "#pfr-case-study"):
+                   workflow + "/badge.svg", "youtu.be/CXHebbD7ouA", "#pfr-case-study"):
         require(marker in readme, f"Missing release information in README: {marker}")
-    phase = "v0.4.0 local candidate" if fourth else current["phase"] if current else "v0.2.0 maintenance"
+    phase = "v0.4.0 published maintenance" if fourth else current["phase"] if current else "v0.2.0 maintenance"
     print(f"Release metadata ({phase}), frozen boundaries and reviewed manual deployment passed.", flush=True)
 
 
@@ -224,8 +225,19 @@ def main() -> None:
     parser.add_argument("command", choices=("all", "static"), default="all", nargs="?")
     full = parser.parse_args().command == "all"
     if fourth_candidate():
-        raise ValueError("v0.4.0 is an unpublished candidate. Use validate_development.py and "
-                         "validate_release4.py capture; replay published checks in their tagged checkout.")
+        from validate_development import check_static as current_static, check_compiled
+        import release4_state as r4
+        r4.released_contract(ROOT)
+        if full:
+            release.check_clean_repository_state("before checking published v0.4.0")
+            require(not git("diff", "--name-only", "refs/tags/v0.4.0", "--", "LeanInfoTheory",
+                            "LeanInfoTheory.lean", "docs/current-public-api.json", "docs/compatibility/current-api-policy.json"),
+                    "Published-source validation requires the released Lean surface; use development validation for growth")
+        current_static()
+        if full:
+            release.run_command(("lake", "--wfail", "build"))
+            check_compiled()
+        return
     if full:
         release.check_clean_repository_state("before checking the published release")
     development = (ROOT / r3.STATE_PATH).exists()

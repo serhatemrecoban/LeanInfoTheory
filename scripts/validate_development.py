@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the development CI gates while retaining the v0.1.0, v0.2.0 and v0.3.0 APIs."""
+"""Run the development CI gates while retaining all four published API contracts."""
 
 from __future__ import annotations
 

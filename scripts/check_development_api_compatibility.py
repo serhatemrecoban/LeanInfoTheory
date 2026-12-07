@@ -107,11 +107,15 @@ def derive(evidence: legacy.RunEvidence, *, deterministic: bool) -> tuple[dict, 
         "checkpoint": current["checkpoint"],
         "qualification": "Compiled structural compatibility. Mathematical semantics and step approval require review.",
     }
-    # The archived v0.3 growth fixture also exercises this checker in a v0.3
-    # checkout. Only the candidate layer imposes the later exact-surface bound.
+    # The archived v0.3 fixtures still run without a fourth-release reference.
     if (ROOT / "scripts/validate_release4.py").exists() or (ROOT / "docs/compatibility/v0.4.0-candidate-state.json").exists():
-        from release4_state import verify_current
-        result["v0.4.0_surface_sha256"] = verify_current(ROOT, current, result)
+        import release4_state as r4
+        frozen4 = r4.released_contract(ROOT)
+        if current["release_identity"] != r4.contract_identity(ROOT) or current["producer"]["dependencies"] != frozen4["producer"]["dependencies"]:
+            raise ValueError("v0.4.0 metadata or dependency identity differs")
+        result["added_names_since_v0.4.0"] = compare_retained(frozen4, current, "V04_RETAINED")
+        result["v0.4.0_retained"] = frozen4["declaration_count"]
+        result["v0.4.0_contract_sha256"] = r4.publication(ROOT)["compiled_contract_sha256"]
     return current, result
 
 

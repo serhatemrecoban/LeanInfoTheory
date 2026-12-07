@@ -230,9 +230,9 @@ On published maintenance, run `python scripts/validate_published.py` for the
 exact compiled release contract, citation and promotion checks. Use the tagged
 validator when replaying the original tagged snapshot.
 
-On development after v0.3.0, CI uses `scripts/validate_development.py`. Use
+On development after v0.4.0, CI uses `scripts/validate_development.py`. Use
 `static` for source and policy checks, `compatibility` for compiled retention
-of the 601, 811 and 918 released declarations with reviewed growth, and
+of the 601, 811, 918 and 987 released declarations with reviewed growth, and
 `trust` for the independent historical comparison, current boundaries and
 the axiom audit. See the [compatibility guide](docs/compatibility/README.md)
 for the release controls and matched growth fixtures. Run focused Lake targets through the shared
@@ -259,7 +259,7 @@ Lake build, the eight-target warning-as-error build, independently compiles all
 marked README Lean examples and all maintained website-guide examples with
 warnings as errors, checks exact direct-import
 closures for all current supported modules, rebuilds and compares retained
-signatures/imports/root exports against all three released contracts, audits exact current
+signatures/imports/root exports against all four released contracts, audits exact current
 inventory/owners and reviewed `simp` sets, runs the full project axiom audit, checks exact
 package/preliminary legal and release-documentation metadata, checks the
 website, and performs final repository hygiene. It is the routine suite and
@@ -390,6 +390,8 @@ checker must verify the frozen route digest and source-link boundary.
   approved automatic post-release GitHub--Zenodo route, the immutable tagged
   CFF remains DOI-free and no `.zenodo.json` is added. Update the default-branch
   citation after verifying the new Zenodo version record and archive. The
+  v0.4.0 version DOI is `10.5281/zenodo.24926961` (2026-12-07); v0.3.0 is
+  `10.5281/zenodo.24563089` (2026-11-26). The
   v0.2.0 version DOI is `10.5281/zenodo.23973538` (2026-11-05).
   The historical v0.1.0 DOI is `10.5281/zenodo.22229599` (2026-09-01).
   The all-versions DOI is `10.5281/zenodo.22229598`.

@@ -48,6 +48,8 @@ def main() -> None:
     cap.add_argument("--expected-commit", required=True, help="full immutable 40-character Git commit")
     cap.add_argument("--output", type=Path, required=True, help="new ignored tmp/ or .lit-review/ JSON path")
     args = parser.parse_args()
+    if state.publication(ROOT)["phase"] == "published-maintenance":
+        parser.exit(2, "v0.4.0 is published: use validate_published.py or replay capture in the immutable tagged checkout.\n")
     evidence = legacy.RunEvidence()
     try:
         result = capture(args.expected_commit, args.output, evidence)

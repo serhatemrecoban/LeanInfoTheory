@@ -49,12 +49,17 @@ jobs:
           test "$(gh api repos/$repo/git/commits/$source --jq .tree.sha)" = 8ce76fb78e5a34206923d1940710638afe831386
           if [[ "$PUBLISH" == true ]]; then
             [[ "$PREVIOUS" =~ ^[1-9][0-9]*$ ]]
-            test "$PREVIOUS_HASH" = 194b2ca814140a8c9a998abaae388edd5a27ec06db33c3a7d8571149b74e429f
+            test "$PREVIOUS_HASH" = 05028a9e19194452bfb3472cfaaac34efb1aa99000f7385259ce856d86e04312
             gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS | jq -e --arg sha "$GITHUB_SHA" '.head_sha == $sha and .conclusion == "success" and .event == "workflow_dispatch" and .path == ".github/workflows/promote-v04-pages.yml"' >/dev/null
             gh api repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS/jobs | jq -e 'any(.jobs[]; .name == "Verify qualified archive" and .conclusion == "success") and any(.jobs[]; .name == "Deploy approved archive" and .conclusion == "skipped")' >/dev/null
           fi
           curl -fsSL --retry 3 https://serhatemrecoban.github.io/LeanInfoTheory-API-v0.4.0/v0.4.0/leaninfotheory-stage.json -o live-api.json
           echo 'a232a31930810a0106183506782d92f64d2d878b2a4a2e1d083d3f74008b9278  live-api.json' | sha256sum --check --strict
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: scripts
       - name: Verify the complete bundle against the locally reviewed bytes
         shell: bash
         run: |
@@ -70,7 +75,10 @@ jobs:
           tar -xf artifact.tar -O './website-stage.json' > provenance.json
           echo '6bee278118e9c6113613efb04b52a2d15208a21ef805a8baf3fc5aa666a3c9a8  provenance.json' | sha256sum --check --strict
           jq -e '.publishable == true and .purpose == "release" and .source == "332af552890b7795bfcd7b88a6998f238c8330ab"' provenance.json >/dev/null
-          echo 'Pages TAR SHA-256: 194b2ca814140a8c9a998abaae388edd5a27ec06db33c3a7d8571149b74e429f' >> "$GITHUB_STEP_SUMMARY"
+          mv artifact.tar release-base.tar
+          python -B scripts/compose_release4_citation.py release-base.tar artifact.tar > composition.json
+          echo '05028a9e19194452bfb3472cfaaac34efb1aa99000f7385259ce856d86e04312  artifact.tar' | sha256sum --check --strict
+          echo 'Pages TAR SHA-256: 05028a9e19194452bfb3472cfaaac34efb1aa99000f7385259ce856d86e04312' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: github-pages
