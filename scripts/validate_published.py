@@ -131,7 +131,14 @@ def check_maintenance(*, ci_sha256: str = WORKFLOW_HASHES["lean_action_ci.yml"])
             ", ".join(p.decode() for p in changed.split(b"\0") if p))
     workflows = ROOT / ".github/workflows"
     found = {p.name for p in workflows.iterdir() if p.suffix in {".yml", ".yaml"}}
-    require(found == set(WORKFLOW_HASHES) | {"pages.yml", "update.yml"},
+    expected_workflows = set(WORKFLOW_HASHES) | {"pages.yml", "update.yml"}
+    if fourth is not None:
+        name = "promote-v04-pages.yml"
+        expected_workflows.add(name)
+        require(hashlib.sha256((workflows / name).read_bytes()).hexdigest() ==
+                "8b9b0988b55562726b989ae721ffdce5412701d3e20c44e3a2517f62944ecf3e",
+                "Review changed v0.4.0 manual-only Pages promotion workflow")
+    require(found == expected_workflows,
             "Review changes to the set of GitHub workflows")
     require(not git("ls-files", "--", "docs/next-website-tasks.md", ".zenodo.json", "NOTICE"),
             "Unexpected tracked private file or publication metadata")
