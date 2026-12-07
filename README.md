@@ -1,7 +1,7 @@
 # LeanInfoTheory
 
 [![Lean build and release gates](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/lean_action_ci.yml)
-[![Deploy main website](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/promote-release-pages.yml/badge.svg)](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/promote-release-pages.yml)
+[![Deploy main website](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/promote-v04-pages.yml/badge.svg)](https://github.com/serhatemrecoban/LeanInfoTheory/actions/workflows/promote-v04-pages.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22229598.svg)](https://doi.org/10.5281/zenodo.22229598)
 
 **A machine-checked information theory library for Lean 4.**
@@ -696,7 +696,9 @@ holder. The project is licensed under the Apache License, Version 2.0; see
 
 ## Citation
 
-Serhat Emre Coban (2026). *LeanInfoTheory* (v0.4.0) [Software]. EPFL, Mathematics of Information Laboratory. [Citation metadata](CITATION.cff).
+Serhat Emre Coban (2026). *LeanInfoTheory* (v0.4.0) [Software]. Zenodo. [10.5281/zenodo.24926961](https://doi.org/10.5281/zenodo.24926961).
+
+[BibTeX](https://zenodo.org/records/24926961/export/bibtex) · [Citation metadata](CITATION.cff) · [Archived release](https://zenodo.org/records/24926961).
 
 **Historical v0.3.0 citation:**
 

@@ -1,0 +1,18 @@
+{
+  "version": "v0.4.0",
+  "phase": "published-maintenance",
+  "source": "332af552890b7795bfcd7b88a6998f238c8330ab",
+  "tree": "8ce76fb78e5a34206923d1940710638afe831386",
+  "annotated_tag": "4a520d73185ae4289ab4fe33eadd6222adcd39b4",
+  "release_date": "2026-12-07",
+  "doi": "10.5281/zenodo.24926961",
+  "concept_doi": "10.5281/zenodo.22229598",
+  "record_id": 24926961,
+  "archive_file": "serhatemrecoban/LeanInfoTheory-v0.4.0.zip",
+  "archive_md5": "e89b1847fb9e9ace319ddb4495facd1d",
+  "archive_sha256": "6dbc9849c909683f8a3cb1062f0fb502828cd473d741b4166ebc4d329a1ccfea",
+  "archive_bytes": 5694735,
+  "archived_git_blobs": 596,
+  "compiled_contract_sha256": "bc48ca05b9440932ba1341804149d5178ce9655a6cfc11dd62cb2a35314856a6",
+  "compiled_surface_sha256": "fe087f6f6cc1949eceae7a68d2375c2ab2f5cfe05600d2c3de828ba79636d994"
+}
