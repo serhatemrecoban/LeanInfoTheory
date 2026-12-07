@@ -179,7 +179,9 @@ class MetadataTest(unittest.TestCase):
         import validate_published as published
         self.select(self.ready, self.tagged_cff, self.tagged_package)
         from_repo = state.ROOT / ".github/workflows"
-        shutil.copytree(from_repo, self.root / ".github/workflows")
+        # A simulated v0.3 checkout predates the separate v0.4 hosting workflow.
+        shutil.copytree(from_repo, self.root / ".github/workflows",
+                        ignore=shutil.ignore_patterns("promote-v04-pages.yml"))
         # This is a v0.3 candidate fixture, including its period-specific CI pin.
         if (state.ROOT / "docs/compatibility/v0.4.0-candidate-state.json").exists():
             ci = ".github/workflows/lean_action_ci.yml"
